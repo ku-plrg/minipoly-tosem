@@ -1,0 +1,8 @@
+name: Array.prototype.reduceRight
+deleteStmt: delete Array.prototype.reduceRight;
+testPattern: test/built-ins/Array/prototype/reduceRight/*.js
+sources:
+  core-js: core-js/actual/array/reduce-right
+  es-shims: es5-shim
+  minipoly: ./polyfill/minipoly/Array.prototype.reduceRight.js
+  minipoly-opt: ./polyfill/minipoly-opt/Array.prototype.reduceRight.js

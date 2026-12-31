@@ -1,0 +1,8 @@
+name: String.prototype.replaceAll
+deleteStmt: delete String.prototype.replaceAll;
+testPattern: test/built-ins/String/prototype/replaceAll/*.js
+sources:
+  core-js: core-js/actual/string/replace-all
+  es-shims: require("string.prototype.replaceall").shim();
+  minipoly: ./polyfill/minipoly/String.prototype.replaceAll.js
+  minipoly-opt: ./polyfill/minipoly-opt/String.prototype.replaceAll.js

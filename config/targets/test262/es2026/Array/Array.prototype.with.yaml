@@ -1,0 +1,8 @@
+name: Array.prototype.with
+deleteStmt: delete Array.prototype.with;
+testPattern: test/built-ins/Array/prototype/with/*.js
+sources:
+  core-js: core-js/actual/array/with
+  es-shims: Array.prototype.with = require("array.prototype.with").shim();
+  minipoly: ./polyfill/minipoly/Array.prototype.with.js
+  minipoly-opt: ./polyfill/minipoly-opt/Array.prototype.with.js

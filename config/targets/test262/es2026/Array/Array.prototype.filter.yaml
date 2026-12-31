@@ -1,0 +1,8 @@
+name: Array.prototype.filter
+deleteStmt: delete Array.prototype.filter;
+testPattern: test/built-ins/Array/prototype/filter/*.js
+sources:
+  core-js: core-js/actual/array/filter
+  es-shims: es5-shim
+  minipoly: ./polyfill/minipoly/Array.prototype.filter.js
+  minipoly-opt: ./polyfill/minipoly-opt/Array.prototype.filter.js

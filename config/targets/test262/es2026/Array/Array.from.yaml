@@ -1,0 +1,7 @@
+name: Array.from
+deleteStmt: delete Array.from;
+testPattern: test/built-ins/Array/from/*.js
+sources:
+  core-js: core-js/actual/array/from
+  minipoly: ./polyfill/minipoly/Array.from.js
+  minipoly-opt: ./polyfill/minipoly-opt/Array.from.js

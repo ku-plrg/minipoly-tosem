@@ -1,0 +1,8 @@
+name: Array.isArray
+deleteStmt: delete Array.isArray;
+testPattern: test/built-ins/Array/isArray/*.js
+sources:
+  core-js: core-js/actual/array/is-array
+  es-shims: Array.isArray = require("array.isarray").shim();
+  minipoly: ./polyfill/minipoly/Array.isArray.js
+  minipoly-opt: ./polyfill/minipoly-opt/Array.isArray.js

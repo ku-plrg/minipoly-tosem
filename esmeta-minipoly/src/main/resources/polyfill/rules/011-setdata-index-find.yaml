@@ -1,0 +1,8 @@
+name: "[OPER] SetData Index"
+pattern: |
+  SetDataIndex({{ base : ref }}, {{ elem : expr }})
+replace: |
+  IN__SetDataFind({{ base }}, {{ elem }})
+where:
+  - isSetData(base)
+  - { isSetData: "_ (.[[SetData]] | .[[WeakSetData]]) .copy*" }

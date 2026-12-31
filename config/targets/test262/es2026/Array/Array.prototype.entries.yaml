@@ -1,0 +1,22 @@
+name: Array.prototype.entries
+deleteStmt: delete Array.prototype.entries;
+testPattern: test/built-ins/Array/prototype/entries/*.js
+sources:
+  core-js: core-js/actual/array/entries
+  es-shims: require("array.prototype.entries").shim();
+  minipoly: ./polyfill/minipoly/Array.prototype.entries.js
+  minipoly-opt: ./polyfill/minipoly-opt/Array.prototype.entries.js
+# Installed before the source, in the test bundles only (not counted in RQ2's
+# LoC). The iterators of entries, keys, values and [Symbol.iterator] share one
+# prototype, so a library that brings its own also replaces values and
+# [Symbol.iterator]. es-shims reuses the native ones and keeps them.
+requires:
+  core-js:
+    - delete Array.prototype.values; delete Array.prototype[Symbol.iterator];
+    - core-js/actual/array/iterator
+  minipoly:
+    - delete Array.prototype.values; delete Array.prototype[Symbol.iterator];
+    - ./polyfill/minipoly/Array.prototype.values.js
+  minipoly-opt:
+    - delete Array.prototype.values; delete Array.prototype[Symbol.iterator];
+    - ./polyfill/minipoly-opt/Array.prototype.values.js

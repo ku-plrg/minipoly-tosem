@@ -1,0 +1,8 @@
+name: Iterator.prototype.map
+deleteStmt: 'var __IP = Object.getPrototypeOf(Object.getPrototypeOf([][Symbol.iterator]())); Reflect.ownKeys(__IP).forEach(function (k) { if (k !== Symbol.iterator && k !== Symbol.dispose) delete __IP[k]; }); delete globalThis.Iterator;'
+testPattern: test/built-ins/Iterator/prototype/map/*.js
+sources:
+  core-js: core-js/actual/iterator
+  es-shims: require("es-iterator-helpers/auto");
+  minipoly: ./polyfill/minipoly/Iterator.js
+  minipoly-opt: ./polyfill/minipoly-opt/Iterator.js

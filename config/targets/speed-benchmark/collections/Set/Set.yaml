@@ -1,0 +1,8 @@
+name: Set
+deleteStmt: Set = undefined; globalThis.Set = undefined;
+testPattern: test/built-ins/Set/*.js
+sources:
+  core-js: core-js/actual/set
+  es-shims: var Set = require("es-set"); globalThis.Set = Set; require("set.prototype.difference").shim(); require("set.prototype.intersection").shim(); require("set.prototype.isdisjointfrom").shim(); require("set.prototype.issubsetof").shim(); require("set.prototype.issupersetof").shim(); require("set.prototype.symmetricdifference").shim(); require("set.prototype.union").shim();
+  minipoly: ./polyfill/minipoly/Set.js
+  minipoly-opt: ./polyfill/minipoly-opt/Set.js

@@ -1,0 +1,8 @@
+name: Array.prototype.find
+deleteStmt: delete Array.prototype.find;
+testPattern: test/built-ins/Array/prototype/find/*.js
+sources:
+  core-js: core-js/actual/array/find
+  es-shims: es6-shim
+  minipoly: ./polyfill/minipoly/Array.prototype.find.js
+  minipoly-opt: ./polyfill/minipoly-opt/Array.prototype.find.js

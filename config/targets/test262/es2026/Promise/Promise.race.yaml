@@ -1,0 +1,7 @@
+name: Promise.race
+deleteStmt: Promise = undefined; globalThis.Promise = undefined;
+testPattern: test/built-ins/Promise/race/*.js
+sources:
+  core-js: core-js/actual/promise
+  minipoly: ./polyfill/minipoly/Promise.js
+  minipoly-opt: ./polyfill/minipoly-opt/Promise.js

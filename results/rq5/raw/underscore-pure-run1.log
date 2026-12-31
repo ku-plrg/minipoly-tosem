@@ -1,0 +1,271 @@
+
+> underscore@1.13.7 test
+> npm run lint && npm run prepare-tests && npm run test-node
+
+
+> underscore@1.13.7 lint
+> eslint modules/*.js test/*.js
+
+
+> underscore@1.13.7 prepare-tests
+> npm run bundle && npm run bundle-treeshake
+
+
+> underscore@1.13.7 bundle
+> rollup -c && eslint underscore-umd.js && rollup -c rollup.config2.js
+
+
+> underscore@1.13.7 bundle-treeshake
+> cd test-treeshake && rollup --config
+
+
+> underscore@1.13.7 test-node
+> qunit test/
+
+TAP version 13
+ok 1 Arrays > first
+ok 2 Arrays > head
+ok 3 Arrays > take
+ok 4 Arrays > rest
+ok 5 Arrays > tail
+ok 6 Arrays > drop
+ok 7 Arrays > initial
+ok 8 Arrays > last
+ok 9 Arrays > compact
+ok 10 Arrays > flatten
+ok 11 Arrays > without
+ok 12 Arrays > sortedIndex
+ok 13 Arrays > uniq
+ok 14 Arrays > unique
+ok 15 Arrays > intersection
+ok 16 Arrays > union
+ok 17 Arrays > difference
+ok 18 Arrays > zip
+ok 19 Arrays > unzip
+ok 20 Arrays > object
+ok 21 Arrays > transpose
+ok 22 Arrays > indexOf
+ok 23 Arrays > indexOf with NaN
+ok 24 Arrays > indexOf with +- 0
+ok 25 Arrays > lastIndexOf
+ok 26 Arrays > lastIndexOf with NaN
+ok 27 Arrays > lastIndexOf with +- 0
+ok 28 Arrays > findIndex
+ok 29 Arrays > findLastIndex
+ok 30 Arrays > range
+ok 31 Arrays > chunk
+ok 32 Chaining > map/flatten/reduce
+ok 33 Chaining > select/reject/sortBy
+ok 34 Chaining > select/reject/sortBy in functional style
+ok 35 Chaining > reverse/concat/unshift/pop/map
+ok 36 Chaining > splice
+ok 37 Chaining > shift
+ok 38 Chaining > pop
+ok 39 Chaining > chaining works in small stages
+ok 40 Chaining > #1562: Engine proxies for chained functions
+ok 41 Chaining > wrapper methods handle undefined and null
+ok 42 Collections > each
+ok 43 Collections > forEach
+ok 44 Collections > lookupIterator with contexts
+ok 45 Collections > Iterating objects with sketchy length properties
+ok 46 Collections > Resistant to collection length and properties changing while iterating
+ok 47 Collections > map
+ok 48 Collections > collect
+ok 49 Collections > reduce
+ok 50 Collections > foldl
+ok 51 Collections > inject
+ok 52 Collections > reduceRight
+ok 53 Collections > foldr
+ok 54 Collections > find
+ok 55 Collections > detect
+ok 56 Collections > filter
+ok 57 Collections > select
+ok 58 Collections > reject
+ok 59 Collections > every
+ok 60 Collections > all
+ok 61 Collections > some
+ok 62 Collections > any
+ok 63 Collections > includes
+ok 64 Collections > include
+ok 65 Collections > contains
+ok 66 Collections > includes with NaN
+ok 67 Collections > includes with +- 0
+ok 68 Collections > invoke
+ok 69 Collections > invoke w/ function reference
+ok 70 Collections > invoke when strings have a call method
+ok 71 Collections > pluck
+ok 72 Collections > where
+ok 73 Collections > findWhere
+ok 74 Collections > max
+ok 75 Collections > min
+ok 76 Collections > sortBy
+ok 77 Collections > groupBy
+ok 78 Collections > indexBy
+ok 79 Collections > countBy
+ok 80 Collections > shuffle
+ok 81 Collections > sample
+ok 82 Collections > toArray
+ok 83 Collections > size
+ok 84 Collections > partition
+ok 85 Functions > bind
+ok 86 Functions > partial
+ok 87 Functions > bindAll
+ok 88 Functions > memoize
+ok 89 Functions > delay
+ok 90 Functions > defer
+ok 91 Functions > throttle
+ok 92 Functions > throttle arguments
+ok 93 Functions > throttle once
+ok 94 Functions > throttle twice
+ok 95 Functions > throttle three times
+ok 96 Functions > more throttling
+ok 97 Functions > throttle repeatedly with results
+ok 98 Functions > throttle triggers trailing call when invoked repeatedly
+ok 99 Functions > throttle does not trigger leading call when leading is set to false
+ok 100 Functions > more throttle does not trigger leading call when leading is set to false
+ok 101 Functions > one more throttle with leading: false test
+ok 102 Functions > throttle does not trigger trailing call when trailing is set to false
+ok 103 Functions > throttle continues to function after system time is set backwards
+ok 104 Functions > throttle continues to function after system time is not accessible (or in invalid format)
+ok 105 Functions > throttle re-entrant
+ok 106 Functions > throttle cancel
+ok 107 Functions > throttle cancel with leading: false
+ok 108 Functions > debounce
+ok 109 Functions > debounce cancel
+ok 110 Functions > debounce asap
+ok 111 Functions > debounce asap cancel
+ok 112 Functions > debounce asap recursively
+ok 113 Functions > debounce after system time is set backwards
+ok 114 Functions > debounce after system time is is not accessible (or in invalid format)
+ok 115 Functions > debounce re-entrant
+ok 116 Functions > once
+ok 117 Functions > Recursive onced function.
+ok 118 Functions > wrap
+ok 119 Functions > negate
+ok 120 Functions > compose
+ok 121 Functions > after
+ok 122 Functions > before
+ok 123 Functions > iteratee
+ok 124 Functions > restArguments
+ok 125 Objects > keys
+ok 126 Objects > allKeys
+ok 127 Objects > values
+ok 128 Objects > pairs
+ok 129 Objects > invert
+ok 130 Objects > functions
+ok 131 Objects > methods
+ok 132 Objects > extend
+ok 133 Objects > extendOwn
+ok 134 Objects > assign
+ok 135 Objects > pick
+ok 136 Objects > omit
+ok 137 Objects > defaults
+ok 138 Objects > clone
+ok 139 Objects > create
+ok 140 Objects > isEqual
+ok 141 Objects > isEmpty
+ok 142 Objects > isArguments
+ok 143 Objects > isObject
+ok 144 Objects > isArray
+ok 145 Objects > isString
+ok 146 Objects > isSymbol
+ok 147 Objects > isNumber
+ok 148 Objects > isBoolean
+ok 149 Objects > isMap
+ok 150 Objects > isWeakMap
+ok 151 Objects > isSet
+ok 152 Objects > isWeakSet
+ok 153 Objects > isFunction
+ok 154 Objects > #1929 Typed Array constructors are functions
+ok 155 Objects > isDate
+ok 156 Objects > isRegExp
+ok 157 Objects > isFinite
+ok 158 Objects > isNaN
+ok 159 Objects > isNull
+ok 160 Objects > isUndefined
+ok 161 Objects > isError
+ok 162 Objects > isArrayBuffer, isDataView and isTypedArray
+ok 163 Objects > isTypedArray
+ok 164 Objects > tap
+ok 165 Objects > has
+ok 166 Objects > get
+ok 167 Objects > property
+ok 168 Objects > propertyOf
+ok 169 Objects > isMatch
+ok 170 Objects > matcher
+ok 171 Objects > matches
+ok 172 Objects > findKey
+ok 173 Objects > mapObject
+ok 174 Tree-shaking > should have an effect
+ok 175 Tree-shaking > should not be overzealous
+ok 176 Utility > noConflict (node vm)
+ok 177 Utility > Legacy Node API
+ok 178 Utility > #750 - Return _ instance.
+ok 179 Utility > identity
+ok 180 Utility > constant
+ok 181 Utility > noop
+ok 182 Utility > toPath
+ok 183 Utility > random
+ok 184 Utility > now
+ok 185 Utility > uniqueId
+ok 186 Utility > times
+ok 187 Utility > mixin
+ok 188 Utility > _.escape
+ok 189 Utility > _.unescape
+ok 190 Utility > _.escape & unescape
+ok 191 Utility > template
+ok 192 Utility > _.template provides the generated function source, when a SyntaxError occurs
+ok 193 Utility > _.template handles \u2028 & \u2029
+ok 194 Utility > result calls functions and returns primitives
+ok 195 Utility > result returns a default value if object is null or undefined
+ok 196 Utility > result returns a default value if property of object is missing
+ok 197 Utility > result only returns the default value if the object does not have the property or is undefined
+ok 198 Utility > result does not return the default if the property of an object is found in the prototype
+ok 199 Utility > result does use the fallback when the result of invoking the property is undefined
+ok 200 Utility > result fallback can use a function
+ok 201 Utility > result can accept an array of properties for deep access
+ok 202 Utility > _.templateSettings.variable
+ok 203 Utility > #547 - _.templateSettings is unchanged by custom settings.
+ok 204 Utility > #556 - undefined template variables.
+ok 205 Utility > interpolate evaluates code only once.
+ok 206 Utility > #746 - _.template settings are not modified.
+ok 207 Utility > #779 - delimiters are applied to unescaped text.
+ok 208 Utility > #2911 - _.templateSettings.variable must not allow third parties to inject code.
+1..208
+# pass 208
+# skip 0
+# todo 0
+# fail 0
+
+══════ STDERR ══════
+
+modules/index-all.js → underscore-esm.js...
+created underscore-esm.js in 103ms
+
+modules/index-default.js → underscore-umd.js...
+created underscore-umd.js in 84ms
+
+modules/index-default.js, modules/index-all.js → ....
+created . in 91ms
+
+modules/_baseCreate.js, modules/_baseIteratee.js, modules/_cb.js, modules/_chainResult.js, modules/_collectNonEnumProps.js, modules/_createAssigner.js, modules/_createEscaper.js, modules/_createIndexFinder.js, modules/_createPredicateIndexFinder.js, modules/_createReduce.js, modules/_createSizePropertyCheck.js, modules/_deepGet.js, modules/_escapeMap.js, modules/_executeBound.js, modules/_flatten.js, modules/_getByteLength.js, modules/_getLength.js, modules/_group.js, modules/_has.js, modules/_hasObjectTag.js, modules/_isArrayLike.js, modules/_isBufferLike.js, modules/_keyInObj.js, modules/_methodFingerprint.js, modules/_optimizeCb.js, modules/_setup.js, modules/_shallowProperty.js, modules/_stringTagBug.js, modules/_tagTester.js, modules/_toBufferView.js, modules/_toPath.js, modules/_unescapeMap.js, modules/after.js, modules/allKeys.js, modules/before.js, modules/bind.js, modules/bindAll.js, modules/chain.js, modules/chunk.js, modules/clone.js, modules/compact.js, modules/compose.js, modules/constant.js, modules/contains.js, modules/countBy.js, modules/create.js, modules/debounce.js, modules/defaults.js, modules/defer.js, modules/delay.js, modules/difference.js, modules/each.js, modules/escape.js, modules/every.js, modules/extend.js, modules/extendOwn.js, modules/filter.js, modules/find.js, modules/findIndex.js, modules/findKey.js, modules/findLastIndex.js, modules/findWhere.js, modules/first.js, modules/flatten.js, modules/functions.js, modules/get.js, modules/groupBy.js, modules/has.js, modules/identity.js, modules/index-default.js, modules/index.js, modules/indexBy.js, modules/indexOf.js, modules/initial.js, modules/intersection.js, modules/invert.js, modules/invoke.js, modules/isArguments.js, modules/isArray.js, modules/isArrayBuffer.js, modules/isBoolean.js, modules/isDataView.js, modules/isDate.js, modules/isElement.js, modules/isEmpty.js, modules/isEqual.js, modules/isError.js, modules/isFinite.js, modules/isFunction.js, modules/isMap.js, modules/isMatch.js, modules/isNaN.js, modules/isNull.js, modules/isNumber.js, modules/isObject.js, modules/isRegExp.js, modules/isSet.js, modules/isString.js, modules/isSymbol.js, modules/isTypedArray.js, modules/isUndefined.js, modules/isWeakMap.js, modules/isWeakSet.js, modules/iteratee.js, modules/keys.js, modules/last.js, modules/lastIndexOf.js, modules/map.js, modules/mapObject.js, modules/matcher.js, modules/max.js, modules/memoize.js, modules/min.js, modules/mixin.js, modules/negate.js, modules/noop.js, modules/now.js, modules/object.js, modules/omit.js, modules/once.js, modules/pairs.js, modules/partial.js, modules/partition.js, modules/pick.js, modules/pluck.js, modules/property.js, modules/propertyOf.js, modules/random.js, modules/range.js, modules/reduce.js, modules/reduceRight.js, modules/reject.js, modules/rest.js, modules/restArguments.js, modules/result.js, modules/sample.js, modules/shuffle.js, modules/size.js, modules/some.js, modules/sortBy.js, modules/sortedIndex.js, modules/tap.js, modules/template.js, modules/templateSettings.js, modules/throttle.js, modules/times.js, modules/toArray.js, modules/toPath.js, modules/underscore-array-methods.js, modules/underscore.js, modules/unescape.js, modules/union.js, modules/uniq.js, modules/uniqueId.js, modules/unzip.js, modules/values.js, modules/where.js, modules/without.js, modules/wrap.js, modules/zip.js → amd, cjs...
+(!) Mixing named and default exports
+https://rollupjs.org/guide/en/#outputexports
+The following entry modules are using named and default exports together:
+modules/index.js
+modules/index.js
+
+Consumers of your bundle will have to use chunk['default'] to access their default export, which may not be what you want. Use `output.exports: 'named'` to disable this warning
+created amd, cjs in 141ms
+
+underscore-node-mjs-pre.js → underscore-node.mjs...
+created underscore-node.mjs in 6ms
+
+./underscore-node-f-pre.js, underscore-node-cjs-pre.js → ....
+created . in 49ms
+
+map.js → map-umd.js...
+created map-umd.js in 30ms
+
+template.js → template-umd.js...
+created template-umd.js in 107ms

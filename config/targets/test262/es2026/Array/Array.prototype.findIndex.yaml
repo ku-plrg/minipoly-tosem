@@ -1,0 +1,8 @@
+name: Array.prototype.findIndex
+deleteStmt: delete Array.prototype.findIndex;
+testPattern: test/built-ins/Array/prototype/findIndex/*.js
+sources:
+  core-js: core-js/actual/array/find-index
+  es-shims: es6-shim
+  minipoly: ./polyfill/minipoly/Array.prototype.findIndex.js
+  minipoly-opt: ./polyfill/minipoly-opt/Array.prototype.findIndex.js

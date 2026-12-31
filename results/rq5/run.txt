@@ -1,0 +1,293 @@
+================================================================
+ RQ5: Real-world libraries — runs 7 pre-vendored library suites
+   Libraries are baked into the image at build time (rq5/libs).
+   Only libs missing from rq5/libs are cloned/installed online.
+================================================================
+
+Selected: esmeta=es2026, core-js=3.47.0, targets=/artifact/config/targets/test262/es2026
+
+=== Step 0: Cleaning generated files ===
+Clean complete.
+
+=== Step 2: Generating minipoly (base) ===
+
+> /artifact/esmeta/bin/esmeta gen-poly -extract:target=es2026  -gen-poly:out=/artifact/polyfill/minipoly -silent
+- Packaged 64 built-ins into `/artifact/polyfill/minipoly`.
+  124 built-in functions, 9 accessors, 94 generated abstract operations, 32 manual abstract operations, 34 internal modules
+- WARNING: 2 operations have no
+  implementation; calls reaching them throw at runtime:
+    ArrayBufferByteLength (named by abstract/MakeTypedArrayWithBufferWitnessRecord)
+    AsyncGeneratorYield (named by abstract/Yield)
+- WARNING: 8 internal slots have no
+  workaround; objects the engine creates do not have them:
+    [[ArrayBufferData]] (used by abstract/IsDetachedBuffer)
+    [[ArrayLength]] (used by abstract/IsTypedArrayOutOfBounds)
+    [[AsyncGeneratorState]] (used by abstract/GetGeneratorKind)
+    [[BoundTargetFunction]] (used by abstract/OrdinaryHasInstance)
+    [[ByteOffset]] (used by abstract/IsTypedArrayOutOfBounds)
+    [[RegExpMatcher]] (used by abstract/IsRegExp)
+    [[TypedArrayName]] (used by ArrayIteratorPrototype.next)
+    [[ViewedArrayBuffer]] (used by abstract/IsTypedArrayOutOfBounds)
+
+=== Step 3: Generating minipoly-opt ===
+
+> /artifact/esmeta/bin/esmeta gen-poly -extract:target=es2026 -gen-poly:opt -gen-poly:out=/artifact/polyfill/minipoly-opt -silent
+- Packaged 64 built-ins into `/artifact/polyfill/minipoly-opt`.
+  124 built-in functions, 9 accessors, 89 generated abstract operations, 33 manual abstract operations, 54 internal modules (optimized)
+- WARNING: 2 operations have no
+  implementation; calls reaching them throw at runtime:
+    ArrayBufferByteLength (named by abstract/MakeTypedArrayWithBufferWitnessRecord)
+    AsyncGeneratorYield (named by abstract/Yield)
+- WARNING: 8 internal slots have no
+  workaround; objects the engine creates do not have them:
+    [[ArrayBufferData]] (used by abstract/IsDetachedBuffer)
+    [[ArrayLength]] (used by abstract/IsTypedArrayOutOfBounds)
+    [[AsyncGeneratorState]] (used by abstract/GetGeneratorKind)
+    [[BoundTargetFunction]] (used by abstract/OrdinaryHasInstance)
+    [[ByteOffset]] (used by abstract/IsTypedArrayOutOfBounds)
+    [[RegExpMatcher]] (used by abstract/IsRegExp)
+    [[TypedArrayName]] (used by ArrayIteratorPrototype.next)
+    [[ViewedArrayBuffer]] (used by abstract/IsTypedArrayOutOfBounds)
+
+=== Step 3.5: Switching core-js to 3.47.0 ===
+Using pre-vendored core-js-3.47.0 (offline).
+
+=== Skipping build + tests (--skip-test) ===
+
+=== Pipeline complete ===
+═══════════════════════════════════════════════════
+ RQ5: Usability — Real-World Library Test Runner
+═══════════════════════════════════════════════════
+
+📝 Generating polyfill preludes...
+  ✅ Generated prelude-core-js.js
+  ✅ Generated prelude-minipoly.js
+  ✅ Generated prelude-minipoly-opt.js
+
+
+──────────────────────────────────────────────────
+📚 lodash v4.17.21
+──────────────────────────────────────────────────
+  ⏭  Using cached lodash
+
+  🧪 Testing with pure...
+     Pass: 6794/6794 (100.0%)
+     Time: 9650ms (avg of 1 run)
+
+  🧪 Testing with core-js...
+     📄 Failure log: rq5/logs/lodash-core-js-run1.log
+     Pass: 6771/6794 (99.7%)
+     Time: 9649ms (avg of 1 run)
+     Polyfill calls: 2222615
+     Top methods: Array.prototype.indexOf(1632946), Array.isArray(528908), Array.prototype.filter(46425), Array.prototype.reduce(5622), Array.prototype.map(5621)
+
+  🧪 Testing with minipoly...
+     📄 Failure log: rq5/logs/lodash-minipoly-run1.log
+     Pass: 6771/6794 (99.7%)
+     Time: 9672ms (avg of 1 run)
+     Polyfill calls: 2222615
+     Top methods: Array.prototype.indexOf(1632946), Array.isArray(528908), Array.prototype.filter(46425), Array.prototype.reduce(5622), Array.prototype.map(5621)
+
+  🧪 Testing with minipoly-opt...
+     📄 Failure log: rq5/logs/lodash-minipoly-opt-run1.log
+     Pass: 6771/6794 (99.7%)
+     Time: 9640ms (avg of 1 run)
+     Polyfill calls: 2222615
+     Top methods: Array.prototype.indexOf(1632946), Array.isArray(528908), Array.prototype.filter(46425), Array.prototype.reduce(5622), Array.prototype.map(5621)
+
+──────────────────────────────────────────────────
+📚 underscore v1.13.7
+──────────────────────────────────────────────────
+  ⏭  Using cached underscore
+
+  🧪 Testing with pure...
+     Pass: 208/208 (100.0%)
+     Time: 6704ms (avg of 1 run)
+
+  🧪 Testing with core-js...
+     Pass: 208/208 (100.0%)
+     Time: 7820ms (avg of 1 run)
+     Polyfill calls: 1580478
+     Top methods: Map.prototype.get(409622), Set.prototype.add(273093), Array.isArray(251568), Map.prototype.set(192998), Array.prototype.some(91927)
+
+  🧪 Testing with minipoly...
+     Pass: 208/208 (100.0%)
+     Time: 9592ms (avg of 1 run)
+     Polyfill calls: 1580497
+     Top methods: Map.prototype.get(409622), Set.prototype.add(273093), Array.isArray(251569), Map.prototype.set(192998), Array.prototype.some(91927)
+
+  🧪 Testing with minipoly-opt...
+     Pass: 208/208 (100.0%)
+     Time: 7895ms (avg of 1 run)
+     Polyfill calls: 1580497
+     Top methods: Map.prototype.get(409622), Set.prototype.add(273093), Array.isArray(251569), Map.prototype.set(192998), Array.prototype.some(91927)
+
+──────────────────────────────────────────────────
+📚 ramda v0.30.1
+──────────────────────────────────────────────────
+  ⏭  Using cached ramda
+
+  🧪 Testing with pure...
+     Pass: 1192/1192 (100.0%)
+     Time: 1370ms (avg of 1 run)
+
+  🧪 Testing with core-js...
+     Pass: 1192/1192 (100.0%)
+     Time: 1358ms (avg of 1 run)
+     Polyfill calls: 1587945
+     Top methods: Array.isArray(1091770), Array.prototype.every(137859), String.fromCodePoint(133793), Array.prototype.indexOf(40357), Set.prototype.add(39672)
+
+  🧪 Testing with minipoly...
+     Pass: 1192/1192 (100.0%)
+     Time: 2405ms (avg of 1 run)
+     Polyfill calls: 1582831
+     Top methods: Array.isArray(1091776), Array.prototype.every(137859), String.fromCodePoint(131351), Array.prototype.indexOf(39789), Set.prototype.add(38488)
+
+  🧪 Testing with minipoly-opt...
+     Pass: 1192/1192 (100.0%)
+     Time: 1401ms (avg of 1 run)
+     Polyfill calls: 1582160
+     Top methods: Array.isArray(1091820), Array.prototype.every(137859), String.fromCodePoint(129869), Array.prototype.indexOf(39700), Set.prototype.add(38817)
+
+──────────────────────────────────────────────────
+📚 axios v1.7.9
+──────────────────────────────────────────────────
+  ⏭  Using cached axios
+
+  🧪 Testing with pure...
+     Pass: 195/195 (100.0%)
+     Time: 72193ms (avg of 1 run)
+
+  🧪 Testing with core-js...
+     Pass: 195/195 (100.0%)
+     Time: 72317ms (avg of 1 run)
+     Polyfill calls: 4284
+     Top methods: Array.prototype.includes(1535), Array.isArray(1129), Set.prototype.has(449), Array.prototype.filter(168), Set.prototype.add(136)
+
+  🧪 Testing with minipoly...
+     Pass: 195/195 (100.0%)
+     Time: 72256ms (avg of 1 run)
+     Polyfill calls: 4284
+     Top methods: Array.prototype.includes(1535), Array.isArray(1129), Set.prototype.has(449), Array.prototype.filter(168), Set.prototype.add(136)
+
+  🧪 Testing with minipoly-opt...
+     Pass: 195/195 (100.0%)
+     Time: 72230ms (avg of 1 run)
+     Polyfill calls: 4284
+     Top methods: Array.prototype.includes(1535), Array.isArray(1129), Set.prototype.has(449), Array.prototype.filter(168), Set.prototype.add(136)
+
+──────────────────────────────────────────────────
+📚 async v3.2.5
+──────────────────────────────────────────────────
+  ⏭  Using cached async
+
+  🧪 Testing with pure...
+     Pass: 690/690 (100.0%)
+     Time: 16890ms (avg of 1 run)
+
+  🧪 Testing with core-js...
+     Pass: 690/690 (100.0%)
+     Time: 16483ms (avg of 1 run)
+     Polyfill calls: 81618
+     Top methods: Array.prototype.indexOf(56397), Array.isArray(8020), Array.prototype.forEach(6992), WeakMap.prototype.get(3052), WeakMap.prototype.set(2289)
+
+  🧪 Testing with minipoly...
+     Pass: 690/690 (100.0%)
+     Time: 16386ms (avg of 1 run)
+     Polyfill calls: 81633
+     Top methods: Array.prototype.indexOf(56397), Array.isArray(8020), Array.prototype.forEach(7006), WeakMap.prototype.get(3052), WeakMap.prototype.set(2289)
+
+  🧪 Testing with minipoly-opt...
+     Pass: 690/690 (100.0%)
+     Time: 16505ms (avg of 1 run)
+     Polyfill calls: 81633
+     Top methods: Array.prototype.indexOf(56397), Array.isArray(8020), Array.prototype.forEach(7006), WeakMap.prototype.get(3052), WeakMap.prototype.set(2289)
+
+──────────────────────────────────────────────────
+📚 express v4.21.2
+──────────────────────────────────────────────────
+  ⏭  Using cached express
+
+  🧪 Testing with pure...
+     Pass: 1288/1288 (100.0%)
+     Time: 1283ms (avg of 1 run)
+
+  🧪 Testing with core-js...
+     Pass: 1288/1288 (100.0%)
+     Time: 1371ms (avg of 1 run)
+     Polyfill calls: 258939
+     Top methods: Array.isArray(141860), String.prototype.codePointAt(32615), Array.prototype.indexOf(17927), Array.prototype.forEach(16514), Array.prototype.reduce(16233)
+
+  🧪 Testing with minipoly...
+     Pass: 1288/1288 (100.0%)
+     Time: 1369ms (avg of 1 run)
+     Polyfill calls: 258939
+     Top methods: Array.isArray(141860), String.prototype.codePointAt(32615), Array.prototype.indexOf(17927), Array.prototype.forEach(16514), Array.prototype.reduce(16233)
+
+  🧪 Testing with minipoly-opt...
+     Pass: 1288/1288 (100.0%)
+     Time: 1349ms (avg of 1 run)
+     Polyfill calls: 258939
+     Top methods: Array.isArray(141860), String.prototype.codePointAt(32615), Array.prototype.indexOf(17927), Array.prototype.forEach(16514), Array.prototype.reduce(16233)
+
+──────────────────────────────────────────────────
+📚 ws v8.18.0
+──────────────────────────────────────────────────
+  ⏭  Using cached ws
+
+  🧪 Testing with pure...
+     Pass: 427/427 (100.0%)
+     Time: 2566ms (avg of 1 run)
+
+  🧪 Testing with core-js...
+     Pass: 427/427 (100.0%)
+     Time: 2447ms (avg of 1 run)
+     Polyfill calls: 238854
+     Top methods: Array.prototype.indexOf(85814), Array.prototype.map(63507), String.prototype.codePointAt(30762), Array.prototype.filter(12417), Array.prototype.forEach(8480)
+
+  🧪 Testing with minipoly...
+     Pass: 427/427 (100.0%)
+     Time: 2523ms (avg of 1 run)
+     Polyfill calls: 238854
+     Top methods: Array.prototype.indexOf(85814), Array.prototype.map(63507), String.prototype.codePointAt(30762), Array.prototype.filter(12417), Array.prototype.forEach(8480)
+
+  🧪 Testing with minipoly-opt...
+     Pass: 427/427 (100.0%)
+     Time: 2493ms (avg of 1 run)
+     Polyfill calls: 238854
+     Top methods: Array.prototype.indexOf(85814), Array.prototype.map(63507), String.prototype.codePointAt(30762), Array.prototype.filter(12417), Array.prototype.forEach(8480)
+
+
+✅ Full results saved to /artifact/rq5/output/rq5_result.json
+✅ Metrics saved to /artifact/rq5/output/rq5_metrics.json
+
+RQ5: Real-world usability across widely used JavaScript libraries
+Consistent with Table tab:rq5. Native = unmodified built-ins; es-shims computed but omitted (partial coverage).
+┌────────────┬─────────┬────────┬─────────────────────────┬────────────────────────┬────────────────────────┬────────────────────────┐
+│            │         │        │         Native          │        core-js         │        minipoly        │      minipoly-opt      │
+│ Library    │ Version │ Tests  ├────────────────┬────────┼───────────────┬────────┼───────────────┬────────┼───────────────┬────────┤
+│            │         │        │ Pass (%)       │ Time   │ Pass (%)      │ Time   │ Pass (%)      │ Time   │ Pass (%)      │ Time   │
+├────────────┼─────────┼────────┼────────────────┼────────┼───────────────┼────────┼───────────────┼────────┼───────────────┼────────┤
+│ lodash     │ 4.17.21 │ 6,794  │ 6,794 (100.0)  │ 9.7s   │ 6,771 (99.7)  │ 9.6s   │ 6,771 (99.7)  │ 9.7s   │ 6,771 (99.7)  │ 9.6s   │
+├────────────┼─────────┼────────┼────────────────┼────────┼───────────────┼────────┼───────────────┼────────┼───────────────┼────────┤
+│ underscore │ 1.13.7  │ 208    │ 208 (100.0)    │ 6.7s   │ 208 (100.0)   │ 7.8s   │ 208 (100.0)   │ 9.6s   │ 208 (100.0)   │ 7.9s   │
+├────────────┼─────────┼────────┼────────────────┼────────┼───────────────┼────────┼───────────────┼────────┼───────────────┼────────┤
+│ ramda      │ 0.30.1  │ 1,192  │ 1,192 (100.0)  │ 1.4s   │ 1,192 (100.0) │ 1.4s   │ 1,192 (100.0) │ 2.4s   │ 1,192 (100.0) │ 1.4s   │
+├────────────┼─────────┼────────┼────────────────┼────────┼───────────────┼────────┼───────────────┼────────┼───────────────┼────────┤
+│ axios      │ 1.7.9   │ 195    │ 195 (100.0)    │ 72.2s  │ 195 (100.0)   │ 72.3s  │ 195 (100.0)   │ 72.3s  │ 195 (100.0)   │ 72.2s  │
+├────────────┼─────────┼────────┼────────────────┼────────┼───────────────┼────────┼───────────────┼────────┼───────────────┼────────┤
+│ async      │ 3.2.5   │ 690    │ 690 (100.0)    │ 16.9s  │ 690 (100.0)   │ 16.5s  │ 690 (100.0)   │ 16.4s  │ 690 (100.0)   │ 16.5s  │
+├────────────┼─────────┼────────┼────────────────┼────────┼───────────────┼────────┼───────────────┼────────┼───────────────┼────────┤
+│ express    │ 4.21.2  │ 1,288  │ 1,288 (100.0)  │ 1.3s   │ 1,288 (100.0) │ 1.4s   │ 1,288 (100.0) │ 1.4s   │ 1,288 (100.0) │ 1.3s   │
+├────────────┼─────────┼────────┼────────────────┼────────┼───────────────┼────────┼───────────────┼────────┼───────────────┼────────┤
+│ ws         │ 8.18.0  │ 427    │ 427 (100.0)    │ 2.6s   │ 427 (100.0)   │ 2.4s   │ 427 (100.0)   │ 2.5s   │ 427 (100.0)   │ 2.5s   │
+├────────────┴─────────┼────────┼────────────────┼────────┼───────────────┼────────┼───────────────┼────────┼───────────────┼────────┤
+│ Total                │ 10,794 │ 10,794 (100.0) │ 110.7s │ 10,771 (99.8) │ 111.4s │ 10,771 (99.8) │ 114.2s │ 10,771 (99.8) │ 111.5s │
+└──────────────────────┴────────┴────────────────┴────────┴───────────────┴────────┴───────────────┴────────┴───────────────┴────────┘
+
+
+Built-ins left native after installing each polyfill (same deletions for all;
+spec aliases stay native and are checked too). A native left here is code the polyfill reused.
+  core-js: none
+  minipoly: none
+  minipoly-opt: none

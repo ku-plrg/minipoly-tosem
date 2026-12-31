@@ -1,0 +1,24 @@
+# keep the build context small; exclude large/regenerated content.
+# ECMA-262 git metadata is rebuilt from esmeta-minipoly/ecma262.bundle.
+/.git
+esmeta-minipoly/ecma262/.git
+esmeta-minipoly/ecma262/scripts/
+esmeta-minipoly/ecma262/.github/
+trash/
+node_modules/
+bundled/
+output/
+logs/
+**/target/
+esmeta-minipoly/project/project/
+polyfill/
+_temp_*.json
+_entry_*.js
+.DS_Store
+**/.DS_Store
+**/.omc/
+# saved images and experiment results
+/minipoly-artifact*.tar.gz
+/artifact-results*
+/results/
+esmeta-minipoly/bin/

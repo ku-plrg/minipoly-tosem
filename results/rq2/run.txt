@@ -1,0 +1,88 @@
+================================================================
+ RQ2: Automation (LoC) — generate polyfills (no test262), then table
+================================================================
+
+Selected: esmeta=es2026, core-js=3.47.0, targets=/artifact/config/targets/test262/es2026
+
+=== Step 0: Cleaning generated files ===
+Clean complete.
+
+=== Step 2: Generating minipoly (base) ===
+
+> /artifact/esmeta/bin/esmeta gen-poly -extract:target=es2026  -gen-poly:out=/artifact/polyfill/minipoly -silent
+- Packaged 64 built-ins into `/artifact/polyfill/minipoly`.
+  124 built-in functions, 9 accessors, 94 generated abstract operations, 32 manual abstract operations, 34 internal modules
+- WARNING: 2 operations have no
+  implementation; calls reaching them throw at runtime:
+    ArrayBufferByteLength (named by abstract/MakeTypedArrayWithBufferWitnessRecord)
+    AsyncGeneratorYield (named by abstract/Yield)
+- WARNING: 8 internal slots have no
+  workaround; objects the engine creates do not have them:
+    [[ArrayBufferData]] (used by abstract/IsDetachedBuffer)
+    [[ArrayLength]] (used by abstract/IsTypedArrayOutOfBounds)
+    [[AsyncGeneratorState]] (used by abstract/GetGeneratorKind)
+    [[BoundTargetFunction]] (used by abstract/OrdinaryHasInstance)
+    [[ByteOffset]] (used by abstract/IsTypedArrayOutOfBounds)
+    [[RegExpMatcher]] (used by abstract/IsRegExp)
+    [[TypedArrayName]] (used by ArrayIteratorPrototype.next)
+    [[ViewedArrayBuffer]] (used by abstract/IsTypedArrayOutOfBounds)
+
+=== Step 3: Generating minipoly-opt ===
+
+> /artifact/esmeta/bin/esmeta gen-poly -extract:target=es2026 -gen-poly:opt -gen-poly:out=/artifact/polyfill/minipoly-opt -silent
+- Packaged 64 built-ins into `/artifact/polyfill/minipoly-opt`.
+  124 built-in functions, 9 accessors, 89 generated abstract operations, 33 manual abstract operations, 54 internal modules (optimized)
+- WARNING: 2 operations have no
+  implementation; calls reaching them throw at runtime:
+    ArrayBufferByteLength (named by abstract/MakeTypedArrayWithBufferWitnessRecord)
+    AsyncGeneratorYield (named by abstract/Yield)
+- WARNING: 8 internal slots have no
+  workaround; objects the engine creates do not have them:
+    [[ArrayBufferData]] (used by abstract/IsDetachedBuffer)
+    [[ArrayLength]] (used by abstract/IsTypedArrayOutOfBounds)
+    [[AsyncGeneratorState]] (used by abstract/GetGeneratorKind)
+    [[BoundTargetFunction]] (used by abstract/OrdinaryHasInstance)
+    [[ByteOffset]] (used by abstract/IsTypedArrayOutOfBounds)
+    [[RegExpMatcher]] (used by abstract/IsRegExp)
+    [[TypedArrayName]] (used by ArrayIteratorPrototype.next)
+    [[ViewedArrayBuffer]] (used by abstract/IsTypedArrayOutOfBounds)
+
+=== Step 3.5: Switching core-js to 3.47.0 ===
+Using pre-vendored core-js-3.47.0 (offline).
+
+=== Skipping build + tests (--skip-test) ===
+
+=== Pipeline complete ===
+output/merged-loc.json not found — running merged build (webpack)...
+
+
+RQ2: Automation — implementation size (LoC) per object
+Consistent with Table tab:rq2-loc. Auto = spec-extracted, Man = hand-written AOs.
+┌──────────┬─────┬───────────────────────┬────────────────┬───────────────────────────┐
+│          │     │ Baseline (all manual) │    minipoly    │       minipoly-opt        │
+│ Object   │ #   ├───────────┬───────────┼────────┬───────┼────────┬───────┬──────────┤
+│          │     │ core-js   │ es-shims  │ Auto   │ Man.  │ Auto   │ Man.  │ Rules    │
+├──────────┼─────┼───────────┼───────────┼────────┼───────┼────────┼───────┼──────────┤
+│ Array    │ 31  │ 4,066     │ 10,877    │ 3,225  │ 584   │        │       │          │
+├──────────┼─────┼───────────┼───────────┼────────┼───────┼────────┼───────┼──────────┤
+│ String   │ 17  │ 2,216     │ 8,163     │ 1,037  │ 428   │        │       │          │
+├──────────┼─────┼───────────┼───────────┼────────┼───────┼────────┼───────┼──────────┤
+│ Iterator │ 17  │ 3,468     │ 6,224     │ 2,196  │ 489   │        │       │          │
+├──────────┼─────┼───────────┼───────────┼────────┼───────┼────────┼───────┼──────────┤
+│ Set      │ 20  │ 2,313     │ 5,880     │ 1,928  │ 431   │ 1,829  │ 576   │ 155 (14) │
+├──────────┼─────┼───────────┼───────────┼────────┼───────┼────────┼───────┼──────────┤
+│ WeakSet  │ 5   │ 1,882     │ --        │ 1,067  │ 368   │ 1,038  │ 457   │          │
+├──────────┼─────┼───────────┼───────────┼────────┼───────┼────────┼───────┼──────────┤
+│ Map      │ 16  │ 1,986     │ 3,163     │ 1,780  │ 415   │ 1,716  │ 564   │ 92 (7)   │
+├──────────┼─────┼───────────┼───────────┼────────┼───────┼────────┼───────┼──────────┤
+│ WeakMap  │ 7   │ 2,034     │ --        │ 1,203  │ 357   │ 1,162  │ 466   │          │
+├──────────┼─────┼───────────┼───────────┼────────┼───────┼────────┼───────┼──────────┤
+│ Promise  │ 14  │ 2,518     │ 8,031     │ 1,928  │ 377   │        │       │          │
+├──────────┼─────┼───────────┼───────────┼────────┼───────┼────────┼───────┼──────────┤
+│ Total    │ 127 │ 20,483    │ 42,338    │ 14,364 │ 3,449 │ 14,045 │ 4,074 │ 267 (25) │
+└──────────┴─────┴───────────┴───────────┴────────┴───────┴────────┴───────┴──────────┘
+  Rules total includes 4 general rules (20 LoC)
+
+  Automation ratio: 80.6% (14,364 auto / 17,813 total LoC)
+  Manual burden 3,449 LoC vs baselines core-js 20,483 (5.9×) / es-shims 42,338 (12.3×)
+

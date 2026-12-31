@@ -1,0 +1,14 @@
+name: Array.fromAsync
+deleteStmt: delete Array.fromAsync;
+testPattern: test/built-ins/Array/fromAsync/*.js
+sources:
+  core-js: core-js/actual/array/from-async
+  minipoly: ./polyfill/minipoly/Array.fromAsync.js
+  minipoly-opt: ./polyfill/minipoly-opt/Array.fromAsync.js
+# Modules installed before the source, in the test bundles only (not counted in
+# RQ2's LoC). MiniPoly's promise operations read the internal slots of its own
+# promises, so its Array.fromAsync needs its own Promise, which replaces the
+# host's. core-js works with any Promise and keeps the host's.
+requires:
+  minipoly: ./polyfill/minipoly/Promise.js
+  minipoly-opt: ./polyfill/minipoly-opt/Promise.js

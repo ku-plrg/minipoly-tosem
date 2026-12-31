@@ -1,0 +1,15 @@
+Running lodash tests.
+test.js invoked with arguments: ["/usr/local/bin/node","/artifact/rq5/libs/lodash/test/test"]
+Please wait.Please wait..Please wait...Please wait.  Please wait..Please wait...Please wait.  Please wait..Please wait...Please wait.  Please wait..Please wait...Please wait.  Please wait..             ----------------------------------------
+    PASS: 6794  FAIL: 0  TOTAL: 6794
+    Finished in 9370 milliseconds.
+----------------------------------------
+Running lodash/fp tests.
+----------------------------------------
+    PASS: 327  FAIL: 0  TOTAL: 327
+    Finished in 64 milliseconds.
+----------------------------------------
+
+══════ STDERR ══════
+(node:317) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)

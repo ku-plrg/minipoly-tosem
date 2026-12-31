@@ -1,0 +1,8 @@
+name: String.prototype.endsWith
+deleteStmt: delete String.prototype.endsWith;
+testPattern: test/built-ins/String/prototype/endsWith/*.js
+sources:
+  core-js: core-js/actual/string/ends-with
+  es-shims: es6-shim
+  minipoly: ./polyfill/minipoly/String.prototype.endsWith.js
+  minipoly-opt: ./polyfill/minipoly-opt/String.prototype.endsWith.js

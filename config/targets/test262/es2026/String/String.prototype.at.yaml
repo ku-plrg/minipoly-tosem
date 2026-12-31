@@ -1,0 +1,8 @@
+name: String.prototype.at
+deleteStmt: delete String.prototype.at;
+testPattern: test/built-ins/String/prototype/at/*.js
+sources:
+  core-js: core-js/actual/string/at
+  es-shims: String.prototype.at = require("string.prototype.at").shim();
+  minipoly: ./polyfill/minipoly/String.prototype.at.js
+  minipoly-opt: ./polyfill/minipoly-opt/String.prototype.at.js

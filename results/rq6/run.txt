@@ -1,0 +1,2287 @@
+================================================================
+ RQ6: State-machine lowering — ES2026, minipoly vs. minipoly-nosm
+================================================================
+
+Selected: esmeta=es2026, core-js=3.47.0, targets=/artifact/config/targets/test262/es2026
+
+=== Step 0: Cleaning generated files ===
+Clean complete.
+
+=== Step 2: Generating minipoly (base) ===
+
+> /artifact/esmeta/bin/esmeta gen-poly -extract:target=es2026  -gen-poly:out=/artifact/polyfill/minipoly -silent
+- Packaged 64 built-ins into `/artifact/polyfill/minipoly`.
+  124 built-in functions, 9 accessors, 94 generated abstract operations, 32 manual abstract operations, 34 internal modules
+- WARNING: 2 operations have no
+  implementation; calls reaching them throw at runtime:
+    ArrayBufferByteLength (named by abstract/MakeTypedArrayWithBufferWitnessRecord)
+    AsyncGeneratorYield (named by abstract/Yield)
+- WARNING: 8 internal slots have no
+  workaround; objects the engine creates do not have them:
+    [[ArrayBufferData]] (used by abstract/IsDetachedBuffer)
+    [[ArrayLength]] (used by abstract/IsTypedArrayOutOfBounds)
+    [[AsyncGeneratorState]] (used by abstract/GetGeneratorKind)
+    [[BoundTargetFunction]] (used by abstract/OrdinaryHasInstance)
+    [[ByteOffset]] (used by abstract/IsTypedArrayOutOfBounds)
+    [[RegExpMatcher]] (used by abstract/IsRegExp)
+    [[TypedArrayName]] (used by ArrayIteratorPrototype.next)
+    [[ViewedArrayBuffer]] (used by abstract/IsTypedArrayOutOfBounds)
+
+=== Step 3: Generating minipoly-opt ===
+
+> /artifact/esmeta/bin/esmeta gen-poly -extract:target=es2026 -gen-poly:opt -gen-poly:out=/artifact/polyfill/minipoly-opt -silent
+- Packaged 64 built-ins into `/artifact/polyfill/minipoly-opt`.
+  124 built-in functions, 9 accessors, 89 generated abstract operations, 33 manual abstract operations, 54 internal modules (optimized)
+- WARNING: 2 operations have no
+  implementation; calls reaching them throw at runtime:
+    ArrayBufferByteLength (named by abstract/MakeTypedArrayWithBufferWitnessRecord)
+    AsyncGeneratorYield (named by abstract/Yield)
+- WARNING: 8 internal slots have no
+  workaround; objects the engine creates do not have them:
+    [[ArrayBufferData]] (used by abstract/IsDetachedBuffer)
+    [[ArrayLength]] (used by abstract/IsTypedArrayOutOfBounds)
+    [[AsyncGeneratorState]] (used by abstract/GetGeneratorKind)
+    [[BoundTargetFunction]] (used by abstract/OrdinaryHasInstance)
+    [[ByteOffset]] (used by abstract/IsTypedArrayOutOfBounds)
+    [[RegExpMatcher]] (used by abstract/IsRegExp)
+    [[TypedArrayName]] (used by ArrayIteratorPrototype.next)
+    [[ViewedArrayBuffer]] (used by abstract/IsTypedArrayOutOfBounds)
+
+=== Step 3.1: Generating minipoly without the state-machine lowering ===
+
+> /artifact/esmeta/bin/esmeta gen-poly -extract:target=es2026 -gen-poly:no-sm -gen-poly:skip-unsupported -gen-poly:out=/artifact/polyfill/minipoly-nosm -silent
+- WARNING: skipped 14 algorithms using
+  metalanguage the translator does not support yet:
+    metalanguage/polyfill/a suspending execution (14): AsyncBlockStart, AsyncIteratorClose, CreateMapIterator, CreateSetIterator, GeneratorStart, INTRINSICS.Array.fromAsync, INTRINSICS.Iterator.concat, INTRINSICS.Iterator.prototype.drop, INTRINSICS.Iterator.prototype.filter, INTRINSICS.Iterator.prototype.flatMap, INTRINSICS.Iterator.prototype.map, INTRINSICS.Iterator.prototype.take, INTRINSICS.String.prototype[%Symbol.iterator%], Yield
+- Packaged 62 built-ins into `/artifact/polyfill/minipoly-nosm`.
+  116 built-in functions, 9 accessors, 83 generated abstract operations, 32 manual abstract operations, 34 internal modules
+- WARNING: 3 operations have no
+  implementation; calls reaching them throw at runtime:
+    CreateMapIterator (named by Map, skipped: metalanguage/polyfill/a suspending execution)
+    CreateSetIterator (named by Set, skipped: metalanguage/polyfill/a suspending execution)
+    ArrayBufferByteLength (named by abstract/MakeTypedArrayWithBufferWitnessRecord)
+- WARNING: 11 internal slots have no
+  workaround; objects the engine creates do not have them:
+    [[ArrayBufferData]] (used by abstract/IsDetachedBuffer)
+    [[ArrayLength]] (used by abstract/IsTypedArrayOutOfBounds)
+    [[BoundTargetFunction]] (used by abstract/OrdinaryHasInstance)
+    [[ByteOffset]] (used by abstract/IsTypedArrayOutOfBounds)
+    [[GeneratorBrand]] (used by abstract/GeneratorValidate)
+    [[GeneratorContext]] (used by abstract/GeneratorResume)
+    [[GeneratorState]] (used by IteratorHelperPrototype.return)
+    [[RegExpMatcher]] (used by abstract/IsRegExp)
+    [[TypedArrayName]] (used by ArrayIteratorPrototype.next)
+    [[UnderlyingIterators]] (used by IteratorHelperPrototype.return)
+    [[ViewedArrayBuffer]] (used by abstract/IsTypedArrayOutOfBounds)
+
+=== Step 3.5: Switching core-js to 3.47.0 ===
+Using pre-vendored core-js-3.47.0 (offline).
+
+=== Step 4: Running build + tests ===
+
+> node src/index.js all
+📦 Starting Build Phase...
+
+🔹 Target: Array.from
+   - Bundling [core-js]... ✅
+   - Skipping [es-shims]: No source defined.
+   - Bundling [minipoly]... ✅
+   - Bundling [minipoly-nosm]... ✅
+   - Bundling [minipoly-opt]... ✅
+
+🔹 Target: Array.fromAsync
+   - Bundling [core-js]... ✅
+   - Skipping [es-shims]: No source defined.
+   - Bundling [minipoly]... ✅
+   - Bundling [minipoly-nosm]... ✅
+   - Bundling [minipoly-opt]... ✅
+
+🔹 Target: Array.isArray
+   - Bundling [core-js]... ✅
+   - Bundling [es-shims]... ✅
+   - Bundling [minipoly]... ✅
+   - Bundling [minipoly-nosm]... ✅
+   - Bundling [minipoly-opt]... ✅
+
+🔹 Target: Array.of
+   - Bundling [core-js]... ✅
+   - Skipping [es-shims]: No source defined.
+   - Bundling [minipoly]... ✅
+   - Bundling [minipoly-nosm]... ✅
+   - Bundling [minipoly-opt]... ✅
+
+🔹 Target: Array.prototype.at
+   - Bundling [core-js]... ✅
+   - Bundling [es-shims]... ✅
+   - Bundling [minipoly]... ✅
+   - Bundling [minipoly-nosm]... ✅
+   - Bundling [minipoly-opt]... ✅
+
+🔹 Target: Array.prototype.copyWithin
+   - Bundling [core-js]... ✅
+   - Bundling [es-shims]... ✅
+   - Bundling [minipoly]... ✅
+   - Bundling [minipoly-nosm]... ✅
+   - Bundling [minipoly-opt]... ✅
+
+🔹 Target: Array.prototype.entries
+   - Bundling [core-js]... ✅
+   - Bundling [es-shims]... ✅
+   - Bundling [minipoly]... ✅
+   - Bundling [minipoly-nosm]... ✅
+   - Bundling [minipoly-opt]... ✅
+
+🔹 Target: Array.prototype.every
+   - Bundling [core-js]... ✅
+   - Bundling [es-shims]... ✅
+   - Bundling [minipoly]... ✅
+   - Bundling [minipoly-nosm]... ✅
+   - Bundling [minipoly-opt]... ✅
+
+🔹 Target: Array.prototype.fill
+   - Bundling [core-js]... ✅
+   - Bundling [es-shims]... ✅
+   - Bundling [minipoly]... ✅
+   - Bundling [minipoly-nosm]... ✅
+   - Bundling [minipoly-opt]... ✅
+
+🔹 Target: Array.prototype.filter
+   - Bundling [core-js]... ✅
+   - Bundling [es-shims]... ✅
+   - Bundling [minipoly]... ✅
+   - Bundling [minipoly-nosm]... ✅
+   - Bundling [minipoly-opt]... ✅
+
+🔹 Target: Array.prototype.find
+   - Bundling [core-js]... ✅
+   - Bundling [es-shims]... ✅
+   - Bundling [minipoly]... ✅
+   - Bundling [minipoly-nosm]... ✅
+   - Bundling [minipoly-opt]... ✅
+
+🔹 Target: Array.prototype.findIndex
+   - Bundling [core-js]... ✅
+   - Bundling [es-shims]... ✅
+   - Bundling [minipoly]... ✅
+   - Bundling [minipoly-nosm]... ✅
+   - Bundling [minipoly-opt]... ✅
+
+🔹 Target: Array.prototype.findLast
+   - Bundling [core-js]... ✅
+   - Bundling [es-shims]... ✅
+   - Bundling [minipoly]... ✅
+   - Bundling [minipoly-nosm]... ✅
+   - Bundling [minipoly-opt]... ✅
+
+🔹 Target: Array.prototype.findLastIndex
+   - Bundling [core-js]... ✅
+   - Bundling [es-shims]... ✅
+   - Bundling [minipoly]... ✅
+   - Bundling [minipoly-nosm]... ✅
+   - Bundling [minipoly-opt]... ✅
+
+🔹 Target: Array.prototype.flat
+   - Bundling [core-js]... ✅
+   - Bundling [es-shims]... ✅
+   - Bundling [minipoly]... ✅
+   - Bundling [minipoly-nosm]... ✅
+   - Bundling [minipoly-opt]... ✅
+
+🔹 Target: Array.prototype.flatMap
+   - Bundling [core-js]... ✅
+   - Bundling [es-shims]... ✅
+   - Bundling [minipoly]... ✅
+   - Bundling [minipoly-nosm]... ✅
+   - Bundling [minipoly-opt]... ✅
+
+🔹 Target: Array.prototype.forEach
+   - Bundling [core-js]... ✅
+   - Bundling [es-shims]... ✅
+   - Bundling [minipoly]... ✅
+   - Bundling [minipoly-nosm]... ✅
+   - Bundling [minipoly-opt]... ✅
+
+🔹 Target: Array.prototype.includes
+   - Bundling [core-js]... ✅
+   - Bundling [es-shims]... ✅
+   - Bundling [minipoly]... ✅
+   - Bundling [minipoly-nosm]... ✅
+   - Bundling [minipoly-opt]... ✅
+
+🔹 Target: Array.prototype.indexOf
+   - Bundling [core-js]... ✅
+   - Bundling [es-shims]... ✅
+   - Bundling [minipoly]... ✅
+   - Bundling [minipoly-nosm]... ✅
+   - Bundling [minipoly-opt]... ✅
+
+🔹 Target: Array.prototype.keys
+   - Bundling [core-js]... ✅
+   - Bundling [es-shims]... ✅
+   - Bundling [minipoly]... ✅
+   - Bundling [minipoly-nosm]... ✅
+   - Bundling [minipoly-opt]... ✅
+
+🔹 Target: Array.prototype.lastIndexOf
+   - Bundling [core-js]... ✅
+   - Bundling [es-shims]... ✅
+   - Bundling [minipoly]... ✅
+   - Bundling [minipoly-nosm]... ✅
+   - Bundling [minipoly-opt]... ✅
+
+🔹 Target: Array.prototype.map
+   - Bundling [core-js]... ✅
+   - Bundling [es-shims]... ✅
+   - Bundling [minipoly]... ✅
+   - Bundling [minipoly-nosm]... ✅
+   - Bundling [minipoly-opt]... ✅
+
+🔹 Target: Array.prototype.reduce
+   - Bundling [core-js]... ✅
+   - Bundling [es-shims]... ✅
+   - Bundling [minipoly]... ✅
+   - Bundling [minipoly-nosm]... ✅
+   - Bundling [minipoly-opt]... ✅
+
+🔹 Target: Array.prototype.reduceRight
+   - Bundling [core-js]... ✅
+   - Bundling [es-shims]... ✅
+   - Bundling [minipoly]... ✅
+   - Bundling [minipoly-nosm]... ✅
+   - Bundling [minipoly-opt]... ✅
+
+🔹 Target: Array.prototype.some
+   - Bundling [core-js]... ✅
+   - Bundling [es-shims]... ✅
+   - Bundling [minipoly]... ✅
+   - Bundling [minipoly-nosm]... ✅
+   - Bundling [minipoly-opt]... ✅
+
+🔹 Target: Array.prototype.toReversed
+   - Bundling [core-js]... ✅
+   - Bundling [es-shims]... ✅
+   - Bundling [minipoly]... ✅
+   - Bundling [minipoly-nosm]... ✅
+   - Bundling [minipoly-opt]... ✅
+
+🔹 Target: Array.prototype.toSorted
+   - Bundling [core-js]... ✅
+   - Bundling [es-shims]... ✅
+   - Bundling [minipoly]... ✅
+   - Bundling [minipoly-nosm]... ✅
+   - Bundling [minipoly-opt]... ✅
+
+🔹 Target: Array.prototype.toSpliced
+   - Bundling [core-js]... ✅
+   - Bundling [es-shims]... ✅
+   - Bundling [minipoly]... ✅
+   - Bundling [minipoly-nosm]... ✅
+   - Bundling [minipoly-opt]... ✅
+
+🔹 Target: Array.prototype.values
+   - Bundling [core-js]... ✅
+   - Bundling [es-shims]... ✅
+   - Bundling [minipoly]... ✅
+   - Bundling [minipoly-nosm]... ✅
+   - Bundling [minipoly-opt]... ✅
+
+🔹 Target: Array.prototype.with
+   - Bundling [core-js]... ✅
+   - Bundling [es-shims]... ✅
+   - Bundling [minipoly]... ✅
+   - Bundling [minipoly-nosm]... ✅
+   - Bundling [minipoly-opt]... ✅
+
+🔹 Target: Array.prototype[Symbol.unscopables]
+   - Bundling [core-js]... ✅
+   - Skipping [es-shims]: No source defined.
+   - Bundling [minipoly]... ✅
+   - Bundling [minipoly-nosm]... ✅
+   - Bundling [minipoly-opt]... ✅
+
+🔹 Target: String.fromCodePoint
+   - Bundling [core-js]... ✅
+   - Bundling [es-shims]... ✅
+   - Bundling [minipoly]... ✅
+   - Bundling [minipoly-nosm]... ✅
+   - Bundling [minipoly-opt]... ✅
+
+🔹 Target: String.prototype.at
+   - Bundling [core-js]... ✅
+   - Bundling [es-shims]... ✅
+   - Bundling [minipoly]... ✅
+   - Bundling [minipoly-nosm]... ✅
+   - Bundling [minipoly-opt]... ✅
+
+🔹 Target: String.prototype.codePointAt
+   - Bundling [core-js]... ✅
+   - Bundling [es-shims]... ✅
+   - Bundling [minipoly]... ✅
+   - Bundling [minipoly-nosm]... ✅
+   - Bundling [minipoly-opt]... ✅
+
+🔹 Target: String.prototype.endsWith
+   - Bundling [core-js]... ✅
+   - Bundling [es-shims]... ✅
+   - Bundling [minipoly]... ✅
+   - Bundling [minipoly-nosm]... ✅
+   - Bundling [minipoly-opt]... ✅
+
+🔹 Target: String.prototype.includes
+   - Bundling [core-js]... ✅
+   - Bundling [es-shims]... ✅
+   - Bundling [minipoly]... ✅
+   - Bundling [minipoly-nosm]... ✅
+   - Bundling [minipoly-opt]... ✅
+
+🔹 Target: String.prototype.isWellFormed
+   - Bundling [core-js]... ✅
+   - Bundling [es-shims]... ✅
+   - Bundling [minipoly]... ✅
+   - Bundling [minipoly-nosm]... ✅
+   - Bundling [minipoly-opt]... ✅
+
+🔹 Target: String.prototype.padEnd
+   - Bundling [core-js]... ✅
+   - Bundling [es-shims]... ✅
+   - Bundling [minipoly]... ✅
+   - Bundling [minipoly-nosm]... ✅
+   - Bundling [minipoly-opt]... ✅
+
+🔹 Target: String.prototype.padStart
+   - Bundling [core-js]... ✅
+   - Bundling [es-shims]... ✅
+   - Bundling [minipoly]... ✅
+   - Bundling [minipoly-nosm]... ✅
+   - Bundling [minipoly-opt]... ✅
+
+🔹 Target: String.prototype.replaceAll
+   - Bundling [core-js]... ✅
+   - Bundling [es-shims]... ✅
+   - Bundling [minipoly]... ✅
+   - Bundling [minipoly-nosm]... ✅
+   - Bundling [minipoly-opt]... ✅
+
+🔹 Target: String.prototype.startsWith
+   - Bundling [core-js]... ✅
+   - Bundling [es-shims]... ✅
+   - Bundling [minipoly]... ✅
+   - Bundling [minipoly-nosm]... ✅
+   - Bundling [minipoly-opt]... ✅
+
+🔹 Target: String.prototype.toWellFormed
+   - Bundling [core-js]... ✅
+   - Bundling [es-shims]... ✅
+   - Bundling [minipoly]... ✅
+   - Bundling [minipoly-nosm]... ✅
+   - Bundling [minipoly-opt]... ✅
+
+🔹 Target: String.prototype.trim
+   - Bundling [core-js]... ✅
+   - Bundling [es-shims]... ✅
+   - Bundling [minipoly]... ✅
+   - Bundling [minipoly-nosm]... ✅
+   - Bundling [minipoly-opt]... ✅
+
+🔹 Target: String.prototype.trimEnd
+   - Bundling [core-js]... ✅
+   - Bundling [es-shims]... ✅
+   - Bundling [minipoly]... ✅
+   - Bundling [minipoly-nosm]... ✅
+   - Bundling [minipoly-opt]... ✅
+
+🔹 Target: String.prototype.trimStart
+   - Bundling [core-js]... ✅
+   - Bundling [es-shims]... ✅
+   - Bundling [minipoly]... ✅
+   - Bundling [minipoly-nosm]... ✅
+   - Bundling [minipoly-opt]... ✅
+
+🔹 Target: String.prototype[Symbol.iterator]
+   - Bundling [core-js]... ✅
+   - Skipping [es-shims]: No source defined.
+   - Bundling [minipoly]... ✅
+   - Bundling [minipoly-nosm]... ✅
+   - Bundling [minipoly-opt]... ✅
+
+🔹 Target: String.raw
+   - Bundling [core-js]... ✅
+   - Bundling [es-shims]... ✅
+   - Bundling [minipoly]... ✅
+   - Bundling [minipoly-nosm]... ✅
+   - Bundling [minipoly-opt]... ✅
+
+🔹 Target: StringIteratorPrototype.next
+   - Bundling [core-js]... ✅ (reused)
+   - Skipping [es-shims]: No source defined.
+   - Bundling [minipoly]... ✅ (reused)
+   - Bundling [minipoly-nosm]... ✅ (reused)
+   - Bundling [minipoly-opt]... ✅ (reused)
+
+🔹 Target: Iterator
+   - Bundling [core-js]... ✅
+   - Bundling [es-shims]... ✅
+   - Bundling [minipoly]... ✅
+   - Bundling [minipoly-nosm]... ✅
+   - Bundling [minipoly-opt]... ✅
+
+🔹 Target: Iterator.concat
+   - Bundling [core-js]... ✅ (reused)
+   - Bundling [es-shims]... ✅ (reused)
+   - Bundling [minipoly]... ✅ (reused)
+   - Bundling [minipoly-nosm]... ✅ (reused)
+   - Bundling [minipoly-opt]... ✅ (reused)
+
+🔹 Target: Iterator.from
+   - Bundling [core-js]... ✅ (reused)
+   - Bundling [es-shims]... ✅ (reused)
+   - Bundling [minipoly]... ✅ (reused)
+   - Bundling [minipoly-nosm]... ✅ (reused)
+   - Bundling [minipoly-opt]... ✅ (reused)
+
+🔹 Target: Iterator.prototype.constructor
+   - Bundling [core-js]... ✅ (reused)
+   - Bundling [es-shims]... ✅ (reused)
+   - Bundling [minipoly]... ✅ (reused)
+   - Bundling [minipoly-nosm]... ✅ (reused)
+   - Bundling [minipoly-opt]... ✅ (reused)
+
+🔹 Target: Iterator.prototype.drop
+   - Bundling [core-js]... ✅ (reused)
+   - Bundling [es-shims]... ✅ (reused)
+   - Bundling [minipoly]... ✅ (reused)
+   - Bundling [minipoly-nosm]... ✅ (reused)
+   - Bundling [minipoly-opt]... ✅ (reused)
+
+🔹 Target: Iterator.prototype.every
+   - Bundling [core-js]... ✅ (reused)
+   - Bundling [es-shims]... ✅ (reused)
+   - Bundling [minipoly]... ✅ (reused)
+   - Bundling [minipoly-nosm]... ✅ (reused)
+   - Bundling [minipoly-opt]... ✅ (reused)
+
+🔹 Target: Iterator.prototype.filter
+   - Bundling [core-js]... ✅ (reused)
+   - Bundling [es-shims]... ✅ (reused)
+   - Bundling [minipoly]... ✅ (reused)
+   - Bundling [minipoly-nosm]... ✅ (reused)
+   - Bundling [minipoly-opt]... ✅ (reused)
+
+🔹 Target: Iterator.prototype.find
+   - Bundling [core-js]... ✅ (reused)
+   - Bundling [es-shims]... ✅ (reused)
+   - Bundling [minipoly]... ✅ (reused)
+   - Bundling [minipoly-nosm]... ✅ (reused)
+   - Bundling [minipoly-opt]... ✅ (reused)
+
+🔹 Target: Iterator.prototype.flatMap
+   - Bundling [core-js]... ✅ (reused)
+   - Bundling [es-shims]... ✅ (reused)
+   - Bundling [minipoly]... ✅ (reused)
+   - Bundling [minipoly-nosm]... ✅ (reused)
+   - Bundling [minipoly-opt]... ✅ (reused)
+
+🔹 Target: Iterator.prototype.forEach
+   - Bundling [core-js]... ✅ (reused)
+   - Bundling [es-shims]... ✅ (reused)
+   - Bundling [minipoly]... ✅ (reused)
+   - Bundling [minipoly-nosm]... ✅ (reused)
+   - Bundling [minipoly-opt]... ✅ (reused)
+
+🔹 Target: Iterator.prototype.map
+   - Bundling [core-js]... ✅ (reused)
+   - Bundling [es-shims]... ✅ (reused)
+   - Bundling [minipoly]... ✅ (reused)
+   - Bundling [minipoly-nosm]... ✅ (reused)
+   - Bundling [minipoly-opt]... ✅ (reused)
+
+🔹 Target: Iterator.prototype.reduce
+   - Bundling [core-js]... ✅ (reused)
+   - Bundling [es-shims]... ✅ (reused)
+   - Bundling [minipoly]... ✅ (reused)
+   - Bundling [minipoly-nosm]... ✅ (reused)
+   - Bundling [minipoly-opt]... ✅ (reused)
+
+🔹 Target: Iterator.prototype.some
+   - Bundling [core-js]... ✅ (reused)
+   - Bundling [es-shims]... ✅ (reused)
+   - Bundling [minipoly]... ✅ (reused)
+   - Bundling [minipoly-nosm]... ✅ (reused)
+   - Bundling [minipoly-opt]... ✅ (reused)
+
+🔹 Target: Iterator.prototype.take
+   - Bundling [core-js]... ✅ (reused)
+   - Bundling [es-shims]... ✅ (reused)
+   - Bundling [minipoly]... ✅ (reused)
+   - Bundling [minipoly-nosm]... ✅ (reused)
+   - Bundling [minipoly-opt]... ✅ (reused)
+
+🔹 Target: Iterator.prototype.toArray
+   - Bundling [core-js]... ✅ (reused)
+   - Bundling [es-shims]... ✅ (reused)
+   - Bundling [minipoly]... ✅ (reused)
+   - Bundling [minipoly-nosm]... ✅ (reused)
+   - Bundling [minipoly-opt]... ✅ (reused)
+
+🔹 Target: Iterator.prototype[Symbol.iterator]
+   - Bundling [core-js]... ✅
+   - Bundling [es-shims]... ✅
+   - Bundling [minipoly]... ✅
+   - Bundling [minipoly-nosm]... ✅
+   - Bundling [minipoly-opt]... ✅
+
+🔹 Target: Iterator.prototype[Symbol.toStringTag]
+   - Bundling [core-js]... ✅ (reused)
+   - Bundling [es-shims]... ✅ (reused)
+   - Bundling [minipoly]... ✅ (reused)
+   - Bundling [minipoly-nosm]... ✅ (reused)
+   - Bundling [minipoly-opt]... ✅ (reused)
+
+🔹 Target: Set
+   - Bundling [core-js]... ✅
+   - Bundling [es-shims]... ✅
+   - Bundling [minipoly]... ✅
+   - Bundling [minipoly-nosm]... ✅
+   - Bundling [minipoly-opt]... ✅
+
+🔹 Target: Set.prototype.add
+   - Bundling [core-js]... ✅ (reused)
+   - Bundling [es-shims]... ✅
+   - Bundling [minipoly]... ✅ (reused)
+   - Bundling [minipoly-nosm]... ✅ (reused)
+   - Bundling [minipoly-opt]... ✅ (reused)
+
+🔹 Target: Set.prototype.clear
+   - Bundling [core-js]... ✅ (reused)
+   - Bundling [es-shims]... ✅ (reused)
+   - Bundling [minipoly]... ✅ (reused)
+   - Bundling [minipoly-nosm]... ✅ (reused)
+   - Bundling [minipoly-opt]... ✅ (reused)
+
+🔹 Target: Set.prototype.constructor
+   - Bundling [core-js]... ✅ (reused)
+   - Skipping [es-shims]: No source defined.
+   - Bundling [minipoly]... ✅ (reused)
+   - Bundling [minipoly-nosm]... ✅ (reused)
+   - Bundling [minipoly-opt]... ✅ (reused)
+
+🔹 Target: Set.prototype.delete
+   - Bundling [core-js]... ✅ (reused)
+   - Bundling [es-shims]... ✅ (reused)
+   - Bundling [minipoly]... ✅ (reused)
+   - Bundling [minipoly-nosm]... ✅ (reused)
+   - Bundling [minipoly-opt]... ✅ (reused)
+
+🔹 Target: Set.prototype.difference
+   - Bundling [core-js]... ✅ (reused)
+   - Bundling [es-shims]... ✅
+   - Bundling [minipoly]... ✅ (reused)
+   - Bundling [minipoly-nosm]... ✅ (reused)
+   - Bundling [minipoly-opt]... ✅ (reused)
+
+🔹 Target: Set.prototype.entries
+   - Bundling [core-js]... ✅ (reused)
+   - Bundling [es-shims]... ✅ (reused)
+   - Bundling [minipoly]... ✅ (reused)
+   - Bundling [minipoly-nosm]... ✅ (reused)
+   - Bundling [minipoly-opt]... ✅ (reused)
+
+🔹 Target: Set.prototype.forEach
+   - Bundling [core-js]... ✅ (reused)
+   - Bundling [es-shims]... ✅ (reused)
+   - Bundling [minipoly]... ✅ (reused)
+   - Bundling [minipoly-nosm]... ✅ (reused)
+   - Bundling [minipoly-opt]... ✅ (reused)
+
+🔹 Target: Set.prototype.has
+   - Bundling [core-js]... ✅ (reused)
+   - Bundling [es-shims]... ✅ (reused)
+   - Bundling [minipoly]... ✅ (reused)
+   - Bundling [minipoly-nosm]... ✅ (reused)
+   - Bundling [minipoly-opt]... ✅ (reused)
+
+🔹 Target: Set.prototype.intersection
+   - Bundling [core-js]... ✅ (reused)
+   - Bundling [es-shims]... ✅
+   - Bundling [minipoly]... ✅ (reused)
+   - Bundling [minipoly-nosm]... ✅ (reused)
+   - Bundling [minipoly-opt]... ✅ (reused)
+
+🔹 Target: Set.prototype.isDisjointFrom
+   - Bundling [core-js]... ✅ (reused)
+   - Bundling [es-shims]... ✅
+   - Bundling [minipoly]... ✅ (reused)
+   - Bundling [minipoly-nosm]... ✅ (reused)
+   - Bundling [minipoly-opt]... ✅ (reused)
+
+🔹 Target: Set.prototype.isSubsetOf
+   - Bundling [core-js]... ✅ (reused)
+   - Bundling [es-shims]... ✅
+   - Bundling [minipoly]... ✅ (reused)
+   - Bundling [minipoly-nosm]... ✅ (reused)
+   - Bundling [minipoly-opt]... ✅ (reused)
+
+🔹 Target: Set.prototype.isSupersetOf
+   - Bundling [core-js]... ✅ (reused)
+   - Bundling [es-shims]... ✅
+   - Bundling [minipoly]... ✅ (reused)
+   - Bundling [minipoly-nosm]... ✅ (reused)
+   - Bundling [minipoly-opt]... ✅ (reused)
+
+🔹 Target: Set.prototype.keys
+   - Bundling [core-js]... ✅ (reused)
+   - Bundling [es-shims]... ✅ (reused)
+   - Bundling [minipoly]... ✅ (reused)
+   - Bundling [minipoly-nosm]... ✅ (reused)
+   - Bundling [minipoly-opt]... ✅ (reused)
+
+🔹 Target: Set.prototype.size
+   - Bundling [core-js]... ✅ (reused)
+   - Bundling [es-shims]... ✅ (reused)
+   - Bundling [minipoly]... ✅ (reused)
+   - Bundling [minipoly-nosm]... ✅ (reused)
+   - Bundling [minipoly-opt]... ✅ (reused)
+
+🔹 Target: Set.prototype.symmetricDifference
+   - Bundling [core-js]... ✅ (reused)
+   - Bundling [es-shims]... ✅
+   - Bundling [minipoly]... ✅ (reused)
+   - Bundling [minipoly-nosm]... ✅ (reused)
+   - Bundling [minipoly-opt]... ✅ (reused)
+
+🔹 Target: Set.prototype.union
+   - Bundling [core-js]... ✅ (reused)
+   - Bundling [es-shims]... ✅
+   - Bundling [minipoly]... ✅ (reused)
+   - Bundling [minipoly-nosm]... ✅ (reused)
+   - Bundling [minipoly-opt]... ✅ (reused)
+
+🔹 Target: Set.prototype.values
+   - Bundling [core-js]... ✅ (reused)
+   - Bundling [es-shims]... ✅ (reused)
+   - Bundling [minipoly]... ✅ (reused)
+   - Bundling [minipoly-nosm]... ✅ (reused)
+   - Bundling [minipoly-opt]... ✅ (reused)
+
+🔹 Target: Set[Symbol.species]
+   - Bundling [core-js]... ✅ (reused)
+   - Bundling [es-shims]... ✅ (reused)
+   - Bundling [minipoly]... ✅ (reused)
+   - Bundling [minipoly-nosm]... ✅ (reused)
+   - Bundling [minipoly-opt]... ✅ (reused)
+
+🔹 Target: SetIteratorPrototype.next
+   - Bundling [core-js]... ✅ (reused)
+   - Bundling [es-shims]... ✅ (reused)
+   - Bundling [minipoly]... ✅ (reused)
+   - Bundling [minipoly-nosm]... ✅ (reused)
+   - Bundling [minipoly-opt]... ✅ (reused)
+
+🔹 Target: Map
+   - Bundling [core-js]... ✅
+   - Bundling [es-shims]... ✅
+   - Bundling [minipoly]... ✅
+   - Bundling [minipoly-nosm]... ✅
+   - Bundling [minipoly-opt]... ✅
+
+🔹 Target: Map.groupBy
+   - Bundling [core-js]... ✅ (reused)
+   - Bundling [es-shims]... ✅
+   - Bundling [minipoly]... ✅ (reused)
+   - Bundling [minipoly-nosm]... ✅ (reused)
+   - Bundling [minipoly-opt]... ✅ (reused)
+
+🔹 Target: Map.prototype.clear
+   - Bundling [core-js]... ✅ (reused)
+   - Bundling [es-shims]... ✅ (reused)
+   - Bundling [minipoly]... ✅ (reused)
+   - Bundling [minipoly-nosm]... ✅ (reused)
+   - Bundling [minipoly-opt]... ✅ (reused)
+
+🔹 Target: Map.prototype.delete
+   - Bundling [core-js]... ✅ (reused)
+   - Bundling [es-shims]... ✅ (reused)
+   - Bundling [minipoly]... ✅ (reused)
+   - Bundling [minipoly-nosm]... ✅ (reused)
+   - Bundling [minipoly-opt]... ✅ (reused)
+
+🔹 Target: Map.prototype.entries
+   - Bundling [core-js]... ✅ (reused)
+   - Bundling [es-shims]... ✅ (reused)
+   - Bundling [minipoly]... ✅ (reused)
+   - Bundling [minipoly-nosm]... ✅ (reused)
+   - Bundling [minipoly-opt]... ✅ (reused)
+
+🔹 Target: Map.prototype.forEach
+   - Bundling [core-js]... ✅ (reused)
+   - Bundling [es-shims]... ✅ (reused)
+   - Bundling [minipoly]... ✅ (reused)
+   - Bundling [minipoly-nosm]... ✅ (reused)
+   - Bundling [minipoly-opt]... ✅ (reused)
+
+🔹 Target: Map.prototype.get
+   - Bundling [core-js]... ✅ (reused)
+   - Bundling [es-shims]... ✅ (reused)
+   - Bundling [minipoly]... ✅ (reused)
+   - Bundling [minipoly-nosm]... ✅ (reused)
+   - Bundling [minipoly-opt]... ✅ (reused)
+
+🔹 Target: Map.prototype.getOrInsert
+   - Bundling [core-js]... ✅ (reused)
+   - Bundling [es-shims]... ✅
+   - Bundling [minipoly]... ✅ (reused)
+   - Bundling [minipoly-nosm]... ✅ (reused)
+   - Bundling [minipoly-opt]... ✅ (reused)
+
+🔹 Target: Map.prototype.getOrInsertComputed
+   - Bundling [core-js]... ✅ (reused)
+   - Bundling [es-shims]... ✅
+   - Bundling [minipoly]... ✅ (reused)
+   - Bundling [minipoly-nosm]... ✅ (reused)
+   - Bundling [minipoly-opt]... ✅ (reused)
+
+🔹 Target: Map.prototype.has
+   - Bundling [core-js]... ✅ (reused)
+   - Bundling [es-shims]... ✅ (reused)
+   - Bundling [minipoly]... ✅ (reused)
+   - Bundling [minipoly-nosm]... ✅ (reused)
+   - Bundling [minipoly-opt]... ✅ (reused)
+
+🔹 Target: Map.prototype.keys
+   - Bundling [core-js]... ✅ (reused)
+   - Bundling [es-shims]... ✅ (reused)
+   - Bundling [minipoly]... ✅ (reused)
+   - Bundling [minipoly-nosm]... ✅ (reused)
+   - Bundling [minipoly-opt]... ✅ (reused)
+
+🔹 Target: Map.prototype.set
+   - Bundling [core-js]... ✅ (reused)
+   - Bundling [es-shims]... ✅ (reused)
+   - Bundling [minipoly]... ✅ (reused)
+   - Bundling [minipoly-nosm]... ✅ (reused)
+   - Bundling [minipoly-opt]... ✅ (reused)
+
+🔹 Target: Map.prototype.size
+   - Bundling [core-js]... ✅ (reused)
+   - Bundling [es-shims]... ✅ (reused)
+   - Bundling [minipoly]... ✅ (reused)
+   - Bundling [minipoly-nosm]... ✅ (reused)
+   - Bundling [minipoly-opt]... ✅ (reused)
+
+🔹 Target: Map.prototype.values
+   - Bundling [core-js]... ✅ (reused)
+   - Bundling [es-shims]... ✅ (reused)
+   - Bundling [minipoly]... ✅ (reused)
+   - Bundling [minipoly-nosm]... ✅ (reused)
+   - Bundling [minipoly-opt]... ✅ (reused)
+
+🔹 Target: Map[Symbol.species]
+   - Bundling [core-js]... ✅ (reused)
+   - Bundling [es-shims]... ✅ (reused)
+   - Bundling [minipoly]... ✅ (reused)
+   - Bundling [minipoly-nosm]... ✅ (reused)
+   - Bundling [minipoly-opt]... ✅ (reused)
+
+🔹 Target: MapIteratorPrototype.next
+   - Bundling [core-js]... ✅ (reused)
+   - Bundling [es-shims]... ✅ (reused)
+   - Bundling [minipoly]... ✅ (reused)
+   - Bundling [minipoly-nosm]... ✅ (reused)
+   - Bundling [minipoly-opt]... ✅ (reused)
+
+🔹 Target: Promise
+   - Bundling [core-js]... ✅
+   - Skipping [es-shims]: No source defined.
+   - Bundling [minipoly]... ✅
+   - Bundling [minipoly-nosm]... ✅
+   - Bundling [minipoly-opt]... ✅
+
+🔹 Target: Promise.all
+   - Bundling [core-js]... ✅ (reused)
+   - Skipping [es-shims]: No source defined.
+   - Bundling [minipoly]... ✅ (reused)
+   - Bundling [minipoly-nosm]... ✅ (reused)
+   - Bundling [minipoly-opt]... ✅ (reused)
+
+🔹 Target: Promise.allSettled
+   - Bundling [core-js]... ✅
+   - Bundling [es-shims]... ✅
+   - Bundling [minipoly]... ✅
+   - Bundling [minipoly-nosm]... ✅
+   - Bundling [minipoly-opt]... ✅
+
+🔹 Target: Promise.any
+   - Bundling [core-js]... ✅ (reused)
+   - Bundling [es-shims]... ✅
+   - Bundling [minipoly]... ✅ (reused)
+   - Bundling [minipoly-nosm]... ✅ (reused)
+   - Bundling [minipoly-opt]... ✅ (reused)
+
+🔹 Target: Promise.prototype
+   - Bundling [core-js]... ✅ (reused)
+   - Skipping [es-shims]: No source defined.
+   - Bundling [minipoly]... ✅ (reused)
+   - Bundling [minipoly-nosm]... ✅ (reused)
+   - Bundling [minipoly-opt]... ✅ (reused)
+
+🔹 Target: Promise.prototype.catch
+   - Bundling [core-js]... ✅ (reused)
+   - Skipping [es-shims]: No source defined.
+   - Bundling [minipoly]... ✅ (reused)
+   - Bundling [minipoly-nosm]... ✅ (reused)
+   - Bundling [minipoly-opt]... ✅ (reused)
+
+🔹 Target: Promise.prototype.finally
+   - Bundling [core-js]... ✅ (reused)
+   - Bundling [es-shims]... ✅
+   - Bundling [minipoly]... ✅ (reused)
+   - Bundling [minipoly-nosm]... ✅ (reused)
+   - Bundling [minipoly-opt]... ✅ (reused)
+
+🔹 Target: Promise.prototype.then
+   - Bundling [core-js]... ✅ (reused)
+   - Skipping [es-shims]: No source defined.
+   - Bundling [minipoly]... ✅ (reused)
+   - Bundling [minipoly-nosm]... ✅ (reused)
+   - Bundling [minipoly-opt]... ✅ (reused)
+
+🔹 Target: Promise.race
+   - Bundling [core-js]... ✅ (reused)
+   - Skipping [es-shims]: No source defined.
+   - Bundling [minipoly]... ✅ (reused)
+   - Bundling [minipoly-nosm]... ✅ (reused)
+   - Bundling [minipoly-opt]... ✅ (reused)
+
+🔹 Target: Promise.reject
+   - Bundling [core-js]... ✅ (reused)
+   - Skipping [es-shims]: No source defined.
+   - Bundling [minipoly]... ✅ (reused)
+   - Bundling [minipoly-nosm]... ✅ (reused)
+   - Bundling [minipoly-opt]... ✅ (reused)
+
+🔹 Target: Promise.resolve
+   - Bundling [core-js]... ✅ (reused)
+   - Skipping [es-shims]: No source defined.
+   - Bundling [minipoly]... ✅ (reused)
+   - Bundling [minipoly-nosm]... ✅ (reused)
+   - Bundling [minipoly-opt]... ✅ (reused)
+
+🔹 Target: Promise.try
+   - Bundling [core-js]... ✅ (reused)
+   - Bundling [es-shims]... ✅
+   - Bundling [minipoly]... ✅ (reused)
+   - Bundling [minipoly-nosm]... ✅ (reused)
+   - Bundling [minipoly-opt]... ✅ (reused)
+
+🔹 Target: Promise.withResolvers
+   - Bundling [core-js]... ✅ (reused)
+   - Bundling [es-shims]... ✅
+   - Bundling [minipoly]... ✅ (reused)
+   - Bundling [minipoly-nosm]... ✅ (reused)
+   - Bundling [minipoly-opt]... ✅ (reused)
+
+🔹 Target: Promise[Symbol.species]
+   - Bundling [core-js]... ✅ (reused)
+   - Skipping [es-shims]: No source defined.
+   - Bundling [minipoly]... ✅ (reused)
+   - Bundling [minipoly-nosm]... ✅ (reused)
+   - Bundling [minipoly-opt]... ✅ (reused)
+
+🔹 Target: WeakSet
+   - Bundling [core-js]... ✅
+   - Skipping [es-shims]: No source defined.
+   - Bundling [minipoly]... ✅
+   - Bundling [minipoly-nosm]... ✅
+   - Bundling [minipoly-opt]... ✅
+
+🔹 Target: WeakSet.prototype.add
+   - Bundling [core-js]... ✅ (reused)
+   - Skipping [es-shims]: No source defined.
+   - Bundling [minipoly]... ✅ (reused)
+   - Bundling [minipoly-nosm]... ✅ (reused)
+   - Bundling [minipoly-opt]... ✅ (reused)
+
+🔹 Target: WeakSet.prototype.constructor
+   - Bundling [core-js]... ✅ (reused)
+   - Skipping [es-shims]: No source defined.
+   - Bundling [minipoly]... ✅ (reused)
+   - Bundling [minipoly-nosm]... ✅ (reused)
+   - Bundling [minipoly-opt]... ✅ (reused)
+
+🔹 Target: WeakSet.prototype.delete
+   - Bundling [core-js]... ✅ (reused)
+   - Skipping [es-shims]: No source defined.
+   - Bundling [minipoly]... ✅ (reused)
+   - Bundling [minipoly-nosm]... ✅ (reused)
+   - Bundling [minipoly-opt]... ✅ (reused)
+
+🔹 Target: WeakSet.prototype.has
+   - Bundling [core-js]... ✅ (reused)
+   - Skipping [es-shims]: No source defined.
+   - Bundling [minipoly]... ✅ (reused)
+   - Bundling [minipoly-nosm]... ✅ (reused)
+   - Bundling [minipoly-opt]... ✅ (reused)
+
+🔹 Target: WeakMap
+   - Bundling [core-js]... ✅
+   - Skipping [es-shims]: No source defined.
+   - Bundling [minipoly]... ✅
+   - Bundling [minipoly-nosm]... ✅
+   - Bundling [minipoly-opt]... ✅
+
+🔹 Target: WeakMap.prototype.delete
+   - Bundling [core-js]... ✅ (reused)
+   - Skipping [es-shims]: No source defined.
+   - Bundling [minipoly]... ✅ (reused)
+   - Bundling [minipoly-nosm]... ✅ (reused)
+   - Bundling [minipoly-opt]... ✅ (reused)
+
+🔹 Target: WeakMap.prototype.get
+   - Bundling [core-js]... ✅ (reused)
+   - Skipping [es-shims]: No source defined.
+   - Bundling [minipoly]... ✅ (reused)
+   - Bundling [minipoly-nosm]... ✅ (reused)
+   - Bundling [minipoly-opt]... ✅ (reused)
+
+🔹 Target: WeakMap.prototype.getOrInsert
+   - Bundling [core-js]... ✅ (reused)
+   - Skipping [es-shims]: No source defined.
+   - Bundling [minipoly]... ✅ (reused)
+   - Bundling [minipoly-nosm]... ✅ (reused)
+   - Bundling [minipoly-opt]... ✅ (reused)
+
+🔹 Target: WeakMap.prototype.getOrInsertComputed
+   - Bundling [core-js]... ✅ (reused)
+   - Skipping [es-shims]: No source defined.
+   - Bundling [minipoly]... ✅ (reused)
+   - Bundling [minipoly-nosm]... ✅ (reused)
+   - Bundling [minipoly-opt]... ✅ (reused)
+
+🔹 Target: WeakMap.prototype.has
+   - Bundling [core-js]... ✅ (reused)
+   - Skipping [es-shims]: No source defined.
+   - Bundling [minipoly]... ✅ (reused)
+   - Bundling [minipoly-nosm]... ✅ (reused)
+   - Bundling [minipoly-opt]... ✅ (reused)
+
+🔹 Target: WeakMap.prototype.set
+   - Bundling [core-js]... ✅ (reused)
+   - Skipping [es-shims]: No source defined.
+   - Bundling [minipoly]... ✅ (reused)
+   - Bundling [minipoly-nosm]... ✅ (reused)
+   - Bundling [minipoly-opt]... ✅ (reused)
+
+✨ Build Phase Complete. (325 bundle(s) reused)
+
+🧪 Starting Test Phase...
+
+🔹 Testing: Array.from
+   - Running [native]... ✅ 100.00% (90/90)
+   - Running [core-js]... ✅ 93.33% (84/90)
+   - [es-shims] Bundle not found (skipping)
+   - Running [minipoly]... ✅ 100.00% (90/90)
+   - Running [minipoly-nosm]... ✅ 100.00% (90/90)
+   - Running [minipoly-opt]... ✅ 100.00% (90/90)
+
+🔹 Testing: Array.fromAsync
+   - Running [native]... ✅ 100.00% (186/186)
+   - Running [core-js]... ✅ 86.02% (160/186)
+   - [es-shims] Bundle not found (skipping)
+   - Running [minipoly]... ✅ 100.00% (186/186)
+   - Running [minipoly-nosm]... ✅ 0.00% (0/186)
+   - Running [minipoly-opt]... ✅ 100.00% (186/186)
+
+🔹 Testing: Array.isArray
+   - Running [native]... ✅ 100.00% (58/58)
+   - Running [core-js]... ✅ 96.55% (56/58)
+   - Running [es-shims]... ✅ 96.55% (56/58)
+   - Running [minipoly]... ✅ 100.00% (58/58)
+   - Running [minipoly-nosm]... ✅ 100.00% (58/58)
+   - Running [minipoly-opt]... ✅ 100.00% (58/58)
+
+🔹 Testing: Array.of
+   - Running [native]... ✅ 100.00% (32/32)
+   - Running [core-js]... ✅ 93.75% (30/32)
+   - [es-shims] Bundle not found (skipping)
+   - Running [minipoly]... ✅ 100.00% (32/32)
+   - Running [minipoly-nosm]... ✅ 100.00% (32/32)
+   - Running [minipoly-opt]... ✅ 100.00% (32/32)
+
+🔹 Testing: Array.prototype.at
+   - Running [native]... ✅ 100.00% (26/26)
+   - Running [core-js]... ✅ 100.00% (26/26)
+   - Running [es-shims]... ✅ 100.00% (26/26)
+   - Running [minipoly]... ✅ 100.00% (26/26)
+   - Running [minipoly-nosm]... ✅ 100.00% (26/26)
+   - Running [minipoly-opt]... ✅ 100.00% (26/26)
+
+🔹 Testing: Array.prototype.copyWithin
+   - Running [native]... ✅ 100.00% (78/78)
+   - Running [core-js]... ✅ 97.44% (76/78)
+   - Running [es-shims]... ✅ 97.44% (76/78)
+   - Running [minipoly]... ✅ 100.00% (78/78)
+   - Running [minipoly-nosm]... ✅ 100.00% (78/78)
+   - Running [minipoly-opt]... ✅ 100.00% (78/78)
+
+🔹 Testing: Array.prototype.entries
+   - Running [native]... ✅ 100.00% (24/24)
+   - Running [core-js]... ✅ 83.33% (20/24)
+   - Running [es-shims]... ✅ 50.00% (12/24)
+   - Running [minipoly]... ✅ 91.67% (22/24)
+   - Running [minipoly-nosm]... ✅ 91.67% (22/24)
+   - Running [minipoly-opt]... ✅ 91.67% (22/24)
+
+🔹 Testing: Array.prototype.every
+   - Running [native]... ✅ 100.00% (433/433)
+   - Running [core-js]... ✅ 99.54% (431/433)
+   - Running [es-shims]... ✅ 96.77% (419/433)
+   - Running [minipoly]... ✅ 100.00% (433/433)
+   - Running [minipoly-nosm]... ✅ 100.00% (433/433)
+   - Running [minipoly-opt]... ✅ 100.00% (433/433)
+
+🔹 Testing: Array.prototype.fill
+   - Running [native]... ✅ 100.00% (44/44)
+   - Running [core-js]... ✅ 95.45% (42/44)
+   - Running [es-shims]... ✅ 95.45% (42/44)
+   - Running [minipoly]... ✅ 100.00% (44/44)
+   - Running [minipoly-nosm]... ✅ 100.00% (44/44)
+   - Running [minipoly-opt]... ✅ 100.00% (44/44)
+
+🔹 Testing: Array.prototype.filter
+   - Running [native]... ✅ 100.00% (480/480)
+   - Running [core-js]... ✅ 96.25% (462/480)
+   - Running [es-shims]... ✅ 91.67% (440/480)
+   - Running [minipoly]... ✅ 100.00% (480/480)
+   - Running [minipoly-nosm]... ✅ 100.00% (480/480)
+   - Running [minipoly-opt]... ✅ 100.00% (480/480)
+
+🔹 Testing: Array.prototype.find
+   - Running [native]... ✅ 100.00% (44/44)
+   - Running [core-js]... ✅ 95.45% (42/44)
+   - Running [es-shims]... ✅ 95.45% (42/44)
+   - Running [minipoly]... ✅ 100.00% (44/44)
+   - Running [minipoly-nosm]... ✅ 100.00% (44/44)
+   - Running [minipoly-opt]... ✅ 100.00% (44/44)
+
+🔹 Testing: Array.prototype.findIndex
+   - Running [native]... ✅ 100.00% (44/44)
+   - Running [core-js]... ✅ 95.45% (42/44)
+   - Running [es-shims]... ✅ 95.45% (42/44)
+   - Running [minipoly]... ✅ 100.00% (44/44)
+   - Running [minipoly-nosm]... ✅ 100.00% (44/44)
+   - Running [minipoly-opt]... ✅ 100.00% (44/44)
+
+🔹 Testing: Array.prototype.findLast
+   - Running [native]... ✅ 100.00% (46/46)
+   - Running [core-js]... ✅ 95.65% (44/46)
+   - Running [es-shims]... ✅ 95.65% (44/46)
+   - Running [minipoly]... ✅ 100.00% (46/46)
+   - Running [minipoly-nosm]... ✅ 100.00% (46/46)
+   - Running [minipoly-opt]... ✅ 100.00% (46/46)
+
+🔹 Testing: Array.prototype.findLastIndex
+   - Running [native]... ✅ 100.00% (46/46)
+   - Running [core-js]... ✅ 95.65% (44/46)
+   - Running [es-shims]... ✅ 95.65% (44/46)
+   - Running [minipoly]... ✅ 100.00% (46/46)
+   - Running [minipoly-nosm]... ✅ 100.00% (46/46)
+   - Running [minipoly-opt]... ✅ 100.00% (46/46)
+
+🔹 Testing: Array.prototype.flat
+   - Running [native]... ✅ 100.00% (38/38)
+   - Running [core-js]... ✅ 84.21% (32/38)
+   - Running [es-shims]... ✅ 94.74% (36/38)
+   - Running [minipoly]... ✅ 100.00% (38/38)
+   - Running [minipoly-nosm]... ✅ 100.00% (38/38)
+   - Running [minipoly-opt]... ✅ 100.00% (38/38)
+
+🔹 Testing: Array.prototype.flatMap
+   - Running [native]... ✅ 100.00% (47/47)
+   - Running [core-js]... ✅ 82.98% (39/47)
+   - Running [es-shims]... ✅ 95.74% (45/47)
+   - Running [minipoly]... ✅ 100.00% (47/47)
+   - Running [minipoly-nosm]... ✅ 100.00% (47/47)
+   - Running [minipoly-opt]... ✅ 100.00% (47/47)
+
+🔹 Testing: Array.prototype.forEach
+   - Running [native]... ✅ 100.00% (376/376)
+   - Running [core-js]... ✅ 99.47% (374/376)
+   - Running [es-shims]... ✅ 97.87% (368/376)
+   - Running [minipoly]... ✅ 100.00% (376/376)
+   - Running [minipoly-nosm]... ✅ 100.00% (376/376)
+   - Running [minipoly-opt]... ✅ 100.00% (376/376)
+
+🔹 Testing: Array.prototype.includes
+   - Running [native]... ✅ 100.00% (60/60)
+   - Running [core-js]... ✅ 96.67% (58/60)
+   - Running [es-shims]... ✅ 86.67% (52/60)
+   - Running [minipoly]... ✅ 100.00% (60/60)
+   - Running [minipoly-nosm]... ✅ 100.00% (60/60)
+   - Running [minipoly-opt]... ✅ 100.00% (60/60)
+
+🔹 Testing: Array.prototype.indexOf
+   - Running [native]... ✅ 100.00% (401/401)
+   - Running [core-js]... ✅ 99.50% (399/401)
+   - Running [es-shims]... ✅ 94.51% (379/401)
+   - Running [minipoly]... ✅ 100.00% (401/401)
+   - Running [minipoly-nosm]... ✅ 100.00% (401/401)
+   - Running [minipoly-opt]... ✅ 100.00% (401/401)
+
+🔹 Testing: Array.prototype.keys
+   - Running [native]... ✅ 100.00% (24/24)
+   - Running [core-js]... ✅ 75.00% (18/24)
+   - Running [es-shims]... ✅ 50.00% (12/24)
+   - Running [minipoly]... ✅ 83.33% (20/24)
+   - Running [minipoly-nosm]... ✅ 83.33% (20/24)
+   - Running [minipoly-opt]... ✅ 83.33% (20/24)
+
+🔹 Testing: Array.prototype.lastIndexOf
+   - Running [native]... ✅ 100.00% (395/395)
+   - Running [core-js]... ✅ 99.49% (393/395)
+   - Running [es-shims]... ✅ 95.95% (379/395)
+   - Running [minipoly]... ✅ 100.00% (395/395)
+   - Running [minipoly-nosm]... ✅ 100.00% (395/395)
+   - Running [minipoly-opt]... ✅ 100.00% (395/395)
+
+🔹 Testing: Array.prototype.map
+   - Running [native]... ✅ 100.00% (429/429)
+   - Running [core-js]... ✅ 94.87% (407/429)
+   - Running [es-shims]... ✅ 86.95% (373/429)
+   - Running [minipoly]... ✅ 100.00% (429/429)
+   - Running [minipoly-nosm]... ✅ 100.00% (429/429)
+   - Running [minipoly-opt]... ✅ 100.00% (429/429)
+
+🔹 Testing: Array.prototype.reduce
+   - Running [native]... ✅ 100.00% (517/517)
+   - Running [core-js]... ✅ 99.61% (515/517)
+   - Running [es-shims]... ✅ 98.45% (509/517)
+   - Running [minipoly]... ✅ 100.00% (517/517)
+   - Running [minipoly-nosm]... ✅ 100.00% (517/517)
+   - Running [minipoly-opt]... ✅ 100.00% (517/517)
+
+🔹 Testing: Array.prototype.reduceRight
+   - Running [native]... ✅ 100.00% (517/517)
+   - Running [core-js]... ✅ 99.61% (515/517)
+   - Running [es-shims]... ✅ 98.07% (507/517)
+   - Running [minipoly]... ✅ 100.00% (517/517)
+   - Running [minipoly-nosm]... ✅ 100.00% (517/517)
+   - Running [minipoly-opt]... ✅ 100.00% (517/517)
+
+🔹 Testing: Array.prototype.some
+   - Running [native]... ✅ 100.00% (434/434)
+   - Running [core-js]... ✅ 99.54% (432/434)
+   - Running [es-shims]... ✅ 96.31% (418/434)
+   - Running [minipoly]... ✅ 100.00% (434/434)
+   - Running [minipoly-nosm]... ✅ 100.00% (434/434)
+   - Running [minipoly-opt]... ✅ 100.00% (434/434)
+
+🔹 Testing: Array.prototype.toReversed
+   - Running [native]... ✅ 100.00% (34/34)
+   - Running [core-js]... ✅ 94.12% (32/34)
+   - Running [es-shims]... ✅ 94.12% (32/34)
+   - Running [minipoly]... ✅ 100.00% (34/34)
+   - Running [minipoly-nosm]... ✅ 100.00% (34/34)
+   - Running [minipoly-opt]... ✅ 100.00% (34/34)
+
+🔹 Testing: Array.prototype.toSorted
+   - Running [native]... ✅ 100.00% (42/42)
+   - Running [core-js]... ✅ 95.24% (40/42)
+   - Running [es-shims]... ✅ 95.24% (40/42)
+   - Running [minipoly]... ✅ 100.00% (42/42)
+   - Running [minipoly-nosm]... ✅ 100.00% (42/42)
+   - Running [minipoly-opt]... ✅ 100.00% (42/42)
+
+🔹 Testing: Array.prototype.toSpliced
+   - Running [native]... ✅ 100.00% (60/60)
+   - Running [core-js]... ✅ 96.67% (58/60)
+   - Running [es-shims]... ✅ 96.67% (58/60)
+   - Running [minipoly]... ✅ 100.00% (60/60)
+   - Running [minipoly-nosm]... ✅ 100.00% (60/60)
+   - Running [minipoly-opt]... ✅ 100.00% (60/60)
+
+🔹 Testing: Array.prototype.values
+   - Running [native]... ✅ 100.00% (24/24)
+   - Running [core-js]... ✅ 100.00% (24/24)
+   - Running [es-shims]... ✅ 100.00% (24/24)
+   - Running [minipoly]... ✅ 100.00% (24/24)
+   - Running [minipoly-nosm]... ✅ 100.00% (24/24)
+   - Running [minipoly-opt]... ✅ 100.00% (24/24)
+
+🔹 Testing: Array.prototype.with
+   - Running [native]... ✅ 100.00% (42/42)
+   - Running [core-js]... ✅ 95.24% (40/42)
+   - Running [es-shims]... ✅ 95.24% (40/42)
+   - Running [minipoly]... ✅ 100.00% (42/42)
+   - Running [minipoly-nosm]... ✅ 100.00% (42/42)
+   - Running [minipoly-opt]... ✅ 100.00% (42/42)
+
+🔹 Testing: Array.prototype[Symbol.unscopables]
+   - Running [native]... ✅ 100.00% (8/8)
+   - Running [core-js]... ✅ 100.00% (8/8)
+   - [es-shims] Bundle not found (skipping)
+   - Running [minipoly]... ✅ 100.00% (8/8)
+   - Running [minipoly-nosm]... ✅ 100.00% (8/8)
+   - Running [minipoly-opt]... ✅ 100.00% (8/8)
+
+🔹 Testing: String.fromCodePoint
+   - Running [native]... ✅ 100.00% (22/22)
+   - Running [core-js]... ✅ 90.91% (20/22)
+   - Running [es-shims]... ✅ 90.91% (20/22)
+   - Running [minipoly]... ✅ 100.00% (22/22)
+   - Running [minipoly-nosm]... ✅ 100.00% (22/22)
+   - Running [minipoly-opt]... ✅ 100.00% (22/22)
+
+🔹 Testing: String.prototype.at
+   - Running [native]... ✅ 100.00% (22/22)
+   - Running [core-js]... ✅ 100.00% (22/22)
+   - Running [es-shims]... ✅ 100.00% (22/22)
+   - Running [minipoly]... ✅ 100.00% (22/22)
+   - Running [minipoly-nosm]... ✅ 100.00% (22/22)
+   - Running [minipoly-opt]... ✅ 100.00% (22/22)
+
+🔹 Testing: String.prototype.codePointAt
+   - Running [native]... ✅ 100.00% (32/32)
+   - Running [core-js]... ✅ 93.75% (30/32)
+   - Running [es-shims]... ✅ 93.75% (30/32)
+   - Running [minipoly]... ✅ 100.00% (32/32)
+   - Running [minipoly-nosm]... ✅ 100.00% (32/32)
+   - Running [minipoly-opt]... ✅ 100.00% (32/32)
+
+🔹 Testing: String.prototype.endsWith
+   - Running [native]... ✅ 100.00% (54/54)
+   - Running [core-js]... ✅ 96.30% (52/54)
+   - Running [es-shims]... ✅ 96.30% (52/54)
+   - Running [minipoly]... ✅ 100.00% (54/54)
+   - Running [minipoly-nosm]... ✅ 100.00% (54/54)
+   - Running [minipoly-opt]... ✅ 100.00% (54/54)
+
+🔹 Testing: String.prototype.includes
+   - Running [native]... ✅ 100.00% (54/54)
+   - Running [core-js]... ✅ 96.30% (52/54)
+   - Running [es-shims]... ✅ 96.30% (52/54)
+   - Running [minipoly]... ✅ 100.00% (54/54)
+   - Running [minipoly-nosm]... ✅ 100.00% (54/54)
+   - Running [minipoly-opt]... ✅ 100.00% (54/54)
+
+🔹 Testing: String.prototype.isWellFormed
+   - Running [native]... ✅ 100.00% (16/16)
+   - Running [core-js]... ✅ 87.50% (14/16)
+   - Running [es-shims]... ✅ 87.50% (14/16)
+   - Running [minipoly]... ✅ 100.00% (16/16)
+   - Running [minipoly-nosm]... ✅ 100.00% (16/16)
+   - Running [minipoly-opt]... ✅ 100.00% (16/16)
+
+🔹 Testing: String.prototype.padEnd
+   - Running [native]... ✅ 100.00% (26/26)
+   - Running [core-js]... ✅ 92.31% (24/26)
+   - Running [es-shims]... ✅ 76.92% (20/26)
+   - Running [minipoly]... ✅ 100.00% (26/26)
+   - Running [minipoly-nosm]... ✅ 100.00% (26/26)
+   - Running [minipoly-opt]... ✅ 100.00% (26/26)
+
+🔹 Testing: String.prototype.padStart
+   - Running [native]... ✅ 100.00% (26/26)
+   - Running [core-js]... ✅ 92.31% (24/26)
+   - Running [es-shims]... ✅ 76.92% (20/26)
+   - Running [minipoly]... ✅ 100.00% (26/26)
+   - Running [minipoly-nosm]... ✅ 100.00% (26/26)
+   - Running [minipoly-opt]... ✅ 100.00% (26/26)
+
+🔹 Testing: String.prototype.replaceAll
+   - Running [native]... ✅ 100.00% (90/90)
+   - Running [core-js]... ✅ 97.78% (88/90)
+   - Running [es-shims]... ✅ 71.11% (64/90)
+   - Running [minipoly]... ✅ 100.00% (90/90)
+   - Running [minipoly-nosm]... ✅ 100.00% (90/90)
+   - Running [minipoly-opt]... ✅ 100.00% (90/90)
+
+🔹 Testing: String.prototype.startsWith
+   - Running [native]... ✅ 100.00% (42/42)
+   - Running [core-js]... ✅ 95.24% (40/42)
+   - Running [es-shims]... ✅ 95.24% (40/42)
+   - Running [minipoly]... ✅ 100.00% (42/42)
+   - Running [minipoly-nosm]... ✅ 100.00% (42/42)
+   - Running [minipoly-opt]... ✅ 100.00% (42/42)
+
+🔹 Testing: String.prototype.toWellFormed
+   - Running [native]... ✅ 100.00% (16/16)
+   - Running [core-js]... ✅ 87.50% (14/16)
+   - Running [es-shims]... ✅ 87.50% (14/16)
+   - Running [minipoly]... ✅ 100.00% (16/16)
+   - Running [minipoly-nosm]... ✅ 100.00% (16/16)
+   - Running [minipoly-opt]... ✅ 100.00% (16/16)
+
+🔹 Testing: String.prototype.trim
+   - Running [native]... ✅ 100.00% (258/258)
+   - Running [core-js]... ✅ 99.22% (256/258)
+   - Running [es-shims]... ✅ 99.22% (256/258)
+   - Running [minipoly]... ✅ 100.00% (258/258)
+   - Running [minipoly-nosm]... ✅ 100.00% (258/258)
+   - Running [minipoly-opt]... ✅ 100.00% (258/258)
+
+🔹 Testing: String.prototype.trimEnd
+   - Running [native]... ✅ 100.00% (46/46)
+   - Running [core-js]... ✅ 95.65% (44/46)
+   - Running [es-shims]... ✅ 100.00% (46/46)
+   - Running [minipoly]... ✅ 100.00% (46/46)
+   - Running [minipoly-nosm]... ✅ 100.00% (46/46)
+   - Running [minipoly-opt]... ✅ 100.00% (46/46)
+
+🔹 Testing: String.prototype.trimStart
+   - Running [native]... ✅ 100.00% (46/46)
+   - Running [core-js]... ✅ 95.65% (44/46)
+   - Running [es-shims]... ✅ 100.00% (46/46)
+   - Running [minipoly]... ✅ 100.00% (46/46)
+   - Running [minipoly-nosm]... ✅ 100.00% (46/46)
+   - Running [minipoly-opt]... ✅ 100.00% (46/46)
+
+🔹 Testing: String.prototype[Symbol.iterator]
+   - Running [native]... ✅ 100.00% (12/12)
+   - Running [core-js]... ✅ 66.67% (8/12)
+   - [es-shims] Bundle not found (skipping)
+   - Running [minipoly]... ✅ 100.00% (12/12)
+   - Running [minipoly-nosm]... ✅ 16.67% (2/12)
+   - Running [minipoly-opt]... ✅ 100.00% (12/12)
+
+🔹 Testing: String.raw
+   - Running [native]... ✅ 100.00% (60/60)
+   - Running [core-js]... ✅ 96.67% (58/60)
+   - Running [es-shims]... ✅ 96.67% (58/60)
+   - Running [minipoly]... ✅ 100.00% (60/60)
+   - Running [minipoly-nosm]... ✅ 100.00% (60/60)
+   - Running [minipoly-opt]... ✅ 100.00% (60/60)
+
+🔹 Testing: StringIteratorPrototype.next
+   - Running [native]... ✅ 100.00% (10/10)
+   - Running [core-js]... ✅ 100.00% (10/10)
+   - [es-shims] Bundle not found (skipping)
+   - Running [minipoly]... ✅ 100.00% (10/10)
+   - Running [minipoly-nosm]... ✅ 0.00% (0/10)
+   - Running [minipoly-opt]... ✅ 100.00% (10/10)
+
+🔹 Testing: Iterator
+   - Running [native]... ✅ 100.00% (16/16)
+   - Running [core-js]... ✅ 87.50% (14/16)
+   - Running [es-shims]... ✅ 87.50% (14/16)
+   - Running [minipoly]... ✅ 87.50% (14/16)
+   - Running [minipoly-nosm]... ✅ 87.50% (14/16)
+   - Running [minipoly-opt]... ✅ 87.50% (14/16)
+
+🔹 Testing: Iterator.concat
+   - Running [native]... ✅ 100.00% (64/64)
+   - Running [core-js]... ✅ 87.50% (56/64)
+   - Running [es-shims]... ✅ 100.00% (64/64)
+   - Running [minipoly]... ✅ 100.00% (64/64)
+   - Running [minipoly-nosm]... ✅ 9.38% (6/64)
+   - Running [minipoly-opt]... ✅ 100.00% (64/64)
+
+🔹 Testing: Iterator.from
+   - Running [native]... ✅ 100.00% (38/38)
+   - Running [core-js]... ✅ 78.95% (30/38)
+   - Running [es-shims]... ✅ 94.74% (36/38)
+   - Running [minipoly]... ✅ 100.00% (38/38)
+   - Running [minipoly-nosm]... ✅ 100.00% (38/38)
+   - Running [minipoly-opt]... ✅ 100.00% (38/38)
+
+🔹 Testing: Iterator.prototype.constructor
+   - Running [native]... ✅ 100.00% (4/4)
+   - Running [core-js]... ✅ 100.00% (4/4)
+   - Running [es-shims]... ✅ 100.00% (4/4)
+   - Running [minipoly]... ✅ 100.00% (4/4)
+   - Running [minipoly-nosm]... ✅ 100.00% (4/4)
+   - Running [minipoly-opt]... ✅ 100.00% (4/4)
+
+🔹 Testing: Iterator.prototype.drop
+   - Running [native]... ✅ 100.00% (68/68)
+   - Running [core-js]... ✅ 88.24% (60/68)
+   - Running [es-shims]... ✅ 100.00% (68/68)
+   - Running [minipoly]... ✅ 100.00% (68/68)
+   - Running [minipoly-nosm]... ✅ 5.88% (4/68)
+   - Running [minipoly-opt]... ✅ 100.00% (68/68)
+
+🔹 Testing: Iterator.prototype.every
+   - Running [native]... ✅ 100.00% (66/66)
+   - Running [core-js]... ✅ 100.00% (66/66)
+   - Running [es-shims]... ✅ 100.00% (66/66)
+   - Running [minipoly]... ✅ 100.00% (66/66)
+   - Running [minipoly-nosm]... ✅ 100.00% (66/66)
+   - Running [minipoly-opt]... ✅ 100.00% (66/66)
+
+🔹 Testing: Iterator.prototype.filter
+   - Running [native]... ✅ 100.00% (74/74)
+   - Running [core-js]... ✅ 89.19% (66/74)
+   - Running [es-shims]... ✅ 100.00% (74/74)
+   - Running [minipoly]... ✅ 100.00% (74/74)
+   - Running [minipoly-nosm]... ✅ 10.81% (8/74)
+   - Running [minipoly-opt]... ✅ 100.00% (74/74)
+
+🔹 Testing: Iterator.prototype.find
+   - Running [native]... ✅ 100.00% (64/64)
+   - Running [core-js]... ✅ 100.00% (64/64)
+   - Running [es-shims]... ✅ 100.00% (64/64)
+   - Running [minipoly]... ✅ 100.00% (64/64)
+   - Running [minipoly-nosm]... ✅ 100.00% (64/64)
+   - Running [minipoly-opt]... ✅ 100.00% (64/64)
+
+🔹 Testing: Iterator.prototype.flatMap
+   - Running [native]... ✅ 100.00% (88/88)
+   - Running [core-js]... ✅ 88.64% (78/88)
+   - Running [es-shims]... ✅ 100.00% (88/88)
+   - Running [minipoly]... ✅ 100.00% (88/88)
+   - Running [minipoly-nosm]... ✅ 9.09% (8/88)
+   - Running [minipoly-opt]... ✅ 100.00% (88/88)
+
+🔹 Testing: Iterator.prototype.forEach
+   - Running [native]... ✅ 100.00% (54/54)
+   - Running [core-js]... ✅ 100.00% (54/54)
+   - Running [es-shims]... ✅ 100.00% (54/54)
+   - Running [minipoly]... ✅ 100.00% (54/54)
+   - Running [minipoly-nosm]... ✅ 100.00% (54/54)
+   - Running [minipoly-opt]... ✅ 100.00% (54/54)
+
+🔹 Testing: Iterator.prototype.map
+   - Running [native]... ✅ 100.00% (72/72)
+   - Running [core-js]... ✅ 88.89% (64/72)
+   - Running [es-shims]... ✅ 100.00% (72/72)
+   - Running [minipoly]... ✅ 100.00% (72/72)
+   - Running [minipoly-nosm]... ✅ 11.11% (8/72)
+   - Running [minipoly-opt]... ✅ 100.00% (72/72)
+
+🔹 Testing: Iterator.prototype.reduce
+   - Running [native]... ✅ 100.00% (60/60)
+   - Running [core-js]... ✅ 100.00% (60/60)
+   - Running [es-shims]... ✅ 100.00% (60/60)
+   - Running [minipoly]... ✅ 100.00% (60/60)
+   - Running [minipoly-nosm]... ✅ 100.00% (60/60)
+   - Running [minipoly-opt]... ✅ 100.00% (60/60)
+
+🔹 Testing: Iterator.prototype.some
+   - Running [native]... ✅ 100.00% (66/66)
+   - Running [core-js]... ✅ 100.00% (66/66)
+   - Running [es-shims]... ✅ 100.00% (66/66)
+   - Running [minipoly]... ✅ 100.00% (66/66)
+   - Running [minipoly-nosm]... ✅ 100.00% (66/66)
+   - Running [minipoly-opt]... ✅ 100.00% (66/66)
+
+🔹 Testing: Iterator.prototype.take
+   - Running [native]... ✅ 100.00% (66/66)
+   - Running [core-js]... ✅ 87.88% (58/66)
+   - Running [es-shims]... ✅ 100.00% (66/66)
+   - Running [minipoly]... ✅ 100.00% (66/66)
+   - Running [minipoly-nosm]... ✅ 6.06% (4/66)
+   - Running [minipoly-opt]... ✅ 100.00% (66/66)
+
+🔹 Testing: Iterator.prototype.toArray
+   - Running [native]... ✅ 100.00% (36/36)
+   - Running [core-js]... ✅ 100.00% (36/36)
+   - Running [es-shims]... ✅ 100.00% (36/36)
+   - Running [minipoly]... ✅ 100.00% (36/36)
+   - Running [minipoly-nosm]... ✅ 100.00% (36/36)
+   - Running [minipoly-opt]... ✅ 100.00% (36/36)
+
+🔹 Testing: Iterator.prototype[Symbol.iterator]
+   - Running [native]... ✅ 100.00% (10/10)
+   - Running [core-js]... ✅ 100.00% (10/10)
+   - Running [es-shims]... ✅ 100.00% (10/10)
+   - Running [minipoly]... ✅ 100.00% (10/10)
+   - Running [minipoly-nosm]... ✅ 100.00% (10/10)
+   - Running [minipoly-opt]... ✅ 100.00% (10/10)
+
+🔹 Testing: Iterator.prototype[Symbol.toStringTag]
+   - Running [native]... ✅ 100.00% (4/4)
+   - Running [core-js]... ✅ 100.00% (4/4)
+   - Running [es-shims]... ✅ 100.00% (4/4)
+   - Running [minipoly]... ✅ 100.00% (4/4)
+   - Running [minipoly-nosm]... ✅ 100.00% (4/4)
+   - Running [minipoly-opt]... ✅ 100.00% (4/4)
+
+🔹 Testing: Set
+   - Running [native]... ✅ 100.00% (44/44)
+   - Running [core-js]... ✅ 86.36% (38/44)
+   - Running [es-shims]... ✅ 72.73% (32/44)
+   - Running [minipoly]... ✅ 95.45% (42/44)
+   - Running [minipoly-nosm]... ✅ 95.45% (42/44)
+   - Running [minipoly-opt]... ✅ 95.45% (42/44)
+
+🔹 Testing: Set.prototype.add
+   - Running [native]... ✅ 100.00% (42/42)
+   - Running [core-js]... ✅ 95.24% (40/42)
+   - Running [es-shims]... ✅ 95.24% (40/42)
+   - Running [minipoly]... ✅ 100.00% (42/42)
+   - Running [minipoly-nosm]... ✅ 100.00% (42/42)
+   - Running [minipoly-opt]... ✅ 100.00% (42/42)
+
+🔹 Testing: Set.prototype.clear
+   - Running [native]... ✅ 100.00% (38/38)
+   - Running [core-js]... ✅ 94.74% (36/38)
+   - Running [es-shims]... ✅ 94.74% (36/38)
+   - Running [minipoly]... ✅ 100.00% (38/38)
+   - Running [minipoly-nosm]... ✅ 100.00% (38/38)
+   - Running [minipoly-opt]... ✅ 100.00% (38/38)
+
+🔹 Testing: Set.prototype.constructor
+   - Running [native]... ✅ 100.00% (4/4)
+   - Running [core-js]... ✅ 100.00% (4/4)
+   - [es-shims] Bundle not found (skipping)
+   - Running [minipoly]... ✅ 100.00% (4/4)
+   - Running [minipoly-nosm]... ✅ 100.00% (4/4)
+   - Running [minipoly-opt]... ✅ 100.00% (4/4)
+
+🔹 Testing: Set.prototype.delete
+   - Running [native]... ✅ 100.00% (40/40)
+   - Running [core-js]... ✅ 95.00% (38/40)
+   - Running [es-shims]... ✅ 95.00% (38/40)
+   - Running [minipoly]... ✅ 100.00% (40/40)
+   - Running [minipoly-nosm]... ✅ 100.00% (40/40)
+   - Running [minipoly-opt]... ✅ 100.00% (40/40)
+
+🔹 Testing: Set.prototype.difference
+   - Running [native]... ✅ 100.00% (56/56)
+   - Running [core-js]... ✅ 96.43% (54/56)
+   - Running [es-shims]... ✅ 96.43% (54/56)
+   - Running [minipoly]... ✅ 100.00% (56/56)
+   - Running [minipoly-nosm]... ✅ 42.86% (24/56)
+   - Running [minipoly-opt]... ✅ 100.00% (56/56)
+
+🔹 Testing: Set.prototype.entries
+   - Running [native]... ✅ 100.00% (34/34)
+   - Running [core-js]... ✅ 94.12% (32/34)
+   - Running [es-shims]... ✅ 94.12% (32/34)
+   - Running [minipoly]... ✅ 100.00% (34/34)
+   - Running [minipoly-nosm]... ✅ 23.53% (8/34)
+   - Running [minipoly-opt]... ✅ 100.00% (34/34)
+
+🔹 Testing: Set.prototype.forEach
+   - Running [native]... ✅ 100.00% (64/64)
+   - Running [core-js]... ✅ 96.88% (62/64)
+   - Running [es-shims]... ✅ 96.88% (62/64)
+   - Running [minipoly]... ✅ 100.00% (64/64)
+   - Running [minipoly-nosm]... ✅ 100.00% (64/64)
+   - Running [minipoly-opt]... ✅ 100.00% (64/64)
+
+🔹 Testing: Set.prototype.has
+   - Running [native]... ✅ 100.00% (60/60)
+   - Running [core-js]... ✅ 96.67% (58/60)
+   - Running [es-shims]... ✅ 96.67% (58/60)
+   - Running [minipoly]... ✅ 100.00% (60/60)
+   - Running [minipoly-nosm]... ✅ 100.00% (60/60)
+   - Running [minipoly-opt]... ✅ 100.00% (60/60)
+
+🔹 Testing: Set.prototype.intersection
+   - Running [native]... ✅ 100.00% (56/56)
+   - Running [core-js]... ✅ 96.43% (54/56)
+   - Running [es-shims]... ✅ 96.43% (54/56)
+   - Running [minipoly]... ✅ 100.00% (56/56)
+   - Running [minipoly-nosm]... ✅ 42.86% (24/56)
+   - Running [minipoly-opt]... ✅ 100.00% (56/56)
+
+🔹 Testing: Set.prototype.isDisjointFrom
+   - Running [native]... ✅ 100.00% (50/50)
+   - Running [core-js]... ✅ 92.00% (46/50)
+   - Running [es-shims]... ✅ 92.00% (46/50)
+   - Running [minipoly]... ✅ 100.00% (50/50)
+   - Running [minipoly-nosm]... ✅ 88.00% (44/50)
+   - Running [minipoly-opt]... ✅ 100.00% (50/50)
+
+🔹 Testing: Set.prototype.isSubsetOf
+   - Running [native]... ✅ 100.00% (46/46)
+   - Running [core-js]... ✅ 95.65% (44/46)
+   - Running [es-shims]... ✅ 91.30% (42/46)
+   - Running [minipoly]... ✅ 100.00% (46/46)
+   - Running [minipoly-nosm]... ✅ 95.65% (44/46)
+   - Running [minipoly-opt]... ✅ 100.00% (46/46)
+
+🔹 Testing: Set.prototype.isSupersetOf
+   - Running [native]... ✅ 100.00% (50/50)
+   - Running [core-js]... ✅ 92.00% (46/50)
+   - Running [es-shims]... ✅ 96.00% (48/50)
+   - Running [minipoly]... ✅ 100.00% (50/50)
+   - Running [minipoly-nosm]... ✅ 76.00% (38/50)
+   - Running [minipoly-opt]... ✅ 100.00% (50/50)
+
+🔹 Testing: Set.prototype.keys
+   - Running [native]... ✅ 100.00% (2/2)
+   - Running [core-js]... ✅ 100.00% (2/2)
+   - Running [es-shims]... ✅ 100.00% (2/2)
+   - Running [minipoly]... ✅ 100.00% (2/2)
+   - Running [minipoly-nosm]... ✅ 100.00% (2/2)
+   - Running [minipoly-opt]... ✅ 100.00% (2/2)
+
+🔹 Testing: Set.prototype.size
+   - Running [native]... ✅ 100.00% (12/12)
+   - Running [core-js]... ✅ 100.00% (12/12)
+   - Running [es-shims]... ✅ 83.33% (10/12)
+   - Running [minipoly]... ✅ 100.00% (12/12)
+   - Running [minipoly-nosm]... ✅ 100.00% (12/12)
+   - Running [minipoly-opt]... ✅ 100.00% (12/12)
+
+🔹 Testing: Set.prototype.symmetricDifference
+   - Running [native]... ✅ 100.00% (56/56)
+   - Running [core-js]... ✅ 96.43% (54/56)
+   - Running [es-shims]... ✅ 96.43% (54/56)
+   - Running [minipoly]... ✅ 100.00% (56/56)
+   - Running [minipoly-nosm]... ✅ 42.86% (24/56)
+   - Running [minipoly-opt]... ✅ 100.00% (56/56)
+
+🔹 Testing: Set.prototype.union
+   - Running [native]... ✅ 100.00% (58/58)
+   - Running [core-js]... ✅ 96.55% (56/58)
+   - Running [es-shims]... ✅ 96.55% (56/58)
+   - Running [minipoly]... ✅ 100.00% (58/58)
+   - Running [minipoly-nosm]... ✅ 41.38% (24/58)
+   - Running [minipoly-opt]... ✅ 100.00% (58/58)
+
+🔹 Testing: Set.prototype.values
+   - Running [native]... ✅ 100.00% (36/36)
+   - Running [core-js]... ✅ 94.44% (34/36)
+   - Running [es-shims]... ✅ 94.44% (34/36)
+   - Running [minipoly]... ✅ 100.00% (36/36)
+   - Running [minipoly-nosm]... ✅ 22.22% (8/36)
+   - Running [minipoly-opt]... ✅ 100.00% (36/36)
+
+🔹 Testing: Set[Symbol.species]
+   - Running [native]... ✅ 100.00% (8/8)
+   - Running [core-js]... ✅ 100.00% (8/8)
+   - Running [es-shims]... ✅ 0.00% (0/8)
+   - Running [minipoly]... ✅ 100.00% (8/8)
+   - Running [minipoly-nosm]... ✅ 100.00% (8/8)
+   - Running [minipoly-opt]... ✅ 100.00% (8/8)
+
+🔹 Testing: SetIteratorPrototype.next
+   - Running [native]... ✅ 100.00% (20/20)
+   - Running [core-js]... ✅ 90.00% (18/20)
+   - Running [es-shims]... ✅ 100.00% (20/20)
+   - Running [minipoly]... ✅ 100.00% (20/20)
+   - Running [minipoly-nosm]... ✅ 0.00% (0/20)
+   - Running [minipoly-opt]... ✅ 100.00% (20/20)
+
+🔹 Testing: Map
+   - Running [native]... ✅ 100.00% (60/60)
+   - Running [core-js]... ✅ 90.00% (54/60)
+   - Running [es-shims]... ✅ 70.00% (42/60)
+   - Running [minipoly]... ✅ 96.67% (58/60)
+   - Running [minipoly-nosm]... ✅ 96.67% (58/60)
+   - Running [minipoly-opt]... ✅ 96.67% (58/60)
+
+🔹 Testing: Map.groupBy
+   - Running [native]... ✅ 100.00% (28/28)
+   - Running [core-js]... ✅ 100.00% (28/28)
+   - Running [es-shims]... ✅ 14.29% (4/28)
+   - Running [minipoly]... ✅ 100.00% (28/28)
+   - Running [minipoly-nosm]... ✅ 71.43% (20/28)
+   - Running [minipoly-opt]... ✅ 100.00% (28/28)
+
+🔹 Testing: Map.prototype.clear
+   - Running [native]... ✅ 100.00% (22/22)
+   - Running [core-js]... ✅ 90.91% (20/22)
+   - Running [es-shims]... ✅ 90.91% (20/22)
+   - Running [minipoly]... ✅ 100.00% (22/22)
+   - Running [minipoly-nosm]... ✅ 90.91% (20/22)
+   - Running [minipoly-opt]... ✅ 100.00% (22/22)
+
+🔹 Testing: Map.prototype.delete
+   - Running [native]... ✅ 100.00% (22/22)
+   - Running [core-js]... ✅ 90.91% (20/22)
+   - Running [es-shims]... ✅ 90.91% (20/22)
+   - Running [minipoly]... ✅ 100.00% (22/22)
+   - Running [minipoly-nosm]... ✅ 90.91% (20/22)
+   - Running [minipoly-opt]... ✅ 100.00% (22/22)
+
+🔹 Testing: Map.prototype.entries
+   - Running [native]... ✅ 100.00% (20/20)
+   - Running [core-js]... ✅ 90.00% (18/20)
+   - Running [es-shims]... ✅ 90.00% (18/20)
+   - Running [minipoly]... ✅ 100.00% (20/20)
+   - Running [minipoly-nosm]... ✅ 40.00% (8/20)
+   - Running [minipoly-opt]... ✅ 100.00% (20/20)
+
+🔹 Testing: Map.prototype.forEach
+   - Running [native]... ✅ 100.00% (36/36)
+   - Running [core-js]... ✅ 94.44% (34/36)
+   - Running [es-shims]... ✅ 88.89% (32/36)
+   - Running [minipoly]... ✅ 100.00% (36/36)
+   - Running [minipoly-nosm]... ✅ 100.00% (36/36)
+   - Running [minipoly-opt]... ✅ 100.00% (36/36)
+
+🔹 Testing: Map.prototype.get
+   - Running [native]... ✅ 100.00% (22/22)
+   - Running [core-js]... ✅ 90.91% (20/22)
+   - Running [es-shims]... ✅ 90.91% (20/22)
+   - Running [minipoly]... ✅ 100.00% (22/22)
+   - Running [minipoly-nosm]... ✅ 100.00% (22/22)
+   - Running [minipoly-opt]... ✅ 100.00% (22/22)
+
+🔹 Testing: Map.prototype.getOrInsert
+   - Running [native]... ✅ 100.00% (28/28)
+   - Running [core-js]... ✅ 92.86% (26/28)
+   - Running [es-shims]... ✅ 92.86% (26/28)
+   - Running [minipoly]... ✅ 100.00% (28/28)
+   - Running [minipoly-nosm]... ✅ 100.00% (28/28)
+   - Running [minipoly-opt]... ✅ 100.00% (28/28)
+
+🔹 Testing: Map.prototype.getOrInsertComputed
+   - Running [native]... ✅ 100.00% (37/37)
+   - Running [core-js]... ✅ 94.59% (35/37)
+   - Running [es-shims]... ✅ 94.59% (35/37)
+   - Running [minipoly]... ✅ 100.00% (37/37)
+   - Running [minipoly-nosm]... ✅ 100.00% (37/37)
+   - Running [minipoly-opt]... ✅ 100.00% (37/37)
+
+🔹 Testing: Map.prototype.has
+   - Running [native]... ✅ 100.00% (22/22)
+   - Running [core-js]... ✅ 90.91% (20/22)
+   - Running [es-shims]... ✅ 90.91% (20/22)
+   - Running [minipoly]... ✅ 100.00% (22/22)
+   - Running [minipoly-nosm]... ✅ 100.00% (22/22)
+   - Running [minipoly-opt]... ✅ 100.00% (22/22)
+
+🔹 Testing: Map.prototype.keys
+   - Running [native]... ✅ 100.00% (20/20)
+   - Running [core-js]... ✅ 90.00% (18/20)
+   - Running [es-shims]... ✅ 90.00% (18/20)
+   - Running [minipoly]... ✅ 100.00% (20/20)
+   - Running [minipoly-nosm]... ✅ 40.00% (8/20)
+   - Running [minipoly-opt]... ✅ 100.00% (20/20)
+
+🔹 Testing: Map.prototype.set
+   - Running [native]... ✅ 100.00% (28/28)
+   - Running [core-js]... ✅ 92.86% (26/28)
+   - Running [es-shims]... ✅ 92.86% (26/28)
+   - Running [minipoly]... ✅ 100.00% (28/28)
+   - Running [minipoly-nosm]... ✅ 100.00% (28/28)
+   - Running [minipoly-opt]... ✅ 100.00% (28/28)
+
+🔹 Testing: Map.prototype.size
+   - Running [native]... ✅ 100.00% (22/22)
+   - Running [core-js]... ✅ 100.00% (22/22)
+   - Running [es-shims]... ✅ 90.91% (20/22)
+   - Running [minipoly]... ✅ 100.00% (22/22)
+   - Running [minipoly-nosm]... ✅ 100.00% (22/22)
+   - Running [minipoly-opt]... ✅ 100.00% (22/22)
+
+🔹 Testing: Map.prototype.values
+   - Running [native]... ✅ 100.00% (20/20)
+   - Running [core-js]... ✅ 90.00% (18/20)
+   - Running [es-shims]... ✅ 90.00% (18/20)
+   - Running [minipoly]... ✅ 100.00% (20/20)
+   - Running [minipoly-nosm]... ✅ 40.00% (8/20)
+   - Running [minipoly-opt]... ✅ 100.00% (20/20)
+
+🔹 Testing: Map[Symbol.species]
+   - Running [native]... ✅ 100.00% (8/8)
+   - Running [core-js]... ✅ 100.00% (8/8)
+   - Running [es-shims]... ✅ 0.00% (0/8)
+   - Running [minipoly]... ✅ 100.00% (8/8)
+   - Running [minipoly-nosm]... ✅ 100.00% (8/8)
+   - Running [minipoly-opt]... ✅ 100.00% (8/8)
+
+🔹 Testing: MapIteratorPrototype.next
+   - Running [native]... ✅ 100.00% (20/20)
+   - Running [core-js]... ✅ 90.00% (18/20)
+   - Running [es-shims]... ✅ 100.00% (20/20)
+   - Running [minipoly]... ✅ 100.00% (20/20)
+   - Running [minipoly-nosm]... ✅ 0.00% (0/20)
+   - Running [minipoly-opt]... ✅ 100.00% (20/20)
+
+🔹 Testing: Promise
+   - Running [native]... ✅ 100.00% (114/114)
+   - Running [core-js]... ✅ 85.96% (98/114)
+   - [es-shims] Bundle not found (skipping)
+   - Running [minipoly]... ✅ 98.25% (112/114)
+   - Running [minipoly-nosm]... ✅ 98.25% (112/114)
+   - Running [minipoly-opt]... ✅ 98.25% (112/114)
+
+🔹 Testing: Promise.all
+   - Running [native]... ✅ 100.00% (196/196)
+   - Running [core-js]... ✅ 89.80% (176/196)
+   - [es-shims] Bundle not found (skipping)
+   - Running [minipoly]... ✅ 98.98% (194/196)
+   - Running [minipoly-nosm]... ✅ 98.98% (194/196)
+   - Running [minipoly-opt]... ✅ 98.98% (194/196)
+
+🔹 Testing: Promise.allSettled
+   - Running [native]... ✅ 100.00% (208/208)
+   - Running [core-js]... ✅ 90.38% (188/208)
+   - Running [es-shims]... ✅ 39.42% (82/208)
+   - Running [minipoly]... ✅ 99.04% (206/208)
+   - Running [minipoly-nosm]... ✅ 99.04% (206/208)
+   - Running [minipoly-opt]... ✅ 99.04% (206/208)
+
+🔹 Testing: Promise.any
+   - Running [native]... ✅ 100.00% (188/188)
+   - Running [core-js]... ✅ 93.62% (176/188)
+   - Running [es-shims]... ✅ 64.89% (122/188)
+   - Running [minipoly]... ✅ 100.00% (188/188)
+   - Running [minipoly-nosm]... ✅ 100.00% (188/188)
+   - Running [minipoly-opt]... ✅ 100.00% (188/188)
+
+🔹 Testing: Promise.prototype
+   - Running [native]... ✅ 100.00% (12/12)
+   - Running [core-js]... ✅ 100.00% (12/12)
+   - [es-shims] Bundle not found (skipping)
+   - Running [minipoly]... ✅ 100.00% (12/12)
+   - Running [minipoly-nosm]... ✅ 100.00% (12/12)
+   - Running [minipoly-opt]... ✅ 100.00% (12/12)
+
+🔹 Testing: Promise.prototype.catch
+   - Running [native]... ✅ 100.00% (28/28)
+   - Running [core-js]... ✅ 92.86% (26/28)
+   - [es-shims] Bundle not found (skipping)
+   - Running [minipoly]... ✅ 100.00% (28/28)
+   - Running [minipoly-nosm]... ✅ 100.00% (28/28)
+   - Running [minipoly-opt]... ✅ 100.00% (28/28)
+
+🔹 Testing: Promise.prototype.finally
+   - Running [native]... ✅ 100.00% (58/58)
+   - Running [core-js]... ✅ 82.76% (48/58)
+   - Running [es-shims]... ✅ 75.86% (44/58)
+   - Running [minipoly]... ✅ 100.00% (58/58)
+   - Running [minipoly-nosm]... ✅ 100.00% (58/58)
+   - Running [minipoly-opt]... ✅ 100.00% (58/58)
+
+🔹 Testing: Promise.prototype.then
+   - Running [native]... ✅ 100.00% (146/146)
+   - Running [core-js]... ✅ 94.52% (138/146)
+   - [es-shims] Bundle not found (skipping)
+   - Running [minipoly]... ✅ 100.00% (146/146)
+   - Running [minipoly-nosm]... ✅ 100.00% (146/146)
+   - Running [minipoly-opt]... ✅ 100.00% (146/146)
+
+🔹 Testing: Promise.race
+   - Running [native]... ✅ 100.00% (188/188)
+   - Running [core-js]... ✅ 93.62% (176/188)
+   - [es-shims] Bundle not found (skipping)
+   - Running [minipoly]... ✅ 100.00% (188/188)
+   - Running [minipoly-nosm]... ✅ 100.00% (188/188)
+   - Running [minipoly-opt]... ✅ 100.00% (188/188)
+
+🔹 Testing: Promise.reject
+   - Running [native]... ✅ 100.00% (30/30)
+   - Running [core-js]... ✅ 86.67% (26/30)
+   - [es-shims] Bundle not found (skipping)
+   - Running [minipoly]... ✅ 100.00% (30/30)
+   - Running [minipoly-nosm]... ✅ 100.00% (30/30)
+   - Running [minipoly-opt]... ✅ 100.00% (30/30)
+
+🔹 Testing: Promise.resolve
+   - Running [native]... ✅ 100.00% (60/60)
+   - Running [core-js]... ✅ 93.33% (56/60)
+   - [es-shims] Bundle not found (skipping)
+   - Running [minipoly]... ✅ 100.00% (60/60)
+   - Running [minipoly-nosm]... ✅ 100.00% (60/60)
+   - Running [minipoly-opt]... ✅ 100.00% (60/60)
+
+🔹 Testing: Promise.try
+   - Running [native]... ✅ 100.00% (24/24)
+   - Running [core-js]... ✅ 91.67% (22/24)
+   - Running [es-shims]... ✅ 83.33% (20/24)
+   - Running [minipoly]... ✅ 100.00% (24/24)
+   - Running [minipoly-nosm]... ✅ 100.00% (24/24)
+   - Running [minipoly-opt]... ✅ 100.00% (24/24)
+
+🔹 Testing: Promise.withResolvers
+   - Running [native]... ✅ 100.00% (12/12)
+   - Running [core-js]... ✅ 100.00% (12/12)
+   - Running [es-shims]... ✅ 66.67% (8/12)
+   - Running [minipoly]... ✅ 100.00% (12/12)
+   - Running [minipoly-nosm]... ✅ 100.00% (12/12)
+   - Running [minipoly-opt]... ✅ 100.00% (12/12)
+
+🔹 Testing: Promise[Symbol.species]
+   - Running [native]... ✅ 100.00% (10/10)
+   - Running [core-js]... ✅ 100.00% (10/10)
+   - [es-shims] Bundle not found (skipping)
+   - Running [minipoly]... ✅ 100.00% (10/10)
+   - Running [minipoly-nosm]... ✅ 100.00% (10/10)
+   - Running [minipoly-opt]... ✅ 100.00% (10/10)
+
+🔹 Testing: WeakSet
+   - Running [native]... ✅ 100.00% (38/38)
+   - Running [core-js]... ✅ 84.21% (32/38)
+   - [es-shims] Bundle not found (skipping)
+   - Running [minipoly]... ✅ 94.74% (36/38)
+   - Running [minipoly-nosm]... ✅ 94.74% (36/38)
+   - Running [minipoly-opt]... ✅ 94.74% (36/38)
+
+🔹 Testing: WeakSet.prototype.add
+   - Running [native]... ✅ 100.00% (44/44)
+   - Running [core-js]... ✅ 81.82% (36/44)
+   - [es-shims] Bundle not found (skipping)
+   - Running [minipoly]... ✅ 100.00% (44/44)
+   - Running [minipoly-nosm]... ✅ 100.00% (44/44)
+   - Running [minipoly-opt]... ✅ 100.00% (44/44)
+
+🔹 Testing: WeakSet.prototype.constructor
+   - Running [native]... ✅ 100.00% (4/4)
+   - Running [core-js]... ✅ 100.00% (4/4)
+   - [es-shims] Bundle not found (skipping)
+   - Running [minipoly]... ✅ 100.00% (4/4)
+   - Running [minipoly-nosm]... ✅ 100.00% (4/4)
+   - Running [minipoly-opt]... ✅ 100.00% (4/4)
+
+🔹 Testing: WeakSet.prototype.delete
+   - Running [native]... ✅ 100.00% (40/40)
+   - Running [core-js]... ✅ 90.00% (36/40)
+   - [es-shims] Bundle not found (skipping)
+   - Running [minipoly]... ✅ 100.00% (40/40)
+   - Running [minipoly-nosm]... ✅ 100.00% (40/40)
+   - Running [minipoly-opt]... ✅ 100.00% (40/40)
+
+🔹 Testing: WeakSet.prototype.has
+   - Running [native]... ✅ 100.00% (40/40)
+   - Running [core-js]... ✅ 85.00% (34/40)
+   - [es-shims] Bundle not found (skipping)
+   - Running [minipoly]... ✅ 100.00% (40/40)
+   - Running [minipoly-nosm]... ✅ 100.00% (40/40)
+   - Running [minipoly-opt]... ✅ 100.00% (40/40)
+
+🔹 Testing: WeakMap
+   - Running [native]... ✅ 100.00% (48/48)
+   - Running [core-js]... ✅ 87.50% (42/48)
+   - [es-shims] Bundle not found (skipping)
+   - Running [minipoly]... ✅ 95.83% (46/48)
+   - Running [minipoly-nosm]... ✅ 95.83% (46/48)
+   - Running [minipoly-opt]... ✅ 95.83% (46/48)
+
+🔹 Testing: WeakMap.prototype.delete
+   - Running [native]... ✅ 100.00% (44/44)
+   - Running [core-js]... ✅ 81.82% (36/44)
+   - [es-shims] Bundle not found (skipping)
+   - Running [minipoly]... ✅ 100.00% (44/44)
+   - Running [minipoly-nosm]... ✅ 100.00% (44/44)
+   - Running [minipoly-opt]... ✅ 100.00% (44/44)
+
+🔹 Testing: WeakMap.prototype.get
+   - Running [native]... ✅ 100.00% (26/26)
+   - Running [core-js]... ✅ 76.92% (20/26)
+   - [es-shims] Bundle not found (skipping)
+   - Running [minipoly]... ✅ 100.00% (26/26)
+   - Running [minipoly-nosm]... ✅ 100.00% (26/26)
+   - Running [minipoly-opt]... ✅ 100.00% (26/26)
+
+🔹 Testing: WeakMap.prototype.getOrInsert
+   - Running [native]... ✅ 100.00% (34/34)
+   - Running [core-js]... ✅ 76.47% (26/34)
+   - [es-shims] Bundle not found (skipping)
+   - Running [minipoly]... ✅ 100.00% (34/34)
+   - Running [minipoly-nosm]... ✅ 100.00% (34/34)
+   - Running [minipoly-opt]... ✅ 100.00% (34/34)
+
+🔹 Testing: WeakMap.prototype.getOrInsertComputed
+   - Running [native]... ✅ 100.00% (43/43)
+   - Running [core-js]... ✅ 74.42% (32/43)
+   - [es-shims] Bundle not found (skipping)
+   - Running [minipoly]... ✅ 100.00% (43/43)
+   - Running [minipoly-nosm]... ✅ 100.00% (43/43)
+   - Running [minipoly-opt]... ✅ 100.00% (43/43)
+
+🔹 Testing: WeakMap.prototype.has
+   - Running [native]... ✅ 100.00% (40/40)
+   - Running [core-js]... ✅ 85.00% (34/40)
+   - [es-shims] Bundle not found (skipping)
+   - Running [minipoly]... ✅ 100.00% (40/40)
+   - Running [minipoly-nosm]... ✅ 100.00% (40/40)
+   - Running [minipoly-opt]... ✅ 100.00% (40/40)
+
+🔹 Testing: WeakMap.prototype.set
+   - Running [native]... ✅ 100.00% (40/40)
+   - Running [core-js]... ✅ 90.00% (36/40)
+   - [es-shims] Bundle not found (skipping)
+   - Running [minipoly]... ✅ 100.00% (40/40)
+   - Running [minipoly-nosm]... ✅ 100.00% (40/40)
+   - Running [minipoly-opt]... ✅ 100.00% (40/40)
+┌─────┬────────────────────────────────────────┬──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┬───────────────────────────────────────────────────────────────────────┐
+│     │                                        │                                                         Correctness                                                          │                               Size (KB)                               │
+│ #   │ Target                                 ├─────────────────────┬────────────────────┬────────────────────┬────────────────────┬────────────────────┬────────────────────┼────────┬─────────┬──────────┬──────────┬───────────────┬──────────────┤
+│     │                                        │ native              │ core-js            │ es-shims           │ minipoly           │ minipoly-nosm      │ minipoly-opt       │ native │ core-js │ es-shims │ minipoly │ minipoly-nosm │ minipoly-opt │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 1   │ Array.from                             │ 100.00% (90/90)     │ 93.33% (84/90)     │ -                  │ 100.00% (90/90)    │ 100.00% (90/90)    │ 100.00% (90/90)    │ 0.00   │ 21.65   │ -        │ 9.30     │ 9.29          │ 9.39         │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 2   │ Array.fromAsync                        │ 100.00% (186/186)   │ 86.02% (160/186)   │ -                  │ 100.00% (186/186)  │ 0.00% (0/186)      │ 100.00% (186/186)  │ 0.00   │ 36.86   │ -        │ 32.59    │ 25.69         │ 33.20        │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 3   │ Array.isArray                          │ 100.00% (58/58)     │ 96.55% (56/58)     │ 96.55% (56/58)     │ 100.00% (58/58)    │ 100.00% (58/58)    │ 100.00% (58/58)    │ 0.00   │ 13.05   │ 19.22    │ 0.59     │ 0.59          │ 0.59         │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 4   │ Array.of                               │ 100.00% (32/32)     │ 93.75% (30/32)     │ -                  │ 100.00% (32/32)    │ 100.00% (32/32)    │ 100.00% (32/32)    │ 0.00   │ 14.26   │ -        │ 3.57     │ 3.57          │ 3.57         │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 5   │ Array.prototype.at                     │ 100.00% (26/26)     │ 100.00% (26/26)    │ 100.00% (26/26)    │ 100.00% (26/26)    │ 100.00% (26/26)    │ 100.00% (26/26)    │ 0.00   │ 14.71   │ 37.86    │ 3.91     │ 3.91          │ 3.95         │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 6   │ Array.prototype.copyWithin             │ 100.00% (78/78)     │ 97.44% (76/78)     │ 97.44% (76/78)     │ 100.00% (78/78)    │ 100.00% (78/78)    │ 100.00% (78/78)    │ 0.00   │ 15.11   │ 54.79    │ 5.96     │ 5.95          │ 6.00         │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 7   │ Array.prototype.entries                │ 100.00% (24/24)     │ 83.33% (20/24)     │ 50.00% (12/24)     │ 91.67% (22/24)     │ 91.67% (22/24)     │ 91.67% (22/24)     │ 0.00   │ 19.33   │ 60.14    │ 9.82     │ 9.81          │ 9.60         │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 8   │ Array.prototype.every                  │ 100.00% (433/433)   │ 99.54% (431/433)   │ 96.77% (419/433)   │ 100.00% (433/433)  │ 100.00% (433/433)  │ 100.00% (433/433)  │ 0.00   │ 15.64   │ 25.84    │ 4.37     │ 4.37          │ 4.42         │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 9   │ Array.prototype.fill                   │ 100.00% (44/44)     │ 95.45% (42/44)     │ 95.45% (42/44)     │ 100.00% (44/44)    │ 100.00% (44/44)    │ 100.00% (44/44)    │ 0.00   │ 14.84   │ 54.77    │ 5.14     │ 5.13          │ 5.18         │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 10  │ Array.prototype.filter                 │ 100.00% (480/480)   │ 96.25% (462/480)   │ 91.67% (440/480)   │ 100.00% (480/480)  │ 100.00% (480/480)  │ 100.00% (480/480)  │ 0.00   │ 15.71   │ 25.84    │ 5.91     │ 5.90          │ 5.96         │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 11  │ Array.prototype.find                   │ 100.00% (44/44)     │ 95.45% (42/44)     │ 95.45% (42/44)     │ 100.00% (44/44)    │ 100.00% (44/44)    │ 100.00% (44/44)    │ 0.00   │ 17.12   │ 54.77    │ 4.30     │ 4.29          │ 4.34         │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 12  │ Array.prototype.findIndex              │ 100.00% (44/44)     │ 95.45% (42/44)     │ 95.45% (42/44)     │ 100.00% (44/44)    │ 100.00% (44/44)    │ 100.00% (44/44)    │ 0.00   │ 17.15   │ 54.78    │ 4.33     │ 4.32          │ 4.37         │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 13  │ Array.prototype.findLast               │ 100.00% (46/46)     │ 95.65% (44/46)     │ 95.65% (44/46)     │ 100.00% (46/46)    │ 100.00% (46/46)    │ 100.00% (46/46)    │ 0.00   │ 15.33   │ 38.92    │ 4.32     │ 4.31          │ 4.36         │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 14  │ Array.prototype.findLastIndex          │ 100.00% (46/46)     │ 95.65% (44/46)     │ 95.65% (44/46)     │ 100.00% (46/46)    │ 100.00% (46/46)    │ 100.00% (46/46)    │ 0.00   │ 15.36   │ 38.79    │ 4.35     │ 4.34          │ 4.39         │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 15  │ Array.prototype.flat                   │ 100.00% (38/38)     │ 84.21% (32/38)     │ 94.74% (36/38)     │ 100.00% (38/38)    │ 100.00% (38/38)    │ 100.00% (38/38)    │ 0.00   │ 16.93   │ 49.29    │ 6.25     │ 6.25          │ 6.30         │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 16  │ Array.prototype.flatMap                │ 100.00% (47/47)     │ 82.98% (39/47)     │ 95.74% (45/47)     │ 100.00% (47/47)    │ 100.00% (47/47)    │ 100.00% (47/47)    │ 0.00   │ 16.94   │ 49.36    │ 6.27     │ 6.27          │ 6.32         │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 17  │ Array.prototype.forEach                │ 100.00% (376/376)   │ 99.47% (374/376)   │ 97.87% (368/376)   │ 100.00% (376/376)  │ 100.00% (376/376)  │ 100.00% (376/376)  │ 0.00   │ 15.73   │ 25.85    │ 4.27     │ 4.27          │ 4.32         │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 18  │ Array.prototype.includes               │ 100.00% (60/60)     │ 96.67% (58/60)     │ 86.67% (52/60)     │ 100.00% (60/60)    │ 100.00% (60/60)    │ 100.00% (60/60)    │ 0.00   │ 14.77   │ 27.99    │ 4.69     │ 4.68          │ 4.73         │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 19  │ Array.prototype.indexOf                │ 100.00% (401/401)   │ 99.50% (399/401)   │ 94.51% (379/401)   │ 100.00% (401/401)  │ 100.00% (401/401)  │ 100.00% (401/401)  │ 0.00   │ 13.45   │ 25.85    │ 4.42     │ 4.41          │ 4.46         │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 20  │ Array.prototype.keys                   │ 100.00% (24/24)     │ 75.00% (18/24)     │ 50.00% (12/24)     │ 83.33% (20/24)     │ 83.33% (20/24)     │ 83.33% (20/24)     │ 0.00   │ 19.33   │ 60.10    │ 9.80     │ 9.79          │ 9.58         │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 21  │ Array.prototype.lastIndexOf            │ 100.00% (395/395)   │ 99.49% (393/395)   │ 95.95% (379/395)   │ 100.00% (395/395)  │ 100.00% (395/395)  │ 100.00% (395/395)  │ 0.00   │ 13.77   │ 25.85    │ 4.46     │ 4.46          │ 4.50         │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 22  │ Array.prototype.map                    │ 100.00% (429/429)   │ 94.87% (407/429)   │ 86.95% (373/429)   │ 100.00% (429/429)  │ 100.00% (429/429)  │ 100.00% (429/429)  │ 0.00   │ 15.70   │ 25.84    │ 5.79     │ 5.79          │ 5.84         │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 23  │ Array.prototype.reduce                 │ 100.00% (517/517)   │ 99.61% (515/517)   │ 98.45% (509/517)   │ 100.00% (517/517)  │ 100.00% (517/517)  │ 100.00% (517/517)  │ 0.00   │ 14.25   │ 25.84    │ 4.46     │ 4.46          │ 4.50         │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 24  │ Array.prototype.reduceRight            │ 100.00% (517/517)   │ 99.61% (515/517)   │ 98.07% (507/517)   │ 100.00% (517/517)  │ 100.00% (517/517)  │ 100.00% (517/517)  │ 0.00   │ 14.29   │ 25.85    │ 4.49     │ 4.48          │ 4.53         │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 25  │ Array.prototype.some                   │ 100.00% (434/434)   │ 99.54% (432/434)   │ 96.31% (418/434)   │ 100.00% (434/434)  │ 100.00% (434/434)  │ 100.00% (434/434)  │ 0.00   │ 15.63   │ 25.84    │ 4.37     │ 4.36          │ 4.41         │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 26  │ Array.prototype.toReversed             │ 100.00% (34/34)     │ 94.12% (32/34)     │ 94.12% (32/34)     │ 100.00% (34/34)    │ 100.00% (34/34)    │ 100.00% (34/34)    │ 0.00   │ 14.86   │ 47.12    │ 4.83     │ 4.83          │ 4.88         │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 27  │ Array.prototype.toSorted               │ 100.00% (42/42)     │ 95.24% (40/42)     │ 95.24% (40/42)     │ 100.00% (42/42)    │ 100.00% (42/42)    │ 100.00% (42/42)    │ 0.00   │ 17.64   │ 52.65    │ 7.54     │ 7.54          │ 7.58         │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 28  │ Array.prototype.toSpliced              │ 100.00% (60/60)     │ 96.67% (58/60)     │ 96.67% (58/60)     │ 100.00% (60/60)    │ 100.00% (60/60)    │ 100.00% (60/60)    │ 0.00   │ 15.12   │ 47.75    │ 5.27     │ 5.27          │ 5.36         │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 29  │ Array.prototype.values                 │ 100.00% (24/24)     │ 100.00% (24/24)    │ 100.00% (24/24)    │ 100.00% (24/24)    │ 100.00% (24/24)    │ 100.00% (24/24)    │ 0.00   │ 19.00   │ 60.29    │ 9.44     │ 9.44          │ 9.22         │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 30  │ Array.prototype.with                   │ 100.00% (42/42)     │ 95.24% (40/42)     │ 95.24% (40/42)     │ 100.00% (42/42)    │ 100.00% (42/42)    │ 100.00% (42/42)    │ 0.00   │ 13.42   │ 47.40    │ 4.90     │ 4.90          │ 4.94         │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 31  │ Array.prototype[Symbol.unscopables]    │ 100.00% (8/8)       │ 100.00% (8/8)      │ -                  │ 100.00% (8/8)      │ 100.00% (8/8)      │ 100.00% (8/8)      │ 0.00   │ 54.57   │ -        │ 2.81     │ 2.81          │ 2.80         │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 32  │ String.fromCodePoint                   │ 100.00% (22/22)     │ 90.91% (20/22)     │ 90.91% (20/22)     │ 100.00% (22/22)    │ 100.00% (22/22)    │ 100.00% (22/22)    │ 0.00   │ 13.31   │ 27.35    │ 3.90     │ 3.90          │ 3.90         │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 33  │ String.prototype.at                    │ 100.00% (22/22)     │ 100.00% (22/22)    │ 100.00% (22/22)    │ 100.00% (22/22)    │ 100.00% (22/22)    │ 100.00% (22/22)    │ 0.00   │ 13.81   │ 27.10    │ 3.89     │ 3.89          │ 3.89         │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 34  │ String.prototype.codePointAt           │ 100.00% (32/32)     │ 93.75% (30/32)     │ 93.75% (30/32)     │ 100.00% (32/32)    │ 100.00% (32/32)    │ 100.00% (32/32)    │ 0.00   │ 14.08   │ 54.79    │ 4.37     │ 4.36          │ 4.36         │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 35  │ String.prototype.endsWith              │ 100.00% (54/54)     │ 96.30% (52/54)     │ 96.30% (52/54)     │ 100.00% (54/54)    │ 100.00% (54/54)    │ 100.00% (54/54)    │ 0.00   │ 14.53   │ 54.78    │ 5.29     │ 5.28          │ 5.29         │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 36  │ String.prototype.includes              │ 100.00% (54/54)     │ 96.30% (52/54)     │ 96.30% (52/54)     │ 100.00% (54/54)    │ 100.00% (54/54)    │ 100.00% (54/54)    │ 0.00   │ 14.25   │ 54.78    │ 5.44     │ 5.43          │ 5.43         │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 37  │ String.prototype.isWellFormed          │ 100.00% (16/16)     │ 87.50% (14/16)     │ 87.50% (14/16)     │ 100.00% (16/16)    │ 100.00% (16/16)    │ 100.00% (16/16)    │ 0.00   │ 13.88   │ 21.24    │ 1.56     │ 1.56          │ 1.56         │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 38  │ String.prototype.padEnd                │ 100.00% (26/26)     │ 92.31% (24/26)     │ 76.92% (20/26)     │ 100.00% (26/26)    │ 100.00% (26/26)    │ 100.00% (26/26)    │ 0.00   │ 14.43   │ 27.56    │ 4.44     │ 4.43          │ 4.43         │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 39  │ String.prototype.padStart              │ 100.00% (26/26)     │ 92.31% (24/26)     │ 76.92% (20/26)     │ 100.00% (26/26)    │ 100.00% (26/26)    │ 100.00% (26/26)    │ 0.00   │ 14.44   │ 27.39    │ 4.45     │ 4.45          │ 4.44         │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 40  │ String.prototype.replaceAll            │ 100.00% (90/90)     │ 97.78% (88/90)     │ 71.11% (64/90)     │ 100.00% (90/90)    │ 100.00% (90/90)    │ 100.00% (90/90)    │ 0.00   │ 22.05   │ 39.17    │ 5.56     │ 5.55          │ 5.55         │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 41  │ String.prototype.startsWith            │ 100.00% (42/42)     │ 95.24% (40/42)     │ 95.24% (40/42)     │ 100.00% (42/42)    │ 100.00% (42/42)    │ 100.00% (42/42)    │ 0.00   │ 14.52   │ 54.79    │ 5.30     │ 5.29          │ 5.29         │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 42  │ String.prototype.toWellFormed          │ 100.00% (16/16)     │ 87.50% (14/16)     │ 87.50% (14/16)     │ 100.00% (16/16)    │ 100.00% (16/16)    │ 100.00% (16/16)    │ 0.00   │ 14.07   │ 21.07    │ 1.74     │ 1.74          │ 1.74         │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 43  │ String.prototype.trim                  │ 100.00% (258/258)   │ 99.22% (256/258)   │ 99.22% (256/258)   │ 100.00% (258/258)  │ 100.00% (258/258)  │ 100.00% (258/258)  │ 0.00   │ 14.28   │ 25.84    │ 1.48     │ 1.48          │ 1.48         │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 44  │ String.prototype.trimEnd               │ 100.00% (46/46)     │ 95.65% (44/46)     │ 100.00% (46/46)    │ 100.00% (46/46)    │ 100.00% (46/46)    │ 100.00% (46/46)    │ 0.00   │ 14.52   │ 19.76    │ 1.49     │ 1.49          │ 1.49         │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 45  │ String.prototype.trimStart             │ 100.00% (46/46)     │ 95.65% (44/46)     │ 100.00% (46/46)    │ 100.00% (46/46)    │ 100.00% (46/46)    │ 100.00% (46/46)    │ 0.00   │ 14.54   │ 19.78    │ 1.50     │ 1.50          │ 1.50         │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 46  │ String.prototype[Symbol.iterator]      │ 100.00% (12/12)     │ 66.67% (8/12)      │ -                  │ 100.00% (12/12)    │ 16.67% (2/12)      │ 100.00% (12/12)    │ 0.00   │ 19.04   │ -        │ 7.42     │ 0.45          │ 6.92         │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 47  │ String.raw                             │ 100.00% (60/60)     │ 96.67% (58/60)     │ 96.67% (58/60)     │ 100.00% (60/60)    │ 100.00% (60/60)    │ 100.00% (60/60)    │ 0.00   │ 13.78   │ 37.96    │ 3.96     │ 3.95          │ 4.00         │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 48  │ StringIteratorPrototype.next           │ 100.00% (10/10)     │ 100.00% (10/10)    │ -                  │ 100.00% (10/10)    │ 0.00% (0/10)       │ 100.00% (10/10)    │ 0.00   │ 19.04   │ -        │ 7.42     │ 0.45          │ 6.92         │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 49  │ Iterator                               │ 100.00% (16/16)     │ 87.50% (14/16)     │ 87.50% (14/16)     │ 87.50% (14/16)     │ 87.50% (14/16)     │ 87.50% (14/16)     │ 0.00   │ 50.28   │ 99.84    │ 33.46    │ 15.95         │ 33.77        │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 50  │ Iterator.concat                        │ 100.00% (64/64)     │ 87.50% (56/64)     │ 100.00% (64/64)    │ 100.00% (64/64)    │ 9.38% (6/64)       │ 100.00% (64/64)    │ 0.00   │ 50.28   │ 99.84    │ 33.46    │ 15.95         │ 33.77        │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 51  │ Iterator.from                          │ 100.00% (38/38)     │ 78.95% (30/38)     │ 94.74% (36/38)     │ 100.00% (38/38)    │ 100.00% (38/38)    │ 100.00% (38/38)    │ 0.00   │ 50.28   │ 99.84    │ 33.46    │ 15.95         │ 33.77        │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 52  │ Iterator.prototype.constructor         │ 100.00% (4/4)       │ 100.00% (4/4)      │ 100.00% (4/4)      │ 100.00% (4/4)      │ 100.00% (4/4)      │ 100.00% (4/4)      │ 0.00   │ 50.28   │ 99.84    │ 33.46    │ 15.95         │ 33.77        │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 53  │ Iterator.prototype.drop                │ 100.00% (68/68)     │ 88.24% (60/68)     │ 100.00% (68/68)    │ 100.00% (68/68)    │ 5.88% (4/68)       │ 100.00% (68/68)    │ 0.00   │ 50.28   │ 99.84    │ 33.46    │ 15.95         │ 33.77        │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 54  │ Iterator.prototype.every               │ 100.00% (66/66)     │ 100.00% (66/66)    │ 100.00% (66/66)    │ 100.00% (66/66)    │ 100.00% (66/66)    │ 100.00% (66/66)    │ 0.00   │ 50.28   │ 99.84    │ 33.46    │ 15.95         │ 33.77        │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 55  │ Iterator.prototype.filter              │ 100.00% (74/74)     │ 89.19% (66/74)     │ 100.00% (74/74)    │ 100.00% (74/74)    │ 10.81% (8/74)      │ 100.00% (74/74)    │ 0.00   │ 50.28   │ 99.84    │ 33.46    │ 15.95         │ 33.77        │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 56  │ Iterator.prototype.find                │ 100.00% (64/64)     │ 100.00% (64/64)    │ 100.00% (64/64)    │ 100.00% (64/64)    │ 100.00% (64/64)    │ 100.00% (64/64)    │ 0.00   │ 50.28   │ 99.84    │ 33.46    │ 15.95         │ 33.77        │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 57  │ Iterator.prototype.flatMap             │ 100.00% (88/88)     │ 88.64% (78/88)     │ 100.00% (88/88)    │ 100.00% (88/88)    │ 9.09% (8/88)       │ 100.00% (88/88)    │ 0.00   │ 50.28   │ 99.84    │ 33.46    │ 15.95         │ 33.77        │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 58  │ Iterator.prototype.forEach             │ 100.00% (54/54)     │ 100.00% (54/54)    │ 100.00% (54/54)    │ 100.00% (54/54)    │ 100.00% (54/54)    │ 100.00% (54/54)    │ 0.00   │ 50.28   │ 99.84    │ 33.46    │ 15.95         │ 33.77        │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 59  │ Iterator.prototype.map                 │ 100.00% (72/72)     │ 88.89% (64/72)     │ 100.00% (72/72)    │ 100.00% (72/72)    │ 11.11% (8/72)      │ 100.00% (72/72)    │ 0.00   │ 50.28   │ 99.84    │ 33.46    │ 15.95         │ 33.77        │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 60  │ Iterator.prototype.reduce              │ 100.00% (60/60)     │ 100.00% (60/60)    │ 100.00% (60/60)    │ 100.00% (60/60)    │ 100.00% (60/60)    │ 100.00% (60/60)    │ 0.00   │ 50.28   │ 99.84    │ 33.46    │ 15.95         │ 33.77        │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 61  │ Iterator.prototype.some                │ 100.00% (66/66)     │ 100.00% (66/66)    │ 100.00% (66/66)    │ 100.00% (66/66)    │ 100.00% (66/66)    │ 100.00% (66/66)    │ 0.00   │ 50.28   │ 99.84    │ 33.46    │ 15.95         │ 33.77        │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 62  │ Iterator.prototype.take                │ 100.00% (66/66)     │ 87.88% (58/66)     │ 100.00% (66/66)    │ 100.00% (66/66)    │ 6.06% (4/66)       │ 100.00% (66/66)    │ 0.00   │ 50.28   │ 99.84    │ 33.46    │ 15.95         │ 33.77        │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 63  │ Iterator.prototype.toArray             │ 100.00% (36/36)     │ 100.00% (36/36)    │ 100.00% (36/36)    │ 100.00% (36/36)    │ 100.00% (36/36)    │ 100.00% (36/36)    │ 0.00   │ 50.28   │ 99.84    │ 33.46    │ 15.95         │ 33.77        │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 64  │ Iterator.prototype[Symbol.iterator]    │ 100.00% (10/10)     │ 100.00% (10/10)    │ 100.00% (10/10)    │ 100.00% (10/10)    │ 100.00% (10/10)    │ 100.00% (10/10)    │ 0.00   │ 50.31   │ 99.87    │ 33.48    │ 15.98         │ 33.79        │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 65  │ Iterator.prototype[Symbol.toStringTag] │ 100.00% (4/4)       │ 100.00% (4/4)      │ 100.00% (4/4)      │ 100.00% (4/4)      │ 100.00% (4/4)      │ 100.00% (4/4)      │ 0.00   │ 50.28   │ 99.84    │ 33.46    │ 15.95         │ 33.77        │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 66  │ Set                                    │ 100.00% (44/44)     │ 86.36% (38/44)     │ 72.73% (32/44)     │ 95.45% (42/44)     │ 95.45% (42/44)     │ 95.45% (42/44)     │ 0.00   │ 34.63   │ 94.76    │ 27.72    │ 23.60         │ 28.68        │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 67  │ Set.prototype.add                      │ 100.00% (42/42)     │ 95.24% (40/42)     │ 95.24% (40/42)     │ 100.00% (42/42)    │ 100.00% (42/42)    │ 100.00% (42/42)    │ 0.00   │ 34.63   │ 66.56    │ 27.72    │ 23.60         │ 28.68        │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 68  │ Set.prototype.clear                    │ 100.00% (38/38)     │ 94.74% (36/38)     │ 94.74% (36/38)     │ 100.00% (38/38)    │ 100.00% (38/38)    │ 100.00% (38/38)    │ 0.00   │ 34.63   │ 66.56    │ 27.72    │ 23.60         │ 28.68        │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 69  │ Set.prototype.constructor              │ 100.00% (4/4)       │ 100.00% (4/4)      │ -                  │ 100.00% (4/4)      │ 100.00% (4/4)      │ 100.00% (4/4)      │ 0.00   │ 34.63   │ -        │ 27.72    │ 23.60         │ 28.68        │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 70  │ Set.prototype.delete                   │ 100.00% (40/40)     │ 95.00% (38/40)     │ 95.00% (38/40)     │ 100.00% (40/40)    │ 100.00% (40/40)    │ 100.00% (40/40)    │ 0.00   │ 34.63   │ 66.56    │ 27.72    │ 23.60         │ 28.68        │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 71  │ Set.prototype.difference               │ 100.00% (56/56)     │ 96.43% (54/56)     │ 96.43% (54/56)     │ 100.00% (56/56)    │ 42.86% (24/56)     │ 100.00% (56/56)    │ 0.00   │ 34.63   │ 79.31    │ 27.72    │ 23.60         │ 28.68        │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 72  │ Set.prototype.entries                  │ 100.00% (34/34)     │ 94.12% (32/34)     │ 94.12% (32/34)     │ 100.00% (34/34)    │ 23.53% (8/34)      │ 100.00% (34/34)    │ 0.00   │ 34.63   │ 66.56    │ 27.72    │ 23.60         │ 28.68        │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 73  │ Set.prototype.forEach                  │ 100.00% (64/64)     │ 96.88% (62/64)     │ 96.88% (62/64)     │ 100.00% (64/64)    │ 100.00% (64/64)    │ 100.00% (64/64)    │ 0.00   │ 34.63   │ 66.56    │ 27.72    │ 23.60         │ 28.68        │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 74  │ Set.prototype.has                      │ 100.00% (60/60)     │ 96.67% (58/60)     │ 96.67% (58/60)     │ 100.00% (60/60)    │ 100.00% (60/60)    │ 100.00% (60/60)    │ 0.00   │ 34.63   │ 66.56    │ 27.72    │ 23.60         │ 28.68        │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 75  │ Set.prototype.intersection             │ 100.00% (56/56)     │ 96.43% (54/56)     │ 96.43% (54/56)     │ 100.00% (56/56)    │ 42.86% (24/56)     │ 100.00% (56/56)    │ 0.00   │ 34.63   │ 82.08    │ 27.72    │ 23.60         │ 28.68        │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 76  │ Set.prototype.isDisjointFrom           │ 100.00% (50/50)     │ 92.00% (46/50)     │ 92.00% (46/50)     │ 100.00% (50/50)    │ 88.00% (44/50)     │ 100.00% (50/50)    │ 0.00   │ 34.63   │ 79.38    │ 27.72    │ 23.60         │ 28.68        │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 77  │ Set.prototype.isSubsetOf               │ 100.00% (46/46)     │ 95.65% (44/46)     │ 91.30% (42/46)     │ 100.00% (46/46)    │ 95.65% (44/46)     │ 100.00% (46/46)    │ 0.00   │ 34.63   │ 78.50    │ 27.72    │ 23.60         │ 28.68        │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 78  │ Set.prototype.isSupersetOf             │ 100.00% (50/50)     │ 92.00% (46/50)     │ 96.00% (48/50)     │ 100.00% (50/50)    │ 76.00% (38/50)     │ 100.00% (50/50)    │ 0.00   │ 34.63   │ 79.02    │ 27.72    │ 23.60         │ 28.68        │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 79  │ Set.prototype.keys                     │ 100.00% (2/2)       │ 100.00% (2/2)      │ 100.00% (2/2)      │ 100.00% (2/2)      │ 100.00% (2/2)      │ 100.00% (2/2)      │ 0.00   │ 34.63   │ 66.56    │ 27.72    │ 23.60         │ 28.68        │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 80  │ Set.prototype.size                     │ 100.00% (12/12)     │ 100.00% (12/12)    │ 83.33% (10/12)     │ 100.00% (12/12)    │ 100.00% (12/12)    │ 100.00% (12/12)    │ 0.00   │ 34.63   │ 66.56    │ 27.72    │ 23.60         │ 28.68        │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 81  │ Set.prototype.symmetricDifference      │ 100.00% (56/56)     │ 96.43% (54/56)     │ 96.43% (54/56)     │ 100.00% (56/56)    │ 42.86% (24/56)     │ 100.00% (56/56)    │ 0.00   │ 34.63   │ 78.99    │ 27.72    │ 23.60         │ 28.68        │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 82  │ Set.prototype.union                    │ 100.00% (58/58)     │ 96.55% (56/58)     │ 96.55% (56/58)     │ 100.00% (58/58)    │ 41.38% (24/58)     │ 100.00% (58/58)    │ 0.00   │ 34.63   │ 79.11    │ 27.72    │ 23.60         │ 28.68        │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 83  │ Set.prototype.values                   │ 100.00% (36/36)     │ 94.44% (34/36)     │ 94.44% (34/36)     │ 100.00% (36/36)    │ 22.22% (8/36)      │ 100.00% (36/36)    │ 0.00   │ 34.63   │ 66.56    │ 27.72    │ 23.60         │ 28.68        │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 84  │ Set[Symbol.species]                    │ 100.00% (8/8)       │ 100.00% (8/8)      │ 0.00% (0/8)        │ 100.00% (8/8)      │ 100.00% (8/8)      │ 100.00% (8/8)      │ 0.00   │ 34.63   │ 66.56    │ 27.72    │ 23.60         │ 28.68        │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 85  │ SetIteratorPrototype.next              │ 100.00% (20/20)     │ 90.00% (18/20)     │ 100.00% (20/20)    │ 100.00% (20/20)    │ 0.00% (0/20)       │ 100.00% (20/20)    │ 0.00   │ 34.63   │ 66.56    │ 27.72    │ 23.60         │ 28.68        │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 86  │ Map                                    │ 100.00% (60/60)     │ 90.00% (54/60)     │ 70.00% (42/60)     │ 96.67% (58/60)     │ 96.67% (58/60)     │ 96.67% (58/60)     │ 0.00   │ 30.12   │ 55.36    │ 26.08    │ 22.44         │ 27.25        │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 87  │ Map.groupBy                            │ 100.00% (28/28)     │ 100.00% (28/28)    │ 14.29% (4/28)      │ 100.00% (28/28)    │ 71.43% (20/28)     │ 100.00% (28/28)    │ 0.00   │ 30.12   │ 53.60    │ 26.08    │ 22.44         │ 27.25        │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 88  │ Map.prototype.clear                    │ 100.00% (22/22)     │ 90.91% (20/22)     │ 90.91% (20/22)     │ 100.00% (22/22)    │ 90.91% (20/22)     │ 100.00% (22/22)    │ 0.00   │ 30.12   │ 53.60    │ 26.08    │ 22.44         │ 27.25        │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 89  │ Map.prototype.delete                   │ 100.00% (22/22)     │ 90.91% (20/22)     │ 90.91% (20/22)     │ 100.00% (22/22)    │ 90.91% (20/22)     │ 100.00% (22/22)    │ 0.00   │ 30.12   │ 53.60    │ 26.08    │ 22.44         │ 27.25        │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 90  │ Map.prototype.entries                  │ 100.00% (20/20)     │ 90.00% (18/20)     │ 90.00% (18/20)     │ 100.00% (20/20)    │ 40.00% (8/20)      │ 100.00% (20/20)    │ 0.00   │ 30.12   │ 53.60    │ 26.08    │ 22.44         │ 27.25        │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 91  │ Map.prototype.forEach                  │ 100.00% (36/36)     │ 94.44% (34/36)     │ 88.89% (32/36)     │ 100.00% (36/36)    │ 100.00% (36/36)    │ 100.00% (36/36)    │ 0.00   │ 30.12   │ 53.60    │ 26.08    │ 22.44         │ 27.25        │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 92  │ Map.prototype.get                      │ 100.00% (22/22)     │ 90.91% (20/22)     │ 90.91% (20/22)     │ 100.00% (22/22)    │ 100.00% (22/22)    │ 100.00% (22/22)    │ 0.00   │ 30.12   │ 53.60    │ 26.08    │ 22.44         │ 27.25        │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 93  │ Map.prototype.getOrInsert              │ 100.00% (28/28)     │ 92.86% (26/28)     │ 92.86% (26/28)     │ 100.00% (28/28)    │ 100.00% (28/28)    │ 100.00% (28/28)    │ 0.00   │ 30.12   │ 54.40    │ 26.08    │ 22.44         │ 27.25        │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 94  │ Map.prototype.getOrInsertComputed      │ 100.00% (37/37)     │ 94.59% (35/37)     │ 94.59% (35/37)     │ 100.00% (37/37)    │ 100.00% (37/37)    │ 100.00% (37/37)    │ 0.00   │ 30.12   │ 54.58    │ 26.08    │ 22.44         │ 27.25        │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 95  │ Map.prototype.has                      │ 100.00% (22/22)     │ 90.91% (20/22)     │ 90.91% (20/22)     │ 100.00% (22/22)    │ 100.00% (22/22)    │ 100.00% (22/22)    │ 0.00   │ 30.12   │ 53.60    │ 26.08    │ 22.44         │ 27.25        │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 96  │ Map.prototype.keys                     │ 100.00% (20/20)     │ 90.00% (18/20)     │ 90.00% (18/20)     │ 100.00% (20/20)    │ 40.00% (8/20)      │ 100.00% (20/20)    │ 0.00   │ 30.12   │ 53.60    │ 26.08    │ 22.44         │ 27.25        │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 97  │ Map.prototype.set                      │ 100.00% (28/28)     │ 92.86% (26/28)     │ 92.86% (26/28)     │ 100.00% (28/28)    │ 100.00% (28/28)    │ 100.00% (28/28)    │ 0.00   │ 30.12   │ 53.60    │ 26.08    │ 22.44         │ 27.25        │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 98  │ Map.prototype.size                     │ 100.00% (22/22)     │ 100.00% (22/22)    │ 90.91% (20/22)     │ 100.00% (22/22)    │ 100.00% (22/22)    │ 100.00% (22/22)    │ 0.00   │ 30.12   │ 53.60    │ 26.08    │ 22.44         │ 27.25        │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 99  │ Map.prototype.values                   │ 100.00% (20/20)     │ 90.00% (18/20)     │ 90.00% (18/20)     │ 100.00% (20/20)    │ 40.00% (8/20)      │ 100.00% (20/20)    │ 0.00   │ 30.12   │ 53.60    │ 26.08    │ 22.44         │ 27.25        │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 100 │ Map[Symbol.species]                    │ 100.00% (8/8)       │ 100.00% (8/8)      │ 0.00% (0/8)        │ 100.00% (8/8)      │ 100.00% (8/8)      │ 100.00% (8/8)      │ 0.00   │ 30.12   │ 53.60    │ 26.08    │ 22.44         │ 27.25        │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 101 │ MapIteratorPrototype.next              │ 100.00% (20/20)     │ 90.00% (18/20)     │ 100.00% (20/20)    │ 100.00% (20/20)    │ 0.00% (0/20)       │ 100.00% (20/20)    │ 0.00   │ 30.12   │ 53.60    │ 26.08    │ 22.44         │ 27.25        │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 102 │ Promise                                │ 100.00% (114/114)   │ 85.96% (98/114)    │ -                  │ 98.25% (112/114)   │ 98.25% (112/114)   │ 98.25% (112/114)   │ 0.00   │ 37.52   │ -        │ 25.55    │ 25.49         │ 25.86        │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 103 │ Promise.all                            │ 100.00% (196/196)   │ 89.80% (176/196)   │ -                  │ 98.98% (194/196)   │ 98.98% (194/196)   │ 98.98% (194/196)   │ 0.00   │ 37.52   │ -        │ 25.55    │ 25.49         │ 25.86        │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 104 │ Promise.allSettled                     │ 100.00% (208/208)   │ 90.38% (188/208)   │ 39.42% (82/208)    │ 99.04% (206/208)   │ 99.04% (206/208)   │ 99.04% (206/208)   │ 0.00   │ 37.55   │ 106.15   │ 25.58    │ 25.52         │ 25.89        │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 105 │ Promise.any                            │ 100.00% (188/188)   │ 93.62% (176/188)   │ 64.89% (122/188)   │ 100.00% (188/188)  │ 100.00% (188/188)  │ 100.00% (188/188)  │ 0.00   │ 37.55   │ 127.65   │ 25.58    │ 25.52         │ 25.89        │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 106 │ Promise.prototype                      │ 100.00% (12/12)     │ 100.00% (12/12)    │ -                  │ 100.00% (12/12)    │ 100.00% (12/12)    │ 100.00% (12/12)    │ 0.00   │ 37.52   │ -        │ 25.55    │ 25.49         │ 25.86        │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 107 │ Promise.prototype.catch                │ 100.00% (28/28)     │ 92.86% (26/28)     │ -                  │ 100.00% (28/28)    │ 100.00% (28/28)    │ 100.00% (28/28)    │ 0.00   │ 37.52   │ -        │ 25.55    │ 25.49         │ 25.86        │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 108 │ Promise.prototype.finally              │ 100.00% (58/58)     │ 82.76% (48/58)     │ 75.86% (44/58)     │ 100.00% (58/58)    │ 100.00% (58/58)    │ 100.00% (58/58)    │ 0.00   │ 37.55   │ 81.55    │ 25.58    │ 25.52         │ 25.89        │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 109 │ Promise.prototype.then                 │ 100.00% (146/146)   │ 94.52% (138/146)   │ -                  │ 100.00% (146/146)  │ 100.00% (146/146)  │ 100.00% (146/146)  │ 0.00   │ 37.52   │ -        │ 25.55    │ 25.49         │ 25.86        │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 110 │ Promise.race                           │ 100.00% (188/188)   │ 93.62% (176/188)   │ -                  │ 100.00% (188/188)  │ 100.00% (188/188)  │ 100.00% (188/188)  │ 0.00   │ 37.52   │ -        │ 25.55    │ 25.49         │ 25.86        │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 111 │ Promise.reject                         │ 100.00% (30/30)     │ 86.67% (26/30)     │ -                  │ 100.00% (30/30)    │ 100.00% (30/30)    │ 100.00% (30/30)    │ 0.00   │ 37.52   │ -        │ 25.55    │ 25.49         │ 25.86        │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 112 │ Promise.resolve                        │ 100.00% (60/60)     │ 93.33% (56/60)     │ -                  │ 100.00% (60/60)    │ 100.00% (60/60)    │ 100.00% (60/60)    │ 0.00   │ 37.52   │ -        │ 25.55    │ 25.49         │ 25.86        │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 113 │ Promise.try                            │ 100.00% (24/24)     │ 91.67% (22/24)     │ 83.33% (20/24)     │ 100.00% (24/24)    │ 100.00% (24/24)    │ 100.00% (24/24)    │ 0.00   │ 37.55   │ 81.62    │ 25.58    │ 25.52         │ 25.89        │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 114 │ Promise.withResolvers                  │ 100.00% (12/12)     │ 100.00% (12/12)    │ 66.67% (8/12)      │ 100.00% (12/12)    │ 100.00% (12/12)    │ 100.00% (12/12)    │ 0.00   │ 37.55   │ 84.74    │ 25.58    │ 25.52         │ 25.89        │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 115 │ Promise[Symbol.species]                │ 100.00% (10/10)     │ 100.00% (10/10)    │ -                  │ 100.00% (10/10)    │ 100.00% (10/10)    │ 100.00% (10/10)    │ 0.00   │ 37.52   │ -        │ 25.55    │ 25.49         │ 25.86        │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 116 │ WeakSet                                │ 100.00% (38/38)     │ 84.21% (32/38)     │ -                  │ 94.74% (36/38)     │ 94.74% (36/38)     │ 94.74% (36/38)     │ 0.00   │ 28.92   │ -        │ 17.03    │ 16.98         │ 17.71        │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 117 │ WeakSet.prototype.add                  │ 100.00% (44/44)     │ 81.82% (36/44)     │ -                  │ 100.00% (44/44)    │ 100.00% (44/44)    │ 100.00% (44/44)    │ 0.00   │ 28.92   │ -        │ 17.03    │ 16.98         │ 17.71        │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 118 │ WeakSet.prototype.constructor          │ 100.00% (4/4)       │ 100.00% (4/4)      │ -                  │ 100.00% (4/4)      │ 100.00% (4/4)      │ 100.00% (4/4)      │ 0.00   │ 28.92   │ -        │ 17.03    │ 16.98         │ 17.71        │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 119 │ WeakSet.prototype.delete               │ 100.00% (40/40)     │ 90.00% (36/40)     │ -                  │ 100.00% (40/40)    │ 100.00% (40/40)    │ 100.00% (40/40)    │ 0.00   │ 28.92   │ -        │ 17.03    │ 16.98         │ 17.71        │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 120 │ WeakSet.prototype.has                  │ 100.00% (40/40)     │ 85.00% (34/40)     │ -                  │ 100.00% (40/40)    │ 100.00% (40/40)    │ 100.00% (40/40)    │ 0.00   │ 28.92   │ -        │ 17.03    │ 16.98         │ 17.71        │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 121 │ WeakMap                                │ 100.00% (48/48)     │ 87.50% (42/48)     │ -                  │ 95.83% (46/48)     │ 95.83% (46/48)     │ 95.83% (46/48)     │ 0.00   │ 31.01   │ -        │ 18.49    │ 18.44         │ 19.16        │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 122 │ WeakMap.prototype.delete               │ 100.00% (44/44)     │ 81.82% (36/44)     │ -                  │ 100.00% (44/44)    │ 100.00% (44/44)    │ 100.00% (44/44)    │ 0.00   │ 31.01   │ -        │ 18.49    │ 18.44         │ 19.16        │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 123 │ WeakMap.prototype.get                  │ 100.00% (26/26)     │ 76.92% (20/26)     │ -                  │ 100.00% (26/26)    │ 100.00% (26/26)    │ 100.00% (26/26)    │ 0.00   │ 31.01   │ -        │ 18.49    │ 18.44         │ 19.16        │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 124 │ WeakMap.prototype.getOrInsert          │ 100.00% (34/34)     │ 76.47% (26/34)     │ -                  │ 100.00% (34/34)    │ 100.00% (34/34)    │ 100.00% (34/34)    │ 0.00   │ 31.01   │ -        │ 18.49    │ 18.44         │ 19.16        │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 125 │ WeakMap.prototype.getOrInsertComputed  │ 100.00% (43/43)     │ 74.42% (32/43)     │ -                  │ 100.00% (43/43)    │ 100.00% (43/43)    │ 100.00% (43/43)    │ 0.00   │ 31.01   │ -        │ 18.49    │ 18.44         │ 19.16        │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 126 │ WeakMap.prototype.has                  │ 100.00% (40/40)     │ 85.00% (34/40)     │ -                  │ 100.00% (40/40)    │ 100.00% (40/40)    │ 100.00% (40/40)    │ 0.00   │ 31.01   │ -        │ 18.49    │ 18.44         │ 19.16        │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ 127 │ WeakMap.prototype.set                  │ 100.00% (40/40)     │ 90.00% (36/40)     │ -                  │ 100.00% (40/40)    │ 100.00% (40/40)    │ 100.00% (40/40)    │ 0.00   │ 31.01   │ -        │ 18.49    │ 18.44         │ 19.16        │
+├─────┼────────────────────────────────────────┼─────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────┼─────────┼──────────┼──────────┼───────────────┼──────────────┤
+│ -   │ Summary                                │ 100.00% (9667/9667) │ 95.02% (9186/9667) │ 91.95% (7448/8100) │ 99.77% (9645/9667) │ 90.55% (8753/9667) │ 99.77% (9645/9667) │ 0.00   │ 29.34   │ 60.86    │ 18.70    │ 15.07         │ 19.14        │
+└─────┴────────────────────────────────────────┴─────────────────────┴────────────────────┴────────────────────┴────────────────────┴────────────────────┴────────────────────┴────────┴─────────┴──────────┴──────────┴───────────────┴──────────────┘
+
+💾 Results successfully saved to: ./output/result.json
+
+
+=== Pipeline complete ===
+
+RQ6: Effectiveness of the state-machine lowering (ES2026)
+Consistent with Table tab:rq6 — Pass: minipoly; Pass (-SM): minipoly-nosm, without the lowering.
+┌──────────┬─────────────────────────────────┬─────────────────────┐
+│          │     Requiring the lowering      │    Not requiring    │
+│ Object   ├────┬───────┬───────┬────────────┼─────┬───────┬───────┤
+│          │ #  │ Tests │ Pass  │ Pass (-SM) │ #   │ Tests │ Pass  │
+├──────────┼────┼───────┼───────┼────────────┼─────┼───────┼───────┤
+│ Iterator │ 6  │ 432   │ 432   │ 38         │ 11  │ 418   │ 416   │
+├──────────┼────┼───────┼───────┼────────────┼─────┼───────┼───────┤
+│ Map      │ 7  │ 152   │ 152   │ 84         │ 9   │ 263   │ 261   │
+├──────────┼────┼───────┼───────┼────────────┼─────┼───────┼───────┤
+│ Set      │ 10 │ 462   │ 462   │ 238        │ 10  │ 314   │ 312   │
+├──────────┼────┼───────┼───────┼────────────┼─────┼───────┼───────┤
+│ String   │ 2  │ 22    │ 22    │ 2          │ 15  │ 810   │ 810   │
+├──────────┼────┼───────┼───────┼────────────┼─────┼───────┼───────┤
+│ Array    │ 1  │ 186   │ 186   │ 0          │ 30  │ 4,893 │ 4,887 │
+├──────────┼────┼───────┼───────┼────────────┼─────┼───────┼───────┤
+│ Promise  │ -- │ --    │ --    │ --         │ 14  │ 1,274 │ 1,268 │
+├──────────┼────┼───────┼───────┼────────────┼─────┼───────┼───────┤
+│ WeakMap  │ -- │ --    │ --    │ --         │ 7   │ 275   │ 273   │
+├──────────┼────┼───────┼───────┼────────────┼─────┼───────┼───────┤
+│ WeakSet  │ -- │ --    │ --    │ --         │ 5   │ 166   │ 164   │
+├──────────┼────┼───────┼───────┼────────────┼─────┼───────┼───────┤
+│ Total    │ 26 │ 1,254 │ 1,254 │ 362        │ 101 │ 8,413 │ 8,391 │
+└──────────┴────┴───────┴───────┴────────────┴─────┴───────┴───────┘
+
+Built-ins requiring the lowering (26): Array.fromAsync, String.prototype[Symbol.iterator], StringIteratorPrototype.next, Iterator.concat, Iterator.prototype.drop, Iterator.prototype.filter, Iterator.prototype.flatMap, Iterator.prototype.map, Iterator.prototype.take, Set.prototype.difference, Set.prototype.entries, Set.prototype.intersection, Set.prototype.isDisjointFrom, Set.prototype.isSubsetOf, Set.prototype.isSupersetOf, Set.prototype.symmetricDifference, Set.prototype.union, Set.prototype.values, SetIteratorPrototype.next, Map.groupBy, Map.prototype.clear, Map.prototype.delete, Map.prototype.entries, Map.prototype.keys, Map.prototype.values, MapIteratorPrototype.next
+

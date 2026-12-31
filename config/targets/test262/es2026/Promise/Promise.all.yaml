@@ -1,0 +1,7 @@
+name: Promise.all
+deleteStmt: Promise = undefined; globalThis.Promise = undefined;
+testPattern: test/built-ins/Promise/all/*.js
+sources:
+  core-js: core-js/actual/promise
+  minipoly: ./polyfill/minipoly/Promise.js
+  minipoly-opt: ./polyfill/minipoly-opt/Promise.js

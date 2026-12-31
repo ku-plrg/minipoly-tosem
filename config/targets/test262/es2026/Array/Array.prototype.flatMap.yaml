@@ -1,0 +1,8 @@
+name: Array.prototype.flatMap
+deleteStmt: delete Array.prototype.flatMap;
+testPattern: test/built-ins/Array/prototype/flatMap/*.js
+sources:
+  core-js: core-js/actual/array/flat-map
+  es-shims: Array.prototype.flatMap = require("array.prototype.flatmap").shim();
+  minipoly: ./polyfill/minipoly/Array.prototype.flatMap.js
+  minipoly-opt: ./polyfill/minipoly-opt/Array.prototype.flatMap.js

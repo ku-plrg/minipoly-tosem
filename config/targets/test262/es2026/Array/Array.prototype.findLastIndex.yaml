@@ -1,0 +1,8 @@
+name: Array.prototype.findLastIndex
+deleteStmt: delete Array.prototype.findLastIndex;
+testPattern: test/built-ins/Array/prototype/findLastIndex/*.js
+sources:
+  core-js: core-js/actual/array/find-last-index
+  es-shims: Array.prototype.findLastIndex = require("array.prototype.findlastindex").shim();
+  minipoly: ./polyfill/minipoly/Array.prototype.findLastIndex.js
+  minipoly-opt: ./polyfill/minipoly-opt/Array.prototype.findLastIndex.js

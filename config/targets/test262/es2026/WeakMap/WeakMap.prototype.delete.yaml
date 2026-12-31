@@ -1,0 +1,7 @@
+name: WeakMap.prototype.delete
+deleteStmt: WeakMap = undefined; globalThis.WeakMap = undefined;
+testPattern: test/built-ins/WeakMap/prototype/delete/*.js
+sources:
+  core-js: core-js/actual/weak-map
+  minipoly: ./polyfill/minipoly/WeakMap.js
+  minipoly-opt: ./polyfill/minipoly-opt/WeakMap.js

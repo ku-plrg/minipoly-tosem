@@ -1,0 +1,8 @@
+name: Array.prototype.indexOf
+deleteStmt: delete Array.prototype.indexOf;
+testPattern: test/built-ins/Array/prototype/indexOf/*.js
+sources:
+  core-js: core-js/actual/array/index-of
+  es-shims: es5-shim
+  minipoly: ./polyfill/minipoly/Array.prototype.indexOf.js
+  minipoly-opt: ./polyfill/minipoly-opt/Array.prototype.indexOf.js

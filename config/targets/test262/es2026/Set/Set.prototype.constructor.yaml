@@ -1,0 +1,7 @@
+name: Set.prototype.constructor
+deleteStmt: Set = undefined; globalThis.Set = undefined;
+testPattern: test/built-ins/Set/prototype/constructor/*.js
+sources:
+  core-js: core-js/actual/set
+  minipoly: ./polyfill/minipoly/Set.js
+  minipoly-opt: ./polyfill/minipoly-opt/Set.js

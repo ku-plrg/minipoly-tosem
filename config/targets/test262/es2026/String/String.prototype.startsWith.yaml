@@ -1,0 +1,8 @@
+name: String.prototype.startsWith
+deleteStmt: delete String.prototype.startsWith;
+testPattern: test/built-ins/String/prototype/startsWith/*.js
+sources:
+  core-js: core-js/actual/string/starts-with
+  es-shims: es6-shim
+  minipoly: ./polyfill/minipoly/String.prototype.startsWith.js
+  minipoly-opt: ./polyfill/minipoly-opt/String.prototype.startsWith.js

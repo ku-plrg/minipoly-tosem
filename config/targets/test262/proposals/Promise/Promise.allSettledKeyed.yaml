@@ -1,0 +1,8 @@
+name: Promise.allSettledKeyed
+deleteStmt: Promise = undefined; globalThis.Promise = undefined; delete globalThis.Promise;
+testPattern: test/built-ins/Promise/allSettledKeyed/*.js
+sources:
+  core-js: core-js/actual/promise
+  es-shims: require("es6-shim"); require("promise.allsettledkeyed/auto");
+  minipoly: ./polyfill/minipoly/Promise.js
+  minipoly-opt: ./polyfill/minipoly-opt/Promise.js

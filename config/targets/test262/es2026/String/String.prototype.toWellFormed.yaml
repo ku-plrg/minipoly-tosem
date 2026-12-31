@@ -1,0 +1,8 @@
+name: String.prototype.toWellFormed
+deleteStmt: delete String.prototype.toWellFormed;
+testPattern: test/built-ins/String/prototype/toWellFormed/*.js
+sources:
+  core-js: core-js/actual/string/to-well-formed
+  es-shims: String.prototype.toWellFormed = require("string.prototype.towellformed").shim();
+  minipoly: ./polyfill/minipoly/String.prototype.toWellFormed.js
+  minipoly-opt: ./polyfill/minipoly-opt/String.prototype.toWellFormed.js

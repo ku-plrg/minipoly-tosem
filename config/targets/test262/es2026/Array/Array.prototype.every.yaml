@@ -1,0 +1,8 @@
+name: Array.prototype.every
+deleteStmt: delete Array.prototype.every;
+testPattern: test/built-ins/Array/prototype/every/*.js
+sources:
+  core-js: core-js/actual/array/every
+  es-shims: es5-shim
+  minipoly: ./polyfill/minipoly/Array.prototype.every.js
+  minipoly-opt: ./polyfill/minipoly-opt/Array.prototype.every.js

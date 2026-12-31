@@ -1,0 +1,5 @@
+name = "minipoly"
+defaultTargets = ["Minipoly"]
+
+[[lean_lib]]
+name = "Minipoly"

@@ -1,0 +1,28 @@
+RQ6: Effectiveness of the state-machine lowering (ES2026)
+Consistent with Table tab:rq6 — Pass: minipoly; Pass (-SM): minipoly-nosm, without the lowering.
+┌──────────┬─────────────────────────────────┬─────────────────────┐
+│          │     Requiring the lowering      │    Not requiring    │
+│ Object   ├────┬───────┬───────┬────────────┼─────┬───────┬───────┤
+│          │ #  │ Tests │ Pass  │ Pass (-SM) │ #   │ Tests │ Pass  │
+├──────────┼────┼───────┼───────┼────────────┼─────┼───────┼───────┤
+│ Iterator │ 6  │ 432   │ 432   │ 38         │ 11  │ 418   │ 416   │
+├──────────┼────┼───────┼───────┼────────────┼─────┼───────┼───────┤
+│ Map      │ 7  │ 152   │ 152   │ 84         │ 9   │ 263   │ 261   │
+├──────────┼────┼───────┼───────┼────────────┼─────┼───────┼───────┤
+│ Set      │ 10 │ 462   │ 462   │ 238        │ 10  │ 314   │ 312   │
+├──────────┼────┼───────┼───────┼────────────┼─────┼───────┼───────┤
+│ String   │ 2  │ 22    │ 22    │ 2          │ 15  │ 810   │ 810   │
+├──────────┼────┼───────┼───────┼────────────┼─────┼───────┼───────┤
+│ Array    │ 1  │ 186   │ 186   │ 0          │ 30  │ 4,893 │ 4,887 │
+├──────────┼────┼───────┼───────┼────────────┼─────┼───────┼───────┤
+│ Promise  │ -- │ --    │ --    │ --         │ 14  │ 1,274 │ 1,268 │
+├──────────┼────┼───────┼───────┼────────────┼─────┼───────┼───────┤
+│ WeakMap  │ -- │ --    │ --    │ --         │ 7   │ 275   │ 273   │
+├──────────┼────┼───────┼───────┼────────────┼─────┼───────┼───────┤
+│ WeakSet  │ -- │ --    │ --    │ --         │ 5   │ 166   │ 164   │
+├──────────┼────┼───────┼───────┼────────────┼─────┼───────┼───────┤
+│ Total    │ 26 │ 1,254 │ 1,254 │ 362        │ 101 │ 8,413 │ 8,391 │
+└──────────┴────┴───────┴───────┴────────────┴─────┴───────┴───────┘
+
+Built-ins requiring the lowering (26): Array.fromAsync, String.prototype[Symbol.iterator], StringIteratorPrototype.next, Iterator.concat, Iterator.prototype.drop, Iterator.prototype.filter, Iterator.prototype.flatMap, Iterator.prototype.map, Iterator.prototype.take, Set.prototype.difference, Set.prototype.entries, Set.prototype.intersection, Set.prototype.isDisjointFrom, Set.prototype.isSubsetOf, Set.prototype.isSupersetOf, Set.prototype.symmetricDifference, Set.prototype.union, Set.prototype.values, SetIteratorPrototype.next, Map.groupBy, Map.prototype.clear, Map.prototype.delete, Map.prototype.entries, Map.prototype.keys, Map.prototype.values, MapIteratorPrototype.next
+

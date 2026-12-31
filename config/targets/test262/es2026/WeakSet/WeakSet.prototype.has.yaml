@@ -1,0 +1,7 @@
+name: WeakSet.prototype.has
+deleteStmt: WeakSet = undefined; globalThis.WeakSet = undefined;
+testPattern: test/built-ins/WeakSet/prototype/has/*.js
+sources:
+  core-js: core-js/actual/weak-set
+  minipoly: ./polyfill/minipoly/WeakSet.js
+  minipoly-opt: ./polyfill/minipoly-opt/WeakSet.js

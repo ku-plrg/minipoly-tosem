@@ -1,0 +1,8 @@
+name: Map
+deleteStmt: Map = undefined; globalThis.Map = undefined;
+testPattern: test/built-ins/Map/*.js
+sources:
+  core-js: core-js/actual/map
+  es-shims: var Map = require("es-map"); globalThis.Map = Map; require("map.prototype.getorinsert/shim")(); require("map.prototype.getorinsertcomputed/shim")();
+  minipoly: ./polyfill/minipoly/Map.js
+  minipoly-opt: ./polyfill/minipoly-opt/Map.js

@@ -1,0 +1,8 @@
+name: Set.prototype.forEach
+deleteStmt: Set = undefined; globalThis.Set = undefined;
+testPattern: test/built-ins/Set/prototype/forEach/*.js
+sources:
+  core-js: core-js/actual/set
+  es-shims: var Set = require("es-set"); globalThis.Set = Set;
+  minipoly: ./polyfill/minipoly/Set.js
+  minipoly-opt: ./polyfill/minipoly-opt/Set.js

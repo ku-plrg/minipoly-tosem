@@ -1,0 +1,8 @@
+name: String.prototype.isWellFormed
+deleteStmt: delete String.prototype.isWellFormed;
+testPattern: test/built-ins/String/prototype/isWellFormed/*.js
+sources:
+  core-js: core-js/actual/string/is-well-formed
+  es-shims: String.prototype.isWellFormed = require("string.prototype.iswellformed").shim();
+  minipoly: ./polyfill/minipoly/String.prototype.isWellFormed.js
+  minipoly-opt: ./polyfill/minipoly-opt/String.prototype.isWellFormed.js

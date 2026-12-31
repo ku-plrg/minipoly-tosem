@@ -1,0 +1,18 @@
+{
+  "core-js": {
+    "native": [],
+    "missing": []
+  },
+  "es-shims": {
+    "native": [],
+    "missing": []
+  },
+  "minipoly": {
+    "native": [],
+    "missing": []
+  },
+  "minipoly-opt": {
+    "native": [],
+    "missing": []
+  }
+}

@@ -1,0 +1,16 @@
+presets:
+  # Main experiments (RQ1-RQ3, RQ5, RQ6): ECMAScript 2026
+  ES2026:
+    specVersion: es2026
+    coreJs: 3.47.0
+    targets: ./config/targets/test262/es2026
+    # upstream commit (2026-03-20) that ./test262 is a subset of
+    test262Commit: 5c8206929d81b2d3d727ca6aac56c18358c8d790
+  # RQ4: proposals not yet in an edition (Joint Iteration, Await Dictionary)
+  PROPOSALS:
+    specVersion: es2026-proposals
+    coreJs: 3.52.0
+    targets: ./config/targets/test262/proposals
+    # a newer Test262 than ./test262, for the proposals' tests
+    test262: ./test262-proposals
+    test262Commit: b0f0d0972a66d8d35665c16edba725889faef15b

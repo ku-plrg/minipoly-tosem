@@ -1,0 +1,8 @@
+name: Set.prototype.difference
+deleteStmt: Set = undefined; globalThis.Set = undefined;
+testPattern: test/built-ins/Set/prototype/difference/*.js
+sources:
+  core-js: core-js/actual/set
+  es-shims: var Set = require("es-set"); globalThis.Set = Set; require("set.prototype.difference").shim();
+  minipoly: ./polyfill/minipoly/Set.js
+  minipoly-opt: ./polyfill/minipoly-opt/Set.js

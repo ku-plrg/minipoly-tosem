@@ -1,0 +1,8 @@
+name: String.prototype.padEnd
+deleteStmt: delete String.prototype.padEnd;
+testPattern: test/built-ins/String/prototype/padEnd/*.js
+sources:
+  core-js: core-js/actual/string/pad-end
+  es-shims: String.prototype.padEnd = require("string.prototype.padend").shim();
+  minipoly: ./polyfill/minipoly/String.prototype.padEnd.js
+  minipoly-opt: ./polyfill/minipoly-opt/String.prototype.padEnd.js

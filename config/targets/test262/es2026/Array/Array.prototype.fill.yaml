@@ -1,0 +1,8 @@
+name: Array.prototype.fill
+deleteStmt: delete Array.prototype.fill;
+testPattern: test/built-ins/Array/prototype/fill/*.js
+sources:
+  core-js: core-js/actual/array/fill
+  es-shims: es6-shim
+  minipoly: ./polyfill/minipoly/Array.prototype.fill.js
+  minipoly-opt: ./polyfill/minipoly-opt/Array.prototype.fill.js

@@ -1,0 +1,81 @@
+Running lodash tests.
+test.js invoked with arguments: ["/usr/local/bin/node","/artifact/rq5/libs/lodash/test/test"]
+----------------------------------------
+clone methods
+----------------------------------------
+ FAIL - `_.clone` should clone maps
+    FAIL | EQ | failed, expected argument to be truthy, was: false | Expected: true, Actual: false
+ FAIL - `_.clone` should clone sets
+    FAIL | EQ | failed, expected argument to be truthy, was: false | Expected: true, Actual: false
+    FAIL | EQ | failed, expected argument to be truthy, was: false | Expected: true, Actual: false
+ FAIL - `_.cloneDeep` should clone maps
+    FAIL | EQ | failed, expected argument to be truthy, was: false | Expected: true, Actual: false
+    FAIL | EQ | failed, expected argument to be truthy, was: false | Expected: true, Actual: false
+    FAIL | EQ | failed, expected argument to be truthy, was: false | Expected: true, Actual: false
+ FAIL - `_.cloneDeep` should clone sets
+    FAIL | EQ | failed, expected argument to be truthy, was: false | Expected: true, Actual: false
+    FAIL | EQ | failed, expected argument to be truthy, was: false | Expected: true, Actual: false
+    FAIL | EQ | failed, expected argument to be truthy, was: false | Expected: true, Actual: false
+    FAIL | EQ | failed, expected argument to be truthy, was: false | Expected: true, Actual: false
+Please wait.Please wait..Please wait...Please wait.  Please wait..             ----------------------------------------
+flow methods
+----------------------------------------
+ FAIL - `_.flow` should support shortcut fusion
+    FAIL | EQ | filterCount | Expected: 5, Actual: 200
+    FAIL | EQ | mapCount | Expected: 5, Actual: 200
+    FAIL | EQ | filterCount | Expected: 5, Actual: 200
+    FAIL | EQ | mapCount | Expected: 5, Actual: 200
+ FAIL - `_.flowRight` should support shortcut fusion
+    FAIL | EQ | filterCount | Expected: 5, Actual: 200
+    FAIL | EQ | mapCount | Expected: 5, Actual: 200
+    FAIL | EQ | filterCount | Expected: 5, Actual: 200
+    FAIL | EQ | mapCount | Expected: 5, Actual: 200
+    FAIL | EQ | filterCount | Expected: 5, Actual: 200
+    FAIL | EQ | mapCount | Expected: 5, Actual: 200
+    FAIL | EQ | filterCount | Expected: 5, Actual: 200
+    FAIL | EQ | mapCount | Expected: 5, Actual: 200
+----------------------------------------
+lodash.isMap
+----------------------------------------
+ FAIL - should return `true` for maps
+    FAIL | EQ | ok | Expected: true, Actual: false
+----------------------------------------
+lodash.isNative
+----------------------------------------
+ FAIL - should return `true` for native methods
+    FAIL | EQ | ok | Expected: true,false,true,true,true,true,true, Actual: true,false,true,true,false,true,true
+----------------------------------------
+lodash.isSet
+----------------------------------------
+ FAIL - should return `true` for sets
+    FAIL | EQ | ok | Expected: true, Actual: false
+----------------------------------------
+matches methods
+----------------------------------------
+ FAIL - `_.matches` should partial match maps
+    FAIL | EQ | ok | Expected: [object Object], Actual: [object Object],[object Object]
+    FAIL | EQ | ok | Expected: , Actual: [object Object],[object Object]
+ FAIL - `_.matches` should partial match sets
+    FAIL | EQ | ok | Expected: [object Object], Actual: [object Object],[object Object]
+    FAIL | EQ | ok | Expected: , Actual: [object Object],[object Object]
+    FAIL | EQ | ok | Expected: [object Object], Actual: [object Object],[object Object]
+    FAIL | EQ | ok | Expected: , Actual: [object Object],[object Object]
+----------------------------------------
+lodash.matchesProperty
+----------------------------------------
+ FAIL - should partial match maps
+    FAIL | EQ | ok | Expected: [object Object], Actual: [object Object],[object Object]
+    FAIL | EQ | ok | Expected: , Actual: [object Object],[object Object]
+ FAIL - should partial match sets
+    FAIL | EQ | ok | Expected: [object Object], Actual: [object Object],[object Object]
+    FAIL | EQ | ok | Expected: , Actual: [object Object],[object Object]
+    FAIL | EQ | ok | Expected: [object Object], Actual: [object Object],[object Object]
+    FAIL | EQ | ok | Expected: , Actual: [object Object],[object Object]
+Please wait...Please wait.  Please wait..Please wait...Please wait.  Please wait..Please wait...Please wait.  Please wait..             ----------------------------------------
+    PASS: 6771  FAIL: 23  TOTAL: 6794
+    Finished in 9450 milliseconds.
+----------------------------------------
+
+══════ STDERR ══════
+(node:348) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)

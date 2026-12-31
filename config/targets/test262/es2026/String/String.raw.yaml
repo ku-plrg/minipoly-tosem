@@ -1,0 +1,8 @@
+name: String.raw
+deleteStmt: delete String.raw;
+testPattern: test/built-ins/String/raw/*.js
+sources:
+  core-js: core-js/actual/string/raw
+  es-shims: require("string.raw").shim();
+  minipoly: ./polyfill/minipoly/String.raw.js
+  minipoly-opt: ./polyfill/minipoly-opt/String.raw.js

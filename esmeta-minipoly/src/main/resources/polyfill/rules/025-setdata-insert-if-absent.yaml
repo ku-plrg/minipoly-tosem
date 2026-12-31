@@ -1,0 +1,9 @@
+name: "SetData Insert If Absent"
+pattern: |
+    1. If IN__SetDataHas({{ base : ref }}, {{ elem : expr }}) is *false*, then
+      1. Perform IN__SetDataInsert({{ base }}, {{ elem }}).
+replace: |
+    1. Perform IN__SetDataInsert({{ base }}, {{ elem }}).
+where:
+  - isSetData(base)
+  - { isSetData: "_ (.[[SetData]] | .[[WeakSetData]]) .copy*" }

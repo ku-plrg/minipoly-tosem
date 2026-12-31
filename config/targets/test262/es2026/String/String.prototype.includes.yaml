@@ -1,0 +1,8 @@
+name: String.prototype.includes
+deleteStmt: delete String.prototype.includes;
+testPattern: test/built-ins/String/prototype/includes/*.js
+sources:
+  core-js: core-js/actual/string/includes
+  es-shims: es6-shim
+  minipoly: ./polyfill/minipoly/String.prototype.includes.js
+  minipoly-opt: ./polyfill/minipoly-opt/String.prototype.includes.js

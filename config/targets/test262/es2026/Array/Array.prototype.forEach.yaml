@@ -1,0 +1,8 @@
+name: Array.prototype.forEach
+deleteStmt: delete Array.prototype.forEach;
+testPattern: test/built-ins/Array/prototype/forEach/*.js
+sources:
+  core-js: core-js/actual/array/for-each
+  es-shims: es5-shim
+  minipoly: ./polyfill/minipoly/Array.prototype.forEach.js
+  minipoly-opt: ./polyfill/minipoly-opt/Array.prototype.forEach.js

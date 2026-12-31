@@ -1,0 +1,8 @@
+name: Array.prototype.copyWithin
+deleteStmt: delete Array.prototype.copyWithin;
+testPattern: test/built-ins/Array/prototype/copyWithin/*.js
+sources:
+  core-js: core-js/actual/array/copy-within
+  es-shims: es6-shim
+  minipoly: ./polyfill/minipoly/Array.prototype.copyWithin.js
+  minipoly-opt: ./polyfill/minipoly-opt/Array.prototype.copyWithin.js

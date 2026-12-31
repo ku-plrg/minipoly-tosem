@@ -1,0 +1,8 @@
+name: String.prototype.trimStart
+deleteStmt: delete String.prototype.trimStart;
+testPattern: test/built-ins/String/prototype/trimStart/*.js
+sources:
+  core-js: core-js/actual/string/trim-start
+  es-shims: String.prototype.trimStart = require("string.prototype.trimstart").shim();
+  minipoly: ./polyfill/minipoly/String.prototype.trimStart.js
+  minipoly-opt: ./polyfill/minipoly-opt/String.prototype.trimStart.js

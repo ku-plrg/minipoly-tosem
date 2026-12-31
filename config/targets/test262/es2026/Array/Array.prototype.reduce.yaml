@@ -1,0 +1,8 @@
+name: Array.prototype.reduce
+deleteStmt: delete Array.prototype.reduce;
+testPattern: test/built-ins/Array/prototype/reduce/*.js
+sources:
+  core-js: core-js/actual/array/reduce
+  es-shims: es5-shim
+  minipoly: ./polyfill/minipoly/Array.prototype.reduce.js
+  minipoly-opt: ./polyfill/minipoly-opt/Array.prototype.reduce.js

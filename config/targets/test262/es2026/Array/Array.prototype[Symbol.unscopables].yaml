@@ -1,0 +1,7 @@
+name: "Array.prototype[Symbol.unscopables]"
+deleteStmt: "delete Array.prototype[Symbol.unscopables];"
+testPattern: test/built-ins/Array/prototype/Symbol.unscopables/*.js
+sources:
+  core-js: core-js/actual/array
+  minipoly: "./polyfill/minipoly/Array.prototype[%Symbol.unscopables%].js"
+  minipoly-opt: "./polyfill/minipoly-opt/Array.prototype[%Symbol.unscopables%].js"

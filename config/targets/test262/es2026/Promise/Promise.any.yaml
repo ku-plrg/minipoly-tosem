@@ -1,0 +1,8 @@
+name: Promise.any
+deleteStmt: Promise = undefined; globalThis.Promise = undefined; delete globalThis.Promise;
+testPattern: test/built-ins/Promise/any/*.js
+sources:
+  core-js: core-js/actual/promise
+  es-shims: require("es6-shim"); require("promise.any").shim();
+  minipoly: ./polyfill/minipoly/Promise.js
+  minipoly-opt: ./polyfill/minipoly-opt/Promise.js

@@ -1,0 +1,8 @@
+name: Map.prototype.set
+deleteStmt: Map = undefined; globalThis.Map = undefined;
+testPattern: test/built-ins/Map/prototype/set/*.js
+sources:
+  core-js: core-js/actual/map
+  es-shims: var Map = require("es-map"); globalThis.Map = Map;
+  minipoly: ./polyfill/minipoly/Map.js
+  minipoly-opt: ./polyfill/minipoly-opt/Map.js

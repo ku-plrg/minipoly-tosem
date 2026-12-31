@@ -1,0 +1,8 @@
+name: Array.prototype.toSpliced
+deleteStmt: delete Array.prototype.toSpliced;
+testPattern: test/built-ins/Array/prototype/toSpliced/*.js
+sources:
+  core-js: core-js/actual/array/to-spliced
+  es-shims: Array.prototype.toSpliced = require("array.prototype.tospliced").shim();
+  minipoly: ./polyfill/minipoly/Array.prototype.toSpliced.js
+  minipoly-opt: ./polyfill/minipoly-opt/Array.prototype.toSpliced.js

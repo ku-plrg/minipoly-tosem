@@ -1,0 +1,569 @@
+{
+  "lodash": {
+    "version": "4.17.21",
+    "implementations": {
+      "pure": {
+        "passed": 6794,
+        "failed": 0,
+        "total": 6794,
+        "skipped": 0,
+        "passRate": 100,
+        "avgTimeMs": 9650,
+        "runs": [
+          {
+            "elapsed": 9650,
+            "passed": 6794,
+            "failed": 0,
+            "exitCode": 0,
+            "signal": null,
+            "valid": true,
+            "validationErrors": []
+          }
+        ]
+      },
+      "core-js": {
+        "passed": 6771,
+        "failed": 23,
+        "total": 6794,
+        "skipped": 0,
+        "passRate": 99.66,
+        "avgTimeMs": 9649,
+        "runs": [
+          {
+            "elapsed": 9649,
+            "passed": 6771,
+            "failed": 23,
+            "exitCode": 1,
+            "signal": null,
+            "valid": true,
+            "validationErrors": []
+          }
+        ]
+      },
+      "minipoly": {
+        "passed": 6771,
+        "failed": 23,
+        "total": 6794,
+        "skipped": 0,
+        "passRate": 99.66,
+        "avgTimeMs": 9672,
+        "runs": [
+          {
+            "elapsed": 9672,
+            "passed": 6771,
+            "failed": 23,
+            "exitCode": 1,
+            "signal": null,
+            "valid": true,
+            "validationErrors": []
+          }
+        ]
+      },
+      "minipoly-opt": {
+        "passed": 6771,
+        "failed": 23,
+        "total": 6794,
+        "skipped": 0,
+        "passRate": 99.66,
+        "avgTimeMs": 9640,
+        "runs": [
+          {
+            "elapsed": 9640,
+            "passed": 6771,
+            "failed": 23,
+            "exitCode": 1,
+            "signal": null,
+            "valid": true,
+            "validationErrors": []
+          }
+        ]
+      }
+    }
+  },
+  "underscore": {
+    "version": "1.13.7",
+    "implementations": {
+      "pure": {
+        "passed": 208,
+        "failed": 0,
+        "total": 208,
+        "skipped": 0,
+        "passRate": 100,
+        "avgTimeMs": 6704,
+        "runs": [
+          {
+            "elapsed": 6704,
+            "passed": 208,
+            "failed": 0,
+            "exitCode": 0,
+            "signal": null,
+            "valid": true,
+            "validationErrors": []
+          }
+        ]
+      },
+      "core-js": {
+        "passed": 208,
+        "failed": 0,
+        "total": 208,
+        "skipped": 0,
+        "passRate": 100,
+        "avgTimeMs": 7820,
+        "runs": [
+          {
+            "elapsed": 7820,
+            "passed": 208,
+            "failed": 0,
+            "exitCode": 0,
+            "signal": null,
+            "valid": true,
+            "validationErrors": []
+          }
+        ]
+      },
+      "minipoly": {
+        "passed": 208,
+        "failed": 0,
+        "total": 208,
+        "skipped": 0,
+        "passRate": 100,
+        "avgTimeMs": 9592,
+        "runs": [
+          {
+            "elapsed": 9592,
+            "passed": 208,
+            "failed": 0,
+            "exitCode": 0,
+            "signal": null,
+            "valid": true,
+            "validationErrors": []
+          }
+        ]
+      },
+      "minipoly-opt": {
+        "passed": 208,
+        "failed": 0,
+        "total": 208,
+        "skipped": 0,
+        "passRate": 100,
+        "avgTimeMs": 7895,
+        "runs": [
+          {
+            "elapsed": 7895,
+            "passed": 208,
+            "failed": 0,
+            "exitCode": 0,
+            "signal": null,
+            "valid": true,
+            "validationErrors": []
+          }
+        ]
+      }
+    }
+  },
+  "ramda": {
+    "version": "0.30.1",
+    "implementations": {
+      "pure": {
+        "passed": 1192,
+        "failed": 0,
+        "total": 1192,
+        "skipped": 0,
+        "passRate": 100,
+        "avgTimeMs": 1370,
+        "runs": [
+          {
+            "elapsed": 1370,
+            "passed": 1192,
+            "failed": 0,
+            "exitCode": 0,
+            "signal": null,
+            "valid": true,
+            "validationErrors": []
+          }
+        ]
+      },
+      "core-js": {
+        "passed": 1192,
+        "failed": 0,
+        "total": 1192,
+        "skipped": 0,
+        "passRate": 100,
+        "avgTimeMs": 1358,
+        "runs": [
+          {
+            "elapsed": 1358,
+            "passed": 1192,
+            "failed": 0,
+            "exitCode": 0,
+            "signal": null,
+            "valid": true,
+            "validationErrors": []
+          }
+        ]
+      },
+      "minipoly": {
+        "passed": 1192,
+        "failed": 0,
+        "total": 1192,
+        "skipped": 0,
+        "passRate": 100,
+        "avgTimeMs": 2405,
+        "runs": [
+          {
+            "elapsed": 2405,
+            "passed": 1192,
+            "failed": 0,
+            "exitCode": 0,
+            "signal": null,
+            "valid": true,
+            "validationErrors": []
+          }
+        ]
+      },
+      "minipoly-opt": {
+        "passed": 1192,
+        "failed": 0,
+        "total": 1192,
+        "skipped": 0,
+        "passRate": 100,
+        "avgTimeMs": 1401,
+        "runs": [
+          {
+            "elapsed": 1401,
+            "passed": 1192,
+            "failed": 0,
+            "exitCode": 0,
+            "signal": null,
+            "valid": true,
+            "validationErrors": []
+          }
+        ]
+      }
+    }
+  },
+  "axios": {
+    "version": "1.7.9",
+    "implementations": {
+      "pure": {
+        "passed": 195,
+        "failed": 0,
+        "total": 195,
+        "skipped": 0,
+        "passRate": 100,
+        "avgTimeMs": 72193,
+        "runs": [
+          {
+            "elapsed": 72193,
+            "passed": 195,
+            "failed": 0,
+            "exitCode": 0,
+            "signal": null,
+            "valid": true,
+            "validationErrors": []
+          }
+        ]
+      },
+      "core-js": {
+        "passed": 195,
+        "failed": 0,
+        "total": 195,
+        "skipped": 0,
+        "passRate": 100,
+        "avgTimeMs": 72317,
+        "runs": [
+          {
+            "elapsed": 72317,
+            "passed": 195,
+            "failed": 0,
+            "exitCode": 0,
+            "signal": null,
+            "valid": true,
+            "validationErrors": []
+          }
+        ]
+      },
+      "minipoly": {
+        "passed": 195,
+        "failed": 0,
+        "total": 195,
+        "skipped": 0,
+        "passRate": 100,
+        "avgTimeMs": 72256,
+        "runs": [
+          {
+            "elapsed": 72256,
+            "passed": 195,
+            "failed": 0,
+            "exitCode": 0,
+            "signal": null,
+            "valid": true,
+            "validationErrors": []
+          }
+        ]
+      },
+      "minipoly-opt": {
+        "passed": 195,
+        "failed": 0,
+        "total": 195,
+        "skipped": 0,
+        "passRate": 100,
+        "avgTimeMs": 72230,
+        "runs": [
+          {
+            "elapsed": 72230,
+            "passed": 195,
+            "failed": 0,
+            "exitCode": 0,
+            "signal": null,
+            "valid": true,
+            "validationErrors": []
+          }
+        ]
+      }
+    }
+  },
+  "async": {
+    "version": "3.2.5",
+    "implementations": {
+      "pure": {
+        "passed": 690,
+        "failed": 0,
+        "total": 690,
+        "skipped": 0,
+        "passRate": 100,
+        "avgTimeMs": 16890,
+        "runs": [
+          {
+            "elapsed": 16890,
+            "passed": 690,
+            "failed": 0,
+            "exitCode": 0,
+            "signal": null,
+            "valid": true,
+            "validationErrors": []
+          }
+        ]
+      },
+      "core-js": {
+        "passed": 690,
+        "failed": 0,
+        "total": 690,
+        "skipped": 0,
+        "passRate": 100,
+        "avgTimeMs": 16483,
+        "runs": [
+          {
+            "elapsed": 16483,
+            "passed": 690,
+            "failed": 0,
+            "exitCode": 0,
+            "signal": null,
+            "valid": true,
+            "validationErrors": []
+          }
+        ]
+      },
+      "minipoly": {
+        "passed": 690,
+        "failed": 0,
+        "total": 690,
+        "skipped": 0,
+        "passRate": 100,
+        "avgTimeMs": 16386,
+        "runs": [
+          {
+            "elapsed": 16386,
+            "passed": 690,
+            "failed": 0,
+            "exitCode": 0,
+            "signal": null,
+            "valid": true,
+            "validationErrors": []
+          }
+        ]
+      },
+      "minipoly-opt": {
+        "passed": 690,
+        "failed": 0,
+        "total": 690,
+        "skipped": 0,
+        "passRate": 100,
+        "avgTimeMs": 16505,
+        "runs": [
+          {
+            "elapsed": 16505,
+            "passed": 690,
+            "failed": 0,
+            "exitCode": 0,
+            "signal": null,
+            "valid": true,
+            "validationErrors": []
+          }
+        ]
+      }
+    }
+  },
+  "express": {
+    "version": "4.21.2",
+    "implementations": {
+      "pure": {
+        "passed": 1288,
+        "failed": 0,
+        "total": 1288,
+        "skipped": 0,
+        "passRate": 100,
+        "avgTimeMs": 1283,
+        "runs": [
+          {
+            "elapsed": 1283,
+            "passed": 1288,
+            "failed": 0,
+            "exitCode": 0,
+            "signal": null,
+            "valid": true,
+            "validationErrors": []
+          }
+        ]
+      },
+      "core-js": {
+        "passed": 1288,
+        "failed": 0,
+        "total": 1288,
+        "skipped": 0,
+        "passRate": 100,
+        "avgTimeMs": 1371,
+        "runs": [
+          {
+            "elapsed": 1371,
+            "passed": 1288,
+            "failed": 0,
+            "exitCode": 0,
+            "signal": null,
+            "valid": true,
+            "validationErrors": []
+          }
+        ]
+      },
+      "minipoly": {
+        "passed": 1288,
+        "failed": 0,
+        "total": 1288,
+        "skipped": 0,
+        "passRate": 100,
+        "avgTimeMs": 1369,
+        "runs": [
+          {
+            "elapsed": 1369,
+            "passed": 1288,
+            "failed": 0,
+            "exitCode": 0,
+            "signal": null,
+            "valid": true,
+            "validationErrors": []
+          }
+        ]
+      },
+      "minipoly-opt": {
+        "passed": 1288,
+        "failed": 0,
+        "total": 1288,
+        "skipped": 0,
+        "passRate": 100,
+        "avgTimeMs": 1349,
+        "runs": [
+          {
+            "elapsed": 1349,
+            "passed": 1288,
+            "failed": 0,
+            "exitCode": 0,
+            "signal": null,
+            "valid": true,
+            "validationErrors": []
+          }
+        ]
+      }
+    }
+  },
+  "ws": {
+    "version": "8.18.0",
+    "implementations": {
+      "pure": {
+        "passed": 427,
+        "failed": 0,
+        "total": 427,
+        "skipped": 0,
+        "passRate": 100,
+        "avgTimeMs": 2566,
+        "runs": [
+          {
+            "elapsed": 2566,
+            "passed": 427,
+            "failed": 0,
+            "exitCode": 0,
+            "signal": null,
+            "valid": true,
+            "validationErrors": []
+          }
+        ]
+      },
+      "core-js": {
+        "passed": 427,
+        "failed": 0,
+        "total": 427,
+        "skipped": 0,
+        "passRate": 100,
+        "avgTimeMs": 2447,
+        "runs": [
+          {
+            "elapsed": 2447,
+            "passed": 427,
+            "failed": 0,
+            "exitCode": 0,
+            "signal": null,
+            "valid": true,
+            "validationErrors": []
+          }
+        ]
+      },
+      "minipoly": {
+        "passed": 427,
+        "failed": 0,
+        "total": 427,
+        "skipped": 0,
+        "passRate": 100,
+        "avgTimeMs": 2523,
+        "runs": [
+          {
+            "elapsed": 2523,
+            "passed": 427,
+            "failed": 0,
+            "exitCode": 0,
+            "signal": null,
+            "valid": true,
+            "validationErrors": []
+          }
+        ]
+      },
+      "minipoly-opt": {
+        "passed": 427,
+        "failed": 0,
+        "total": 427,
+        "skipped": 0,
+        "passRate": 100,
+        "avgTimeMs": 2493,
+        "runs": [
+          {
+            "elapsed": 2493,
+            "passed": 427,
+            "failed": 0,
+            "exitCode": 0,
+            "signal": null,
+            "valid": true,
+            "validationErrors": []
+          }
+        ]
+      }
+    }
+  }
+}

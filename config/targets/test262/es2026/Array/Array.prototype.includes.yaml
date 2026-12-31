@@ -1,0 +1,8 @@
+name: Array.prototype.includes
+deleteStmt: delete Array.prototype.includes;
+testPattern: test/built-ins/Array/prototype/includes/*.js
+sources:
+  core-js: core-js/actual/array/includes
+  es-shims: Array.prototype.includes = require("array-includes").shim();
+  minipoly: ./polyfill/minipoly/Array.prototype.includes.js
+  minipoly-opt: ./polyfill/minipoly-opt/Array.prototype.includes.js

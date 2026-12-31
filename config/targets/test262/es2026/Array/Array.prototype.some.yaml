@@ -1,0 +1,8 @@
+name: Array.prototype.some
+deleteStmt: delete Array.prototype.some;
+testPattern: test/built-ins/Array/prototype/some/*.js
+sources:
+  core-js: core-js/actual/array/some
+  es-shims: es5-shim
+  minipoly: ./polyfill/minipoly/Array.prototype.some.js
+  minipoly-opt: ./polyfill/minipoly-opt/Array.prototype.some.js

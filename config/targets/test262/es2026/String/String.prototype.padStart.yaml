@@ -1,0 +1,8 @@
+name: String.prototype.padStart
+deleteStmt: delete String.prototype.padStart;
+testPattern: test/built-ins/String/prototype/padStart/*.js
+sources:
+  core-js: core-js/actual/string/pad-start
+  es-shims: String.prototype.padStart = require("string.prototype.padstart").shim();
+  minipoly: ./polyfill/minipoly/String.prototype.padStart.js
+  minipoly-opt: ./polyfill/minipoly-opt/String.prototype.padStart.js

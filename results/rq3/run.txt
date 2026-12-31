@@ -1,0 +1,638 @@
+================================================================
+ RQ3: Performance — Set, Map, WeakSet, WeakMap, N = 50 … 10,000
+================================================================
+
+Selected: esmeta=es2026, core-js=3.47.0, targets=/artifact/config/targets/test262/es2026
+
+=== Step 0: Cleaning generated files ===
+Clean complete.
+
+=== Step 2: Generating minipoly (base) ===
+
+> /artifact/esmeta/bin/esmeta gen-poly -extract:target=es2026  -gen-poly:out=/artifact/polyfill/minipoly -silent
+- Packaged 64 built-ins into `/artifact/polyfill/minipoly`.
+  124 built-in functions, 9 accessors, 94 generated abstract operations, 35 manual abstract operations, 34 internal modules
+- WARNING: 2 operations have no
+  implementation; calls reaching them throw at runtime:
+    ArrayBufferByteLength (named by abstract/MakeTypedArrayWithBufferWitnessRecord)
+    AsyncGeneratorYield (named by abstract/Yield)
+- WARNING: 8 internal slots have no
+  workaround; objects the engine creates do not have them:
+    [[ArrayBufferData]] (used by abstract/IsDetachedBuffer)
+    [[ArrayLength]] (used by abstract/IsTypedArrayOutOfBounds)
+    [[AsyncGeneratorState]] (used by abstract/GetGeneratorKind)
+    [[BoundTargetFunction]] (used by abstract/OrdinaryHasInstance)
+    [[ByteOffset]] (used by abstract/IsTypedArrayOutOfBounds)
+    [[RegExpMatcher]] (used by abstract/IsRegExp)
+    [[TypedArrayName]] (used by ArrayIteratorPrototype.next)
+    [[ViewedArrayBuffer]] (used by abstract/IsTypedArrayOutOfBounds)
+
+=== Step 3: Generating minipoly-opt ===
+
+> /artifact/esmeta/bin/esmeta gen-poly -extract:target=es2026 -gen-poly:opt -gen-poly:out=/artifact/polyfill/minipoly-opt -silent
+- Packaged 64 built-ins into `/artifact/polyfill/minipoly-opt`.
+  124 built-in functions, 9 accessors, 89 generated abstract operations, 36 manual abstract operations, 54 internal modules (optimized)
+- WARNING: 2 operations have no
+  implementation; calls reaching them throw at runtime:
+    ArrayBufferByteLength (named by abstract/MakeTypedArrayWithBufferWitnessRecord)
+    AsyncGeneratorYield (named by abstract/Yield)
+- WARNING: 8 internal slots have no
+  workaround; objects the engine creates do not have them:
+    [[ArrayBufferData]] (used by abstract/IsDetachedBuffer)
+    [[ArrayLength]] (used by abstract/IsTypedArrayOutOfBounds)
+    [[AsyncGeneratorState]] (used by abstract/GetGeneratorKind)
+    [[BoundTargetFunction]] (used by abstract/OrdinaryHasInstance)
+    [[ByteOffset]] (used by abstract/IsTypedArrayOutOfBounds)
+    [[RegExpMatcher]] (used by abstract/IsRegExp)
+    [[TypedArrayName]] (used by ArrayIteratorPrototype.next)
+    [[ViewedArrayBuffer]] (used by abstract/IsTypedArrayOutOfBounds)
+
+=== Step 3.5: Switching core-js to 3.47.0 ===
+Using pre-vendored core-js-3.47.0 (offline).
+
+=== Skipping build + tests (--skip-test) ===
+
+=== Pipeline complete ===
+📦 Starting Build Phase...
+
+🔹 Target: Set
+   - Bundling [core-js]... ✅
+   - Bundling [es-shims]... ✅
+   - Bundling [minipoly]... ✅
+   - Bundling [minipoly-opt]... ✅
+
+🔹 Target: Map
+   - Bundling [core-js]... ✅
+   - Bundling [es-shims]... ✅
+   - Bundling [minipoly]... ✅
+   - Bundling [minipoly-opt]... ✅
+
+🔹 Target: WeakSet
+   - Bundling [core-js]... ✅
+   - Skipping [es-shims]: No source defined.
+   - Bundling [minipoly]... ✅
+   - Bundling [minipoly-opt]... ✅
+
+🔹 Target: WeakMap
+   - Bundling [core-js]... ✅
+   - Skipping [es-shims]: No source defined.
+   - Bundling [minipoly]... ✅
+   - Bundling [minipoly-opt]... ✅
+
+✨ Build Phase Complete. (0 bundle(s) reused)
+
+
+🚀 Speed Test: 'Set' (N=50)
+   - Benchmarking [core-js] (N=50)... Done (18 tests)
+   - Benchmarking [es-shims] (N=50)... Done (18 tests)
+   - Benchmarking [minipoly] (N=50)... Done (18 tests)
+   - Benchmarking [minipoly-opt] (N=50)... Done (18 tests)
+
+🚀 Speed Test: 'Set' (N=100)
+   - Benchmarking [core-js] (N=100)... Done (18 tests)
+   - Benchmarking [es-shims] (N=100)... Done (18 tests)
+   - Benchmarking [minipoly] (N=100)... Done (18 tests)
+   - Benchmarking [minipoly-opt] (N=100)... Done (18 tests)
+
+🚀 Speed Test: 'Set' (N=500)
+   - Benchmarking [core-js] (N=500)... Done (18 tests)
+   - Benchmarking [es-shims] (N=500)... Done (18 tests)
+   - Benchmarking [minipoly] (N=500)... Done (18 tests)
+   - Benchmarking [minipoly-opt] (N=500)... Done (18 tests)
+
+🚀 Speed Test: 'Set' (N=1000)
+   - Benchmarking [core-js] (N=1000)... Done (18 tests)
+   - Benchmarking [es-shims] (N=1000)... Done (18 tests)
+   - Benchmarking [minipoly] (N=1000)... Done (18 tests)
+   - Benchmarking [minipoly-opt] (N=1000)... Done (18 tests)
+
+🚀 Speed Test: 'Set' (N=5000)
+   - Benchmarking [core-js] (N=5000)... Done (18 tests)
+   - Benchmarking [es-shims] (N=5000)... Done (18 tests)
+   - Benchmarking [minipoly] (N=5000)... Done (18 tests)
+   - Benchmarking [minipoly-opt] (N=5000)... Done (18 tests)
+
+🚀 Speed Test: 'Set' (N=10000)
+   - Benchmarking [core-js] (N=10000)... Done (18 tests)
+   - Benchmarking [es-shims] (N=10000)... Done (18 tests)
+   - Benchmarking [minipoly] (N=10000)... Done (18 tests)
+   - Benchmarking [minipoly-opt] (N=10000)... Done (18 tests)
+
+🚀 Speed Test: 'Map' (N=50)
+   - Benchmarking [core-js] (N=50)... Done (13 tests)
+   - Benchmarking [es-shims] (N=50)... Done (13 tests)
+   - Benchmarking [minipoly] (N=50)... Done (13 tests)
+   - Benchmarking [minipoly-opt] (N=50)... Done (13 tests)
+
+🚀 Speed Test: 'Map' (N=100)
+   - Benchmarking [core-js] (N=100)... Done (13 tests)
+   - Benchmarking [es-shims] (N=100)... Done (13 tests)
+   - Benchmarking [minipoly] (N=100)... Done (13 tests)
+   - Benchmarking [minipoly-opt] (N=100)... Done (13 tests)
+
+🚀 Speed Test: 'Map' (N=500)
+   - Benchmarking [core-js] (N=500)... Done (13 tests)
+   - Benchmarking [es-shims] (N=500)... Done (13 tests)
+   - Benchmarking [minipoly] (N=500)... Done (13 tests)
+   - Benchmarking [minipoly-opt] (N=500)... Done (13 tests)
+
+🚀 Speed Test: 'Map' (N=1000)
+   - Benchmarking [core-js] (N=1000)... Done (13 tests)
+   - Benchmarking [es-shims] (N=1000)... Done (13 tests)
+   - Benchmarking [minipoly] (N=1000)... Done (13 tests)
+   - Benchmarking [minipoly-opt] (N=1000)... Done (13 tests)
+
+🚀 Speed Test: 'Map' (N=5000)
+   - Benchmarking [core-js] (N=5000)... Done (13 tests)
+   - Benchmarking [es-shims] (N=5000)... Done (13 tests)
+   - Benchmarking [minipoly] (N=5000)... Done (13 tests)
+   - Benchmarking [minipoly-opt] (N=5000)... Done (13 tests)
+
+🚀 Speed Test: 'Map' (N=10000)
+   - Benchmarking [core-js] (N=10000)... Done (13 tests)
+   - Benchmarking [es-shims] (N=10000)... Done (13 tests)
+   - Benchmarking [minipoly] (N=10000)... Done (13 tests)
+   - Benchmarking [minipoly-opt] (N=10000)... Done (13 tests)
+
+🚀 Speed Test: 'WeakSet' (N=50)
+   - Benchmarking [core-js] (N=50)... Done (5 tests)
+   - Benchmarking [es-shims] (N=50)... Bundle not found
+   - Benchmarking [minipoly] (N=50)... Done (5 tests)
+   - Benchmarking [minipoly-opt] (N=50)... Done (5 tests)
+
+🚀 Speed Test: 'WeakSet' (N=100)
+   - Benchmarking [core-js] (N=100)... Done (5 tests)
+   - Benchmarking [es-shims] (N=100)... Bundle not found
+   - Benchmarking [minipoly] (N=100)... Done (5 tests)
+   - Benchmarking [minipoly-opt] (N=100)... Done (5 tests)
+
+🚀 Speed Test: 'WeakSet' (N=500)
+   - Benchmarking [core-js] (N=500)... Done (5 tests)
+   - Benchmarking [es-shims] (N=500)... Bundle not found
+   - Benchmarking [minipoly] (N=500)... Done (5 tests)
+   - Benchmarking [minipoly-opt] (N=500)... Done (5 tests)
+
+🚀 Speed Test: 'WeakSet' (N=1000)
+   - Benchmarking [core-js] (N=1000)... Done (5 tests)
+   - Benchmarking [es-shims] (N=1000)... Bundle not found
+   - Benchmarking [minipoly] (N=1000)... Done (5 tests)
+   - Benchmarking [minipoly-opt] (N=1000)... Done (5 tests)
+
+🚀 Speed Test: 'WeakSet' (N=5000)
+   - Benchmarking [core-js] (N=5000)... Done (5 tests)
+   - Benchmarking [es-shims] (N=5000)... Bundle not found
+   - Benchmarking [minipoly] (N=5000)... Done (5 tests)
+   - Benchmarking [minipoly-opt] (N=5000)... Done (5 tests)
+
+🚀 Speed Test: 'WeakSet' (N=10000)
+   - Benchmarking [core-js] (N=10000)... Done (5 tests)
+   - Benchmarking [es-shims] (N=10000)... Bundle not found
+   - Benchmarking [minipoly] (N=10000)... Done (5 tests)
+   - Benchmarking [minipoly-opt] (N=10000)... Done (5 tests)
+
+🚀 Speed Test: 'WeakMap' (N=50)
+   - Benchmarking [core-js] (N=50)... Done (7 tests)
+   - Benchmarking [es-shims] (N=50)... Bundle not found
+   - Benchmarking [minipoly] (N=50)... Done (7 tests)
+   - Benchmarking [minipoly-opt] (N=50)... Done (7 tests)
+
+🚀 Speed Test: 'WeakMap' (N=100)
+   - Benchmarking [core-js] (N=100)... Done (7 tests)
+   - Benchmarking [es-shims] (N=100)... Bundle not found
+   - Benchmarking [minipoly] (N=100)... Done (7 tests)
+   - Benchmarking [minipoly-opt] (N=100)... Done (7 tests)
+
+🚀 Speed Test: 'WeakMap' (N=500)
+   - Benchmarking [core-js] (N=500)... Done (7 tests)
+   - Benchmarking [es-shims] (N=500)... Bundle not found
+   - Benchmarking [minipoly] (N=500)... Done (7 tests)
+   - Benchmarking [minipoly-opt] (N=500)... Done (7 tests)
+
+🚀 Speed Test: 'WeakMap' (N=1000)
+   - Benchmarking [core-js] (N=1000)... Done (7 tests)
+   - Benchmarking [es-shims] (N=1000)... Bundle not found
+   - Benchmarking [minipoly] (N=1000)... Done (7 tests)
+   - Benchmarking [minipoly-opt] (N=1000)... Done (7 tests)
+
+🚀 Speed Test: 'WeakMap' (N=5000)
+   - Benchmarking [core-js] (N=5000)... Done (7 tests)
+   - Benchmarking [es-shims] (N=5000)... Bundle not found
+   - Benchmarking [minipoly] (N=5000)... Done (7 tests)
+   - Benchmarking [minipoly-opt] (N=5000)... Done (7 tests)
+
+🚀 Speed Test: 'WeakMap' (N=10000)
+   - Benchmarking [core-js] (N=10000)... Done (7 tests)
+   - Benchmarking [es-shims] (N=10000)... Bundle not found
+   - Benchmarking [minipoly] (N=10000)... Done (7 tests)
+   - Benchmarking [minipoly-opt] (N=10000)... Done (7 tests)
+
+💾 Speed results saved to: ./output/speed.json
+
+
+RQ3: Performance — throughput (ops/sec) by target, operation category, and collection size N
+Terminal rendition of fig:speed-grouped. Each value is the geometric mean over the category's
+method benchmarks (hz = mean of 5 trials); (n.nn×) = relative to core-js.
+┌─────────┬───────────┬──────────┬─────────┬───────────────┬───────────────┬───────────────┐
+│ Target  │ Category  │ N        │ core-js │ es-shims      │ minipoly      │ minipoly-opt  │
+├─────────┼───────────┼──────────┼─────────┼───────────────┼───────────────┼───────────────┤
+│         │           │ 50       │ 43.8M   │ 12.5M (0.29×) │ 12.0M (0.28×) │ 61.1M (1.40×) │
+│         │           ├──────────┼─────────┼───────────────┼───────────────┼───────────────┤
+│         │           │ 100      │ 41.9M   │ 10.4M (0.25×) │ 6.5M (0.16×)  │ 68.6M (1.64×) │
+│         │           ├──────────┼─────────┼───────────────┼───────────────┼───────────────┤
+│         │           │ 500      │ 40.9M   │ 3.8M (0.09×)  │ 1.5M (0.04×)  │ 62.4M (1.53×) │
+│         │           ├──────────┼─────────┼───────────────┼───────────────┼───────────────┤
+│         │ Simple    │ 1,000    │ 42.1M   │ 2.0M (0.05×)  │ 717K (0.02×)  │ 66.5M (1.58×) │
+│         │           ├──────────┼─────────┼───────────────┼───────────────┼───────────────┤
+│         │           │ 5,000    │ 37.6M   │ 846K (0.02×)  │ 144K (0.00×)  │ 53.3M (1.42×) │
+│         │           ├──────────┼─────────┼───────────────┼───────────────┼───────────────┤
+│         │           │ 10,000   │ 35.1M   │ 616K (0.02×)  │ 84.0K (0.00×) │ 39.2M (1.12×) │
+│         │           ├──────────┼─────────┼───────────────┼───────────────┼───────────────┤
+│         │           │ geo mean │ 40.1M   │ 2.8M (0.07×)  │ 999K (0.02×)  │ 57.6M (1.44×) │
+│         ├───────────┼──────────┼─────────┼───────────────┼───────────────┼───────────────┤
+│         │           │ 50       │ 210K    │ 110K (0.52×)  │ 148K (0.71×)  │ 177K (0.84×)  │
+│         │           ├──────────┼─────────┼───────────────┼───────────────┼───────────────┤
+│         │           │ 100      │ 98.9K   │ 54.9K (0.56×) │ 51.1K (0.52×) │ 62.4K (0.63×) │
+│         │           ├──────────┼─────────┼───────────────┼───────────────┼───────────────┤
+│         │           │ 500      │ 15.1K   │ 4.9K (0.32×)  │ 2.9K (0.19×)  │ 11.7K (0.77×) │
+│         │           ├──────────┼─────────┼───────────────┼───────────────┼───────────────┤
+│ Map     │ Composite │ 1,000    │ 12.0K   │ 1.3K (0.11×)  │ 856 (0.07×)   │ 4.9K (0.41×)  │
+│         │           ├──────────┼─────────┼───────────────┼───────────────┼───────────────┤
+│         │           │ 5,000    │ 924     │ 64 (0.07×)    │ 36 (0.04×)    │ 730 (0.79×)   │
+│         │           ├──────────┼─────────┼───────────────┼───────────────┼───────────────┤
+│         │           │ 10,000   │ 1.1K    │ 15 (0.01×)    │ 8 (0.01×)     │ 378 (0.35×)   │
+│         │           ├──────────┼─────────┼───────────────┼───────────────┼───────────────┤
+│         │           │ geo mean │ 12.5K   │ 1.8K (0.15×)  │ 1.3K (0.11×)  │ 7.5K (0.60×)  │
+│         ├───────────┼──────────┼─────────┼───────────────┼───────────────┼───────────────┤
+│         │           │ 50       │ 39.9M   │ 7.7M (0.19×)  │ 5.4M (0.13×)  │ 18.0M (0.45×) │
+│         │           ├──────────┼─────────┼───────────────┼───────────────┼───────────────┤
+│         │           │ 100      │ 29.7M   │ 8.8M (0.30×)  │ 5.2M (0.18×)  │ 20.4M (0.69×) │
+│         │           ├──────────┼─────────┼───────────────┼───────────────┼───────────────┤
+│         │           │ 500      │ 27.4M   │ 8.2M (0.30×)  │ 3.9M (0.14×)  │ 25.4M (0.93×) │
+│         │           ├──────────┼─────────┼───────────────┼───────────────┼───────────────┤
+│         │ Iterate   │ 1,000    │ 30.1M   │ 6.8M (0.23×)  │ 3.6M (0.12×)  │ 15.3M (0.51×) │
+│         │           ├──────────┼─────────┼───────────────┼───────────────┼───────────────┤
+│         │           │ 5,000    │ 15.2M   │ 3.9M (0.26×)  │ 2.9M (0.19×)  │ 10.9M (0.71×) │
+│         │           ├──────────┼─────────┼───────────────┼───────────────┼───────────────┤
+│         │           │ 10,000   │ 16.2M   │ 3.7M (0.23×)  │ 2.3M (0.14×)  │ 8.7M (0.54×)  │
+│         │           ├──────────┼─────────┼───────────────┼───────────────┼───────────────┤
+│         │           │ geo mean │ 24.9M   │ 6.2M (0.25×)  │ 3.7M (0.15×)  │ 15.4M (0.62×) │
+├─────────┼───────────┼──────────┼─────────┼───────────────┼───────────────┼───────────────┤
+│         │           │ 50       │ 42.8M   │ --            │ 19.1M (0.45×) │ 47.9M (1.12×) │
+│         │           ├──────────┼─────────┼───────────────┼───────────────┼───────────────┤
+│         │           │ 100      │ 44.2M   │ --            │ 6.9M (0.16×)  │ 50.6M (1.14×) │
+│         │           ├──────────┼─────────┼───────────────┼───────────────┼───────────────┤
+│         │           │ 500      │ 32.3M   │ --            │ 1.8M (0.06×)  │ 50.4M (1.56×) │
+│         │           ├──────────┼─────────┼───────────────┼───────────────┼───────────────┤
+│         │ Simple    │ 1,000    │ 39.9M   │ --            │ 950K (0.02×)  │ 52.6M (1.32×) │
+│         │           ├──────────┼─────────┼───────────────┼───────────────┼───────────────┤
+│         │           │ 5,000    │ 39.0M   │ --            │ 159K (0.00×)  │ 44.5M (1.14×) │
+│         │           ├──────────┼─────────┼───────────────┼───────────────┼───────────────┤
+│         │           │ 10,000   │ 25.8M   │ --            │ 93.4K (0.00×) │ 35.2M (1.36×) │
+│         │           ├──────────┼─────────┼───────────────┼───────────────┼───────────────┤
+│         │           │ geo mean │ 36.7M   │ --            │ 1.2M (0.03×)  │ 46.5M (1.27×) │
+│ WeakMap ├───────────┼──────────┼─────────┼───────────────┼───────────────┼───────────────┤
+│         │           │ 50       │ 511K    │ --            │ 192K (0.38×)  │ 235K (0.46×)  │
+│         │           ├──────────┼─────────┼───────────────┼───────────────┼───────────────┤
+│         │           │ 100      │ 264K    │ --            │ 56.5K (0.21×) │ 119K (0.45×)  │
+│         │           ├──────────┼─────────┼───────────────┼───────────────┼───────────────┤
+│         │           │ 500      │ 45.1K   │ --            │ 3.0K (0.07×)  │ 23.7K (0.52×) │
+│         │           ├──────────┼─────────┼───────────────┼───────────────┼───────────────┤
+│         │ Composite │ 1,000    │ 16.0K   │ --            │ 879 (0.05×)   │ 12.0K (0.75×) │
+│         │           ├──────────┼─────────┼───────────────┼───────────────┼───────────────┤
+│         │           │ 5,000    │ 3.1K    │ --            │ 30 (0.01×)    │ 2.5K (0.82×)  │
+│         │           ├──────────┼─────────┼───────────────┼───────────────┼───────────────┤
+│         │           │ 10,000   │ 1.9K    │ --            │ 9 (0.00×)     │ 1.2K (0.62×)  │
+│         │           ├──────────┼─────────┼───────────────┼───────────────┼───────────────┤
+│         │           │ geo mean │ 28.8K   │ --            │ 1.4K (0.05×)  │ 17.0K (0.59×) │
+├─────────┼───────────┼──────────┼─────────┼───────────────┼───────────────┼───────────────┤
+│         │           │ 50       │ 37.4M   │ 6.6M (0.18×)  │ 17.8M (0.47×) │ 54.0M (1.44×) │
+│         │           ├──────────┼─────────┼───────────────┼───────────────┼───────────────┤
+│         │           │ 100      │ 35.6M   │ 7.0M (0.20×)  │ 10.1M (0.28×) │ 55.3M (1.55×) │
+│         │           ├──────────┼─────────┼───────────────┼───────────────┼───────────────┤
+│         │           │ 500      │ 41.7M   │ 6.6M (0.16×)  │ 2.1M (0.05×)  │ 58.2M (1.40×) │
+│         │           ├──────────┼─────────┼───────────────┼───────────────┼───────────────┤
+│         │ Simple    │ 1,000    │ 40.9M   │ 7.0M (0.17×)  │ 1.1M (0.03×)  │ 62.0M (1.51×) │
+│         │           ├──────────┼─────────┼───────────────┼───────────────┼───────────────┤
+│         │           │ 5,000    │ 31.3M   │ 6.8M (0.22×)  │ 202K (0.01×)  │ 49.6M (1.58×) │
+│         │           ├──────────┼─────────┼───────────────┼───────────────┼───────────────┤
+│         │           │ 10,000   │ 30.3M   │ 6.4M (0.21×)  │ 108K (0.00×)  │ 40.3M (1.33×) │
+│         │           ├──────────┼─────────┼───────────────┼───────────────┼───────────────┤
+│         │           │ geo mean │ 35.9M   │ 6.7M (0.19×)  │ 1.4M (0.04×)  │ 52.7M (1.47×) │
+│         ├───────────┼──────────┼─────────┼───────────────┼───────────────┼───────────────┤
+│         │           │ 50       │ 305K    │ 34.3K (0.11×) │ 220K (0.72×)  │ 396K (1.30×)  │
+│         │           ├──────────┼─────────┼───────────────┼───────────────┼───────────────┤
+│         │           │ 100      │ 148K    │ 21.6K (0.15×) │ 96.8K (0.65×) │ 238K (1.61×)  │
+│         │           ├──────────┼─────────┼───────────────┼───────────────┼───────────────┤
+│         │           │ 500      │ 47.7K   │ 6.0K (0.13×)  │ 10.5K (0.22×) │ 58.8K (1.23×) │
+│         │           ├──────────┼─────────┼───────────────┼───────────────┼───────────────┤
+│ Set     │ Composite │ 1,000    │ 25.0K   │ 3.4K (0.14×)  │ 3.5K (0.14×)  │ 28.8K (1.15×) │
+│         │           ├──────────┼─────────┼───────────────┼───────────────┼───────────────┤
+│         │           │ 5,000    │ 3.9K    │ 758 (0.19×)   │ 196 (0.05×)   │ 5.2K (1.32×)  │
+│         │           ├──────────┼─────────┼───────────────┼───────────────┼───────────────┤
+│         │           │ 10,000   │ 2.2K    │ 350 (0.16×)   │ 59 (0.03×)    │ 2.7K (1.18×)  │
+│         │           ├──────────┼─────────┼───────────────┼───────────────┼───────────────┤
+│         │           │ geo mean │ 27.9K   │ 4.0K (0.14×)  │ 4.6K (0.16×)  │ 36.0K (1.29×) │
+│         ├───────────┼──────────┼─────────┼───────────────┼───────────────┼───────────────┤
+│         │           │ 50       │ 36.3M   │ 5.6M (0.15×)  │ 4.2M (0.12×)  │ 17.8M (0.49×) │
+│         │           ├──────────┼─────────┼───────────────┼───────────────┼───────────────┤
+│         │           │ 100      │ 25.5M   │ 5.1M (0.20×)  │ 3.7M (0.14×)  │ 20.8M (0.82×) │
+│         │           ├──────────┼─────────┼───────────────┼───────────────┼───────────────┤
+│         │           │ 500      │ 32.6M   │ 4.8M (0.15×)  │ 2.1M (0.06×)  │ 19.4M (0.60×) │
+│         │           ├──────────┼─────────┼───────────────┼───────────────┼───────────────┤
+│         │ Iterate   │ 1,000    │ 31.6M   │ 4.4M (0.14×)  │ 1.6M (0.05×)  │ 16.0M (0.51×) │
+│         │           ├──────────┼─────────┼───────────────┼───────────────┼───────────────┤
+│         │           │ 5,000    │ 13.9M   │ 2.9M (0.21×)  │ 830K (0.06×)  │ 11.1M (0.80×) │
+│         │           ├──────────┼─────────┼───────────────┼───────────────┼───────────────┤
+│         │           │ 10,000   │ 15.4M   │ 2.6M (0.17×)  │ 654K (0.04×)  │ 12.4M (0.81×) │
+│         │           ├──────────┼─────────┼───────────────┼───────────────┼───────────────┤
+│         │           │ geo mean │ 24.3M   │ 4.1M (0.17×)  │ 1.8M (0.07×)  │ 15.9M (0.65×) │
+├─────────┼───────────┼──────────┼─────────┼───────────────┼───────────────┼───────────────┤
+│         │           │ 50       │ 31.4M   │ --            │ 17.5M (0.56×) │ 36.7M (1.17×) │
+│         │           ├──────────┼─────────┼───────────────┼───────────────┼───────────────┤
+│         │           │ 100      │ 28.2M   │ --            │ 9.8M (0.35×)  │ 35.6M (1.26×) │
+│         │           ├──────────┼─────────┼───────────────┼───────────────┼───────────────┤
+│         │           │ 500      │ 33.7M   │ --            │ 1.8M (0.05×)  │ 32.2M (0.96×) │
+│         │           ├──────────┼─────────┼───────────────┼───────────────┼───────────────┤
+│         │ Simple    │ 1,000    │ 31.7M   │ --            │ 1.1M (0.03×)  │ 34.4M (1.08×) │
+│         │           ├──────────┼─────────┼───────────────┼───────────────┼───────────────┤
+│         │           │ 5,000    │ 27.1M   │ --            │ 161K (0.01×)  │ 27.8M (1.03×) │
+│         │           ├──────────┼─────────┼───────────────┼───────────────┼───────────────┤
+│         │           │ 10,000   │ 22.4M   │ --            │ 80.3K (0.00×) │ 23.6M (1.05×) │
+│         │           ├──────────┼─────────┼───────────────┼───────────────┼───────────────┤
+│         │           │ geo mean │ 28.8M   │ --            │ 1.3M (0.04×)  │ 31.4M (1.09×) │
+│ WeakSet ├───────────┼──────────┼─────────┼───────────────┼───────────────┼───────────────┤
+│         │           │ 50       │ 577K    │ --            │ 192K (0.33×)  │ 197K (0.34×)  │
+│         │           ├──────────┼─────────┼───────────────┼───────────────┼───────────────┤
+│         │           │ 100      │ 225K    │ --            │ 67.4K (0.30×) │ 106K (0.47×)  │
+│         │           ├──────────┼─────────┼───────────────┼───────────────┼───────────────┤
+│         │           │ 500      │ 41.0K   │ --            │ 8.2K (0.20×)  │ 19.9K (0.49×) │
+│         │           ├──────────┼─────────┼───────────────┼───────────────┼───────────────┤
+│         │ Composite │ 1,000    │ 17.0K   │ --            │ 866 (0.05×)   │ 6.1K (0.36×)  │
+│         │           ├──────────┼─────────┼───────────────┼───────────────┼───────────────┤
+│         │           │ 5,000    │ 2.8K    │ --            │ 36 (0.01×)    │ 795 (0.29×)   │
+│         │           ├──────────┼─────────┼───────────────┼───────────────┼───────────────┤
+│         │           │ 10,000   │ 2.1K    │ --            │ 9 (0.00×)     │ 402 (0.19×)   │
+│         │           ├──────────┼─────────┼───────────────┼───────────────┼───────────────┤
+│         │           │ geo mean │ 28.4K   │ --            │ 1.8K (0.06×)  │ 9.7K (0.34×)  │
+└─────────┴───────────┴──────────┴─────────┴───────────────┴───────────────┴───────────────┘
+
+Map — Simple (ops/sec by collection size N; bar length log-scaled)
+  N=50      core-js      │ ████████████████████████████ 43.8M
+            es-shims     │ ██████████████████████ 12.5M
+            minipoly     │ ██████████████████████ 12.0M
+            minipoly-opt │ █████████████████████████████ 61.1M
+  N=100     core-js      │ ████████████████████████████ 41.9M
+            es-shims     │ ██████████████████████ 10.4M
+            minipoly     │ ███████████████████ 6.5M
+            minipoly-opt │ ██████████████████████████████ 68.6M
+  N=500     core-js      │ ████████████████████████████ 40.9M
+            es-shims     │ █████████████████ 3.8M
+            minipoly     │ █████████████ 1.5M
+            minipoly-opt │ ██████████████████████████████ 62.4M
+  N=1,000   core-js      │ ████████████████████████████ 42.1M
+            es-shims     │ ██████████████ 2.0M
+            minipoly     │ ██████████ 717K
+            minipoly-opt │ ██████████████████████████████ 66.5M
+  N=5,000   core-js      │ ███████████████████████████ 37.6M
+            es-shims     │ ██████████ 846K
+            minipoly     │ ██ 144K
+            minipoly-opt │ █████████████████████████████ 53.3M
+  N=10,000  core-js      │ ███████████████████████████ 35.1M
+            es-shims     │ █████████ 616K
+            minipoly     │ █ 84.0K
+            minipoly-opt │ ███████████████████████████ 39.2M
+
+Map — Composite (ops/sec by collection size N; bar length log-scaled)
+  N=50      core-js      │ ██████████████████████████████ 210K
+            es-shims     │ ████████████████████████████ 110K
+            minipoly     │ █████████████████████████████ 148K
+            minipoly-opt │ █████████████████████████████ 177K
+  N=100     core-js      │ ████████████████████████████ 98.9K
+            es-shims     │ ██████████████████████████ 54.9K
+            minipoly     │ ██████████████████████████ 51.1K
+            minipoly-opt │ ██████████████████████████ 62.4K
+  N=500     core-js      │ ██████████████████████ 15.1K
+            es-shims     │ ███████████████████ 4.9K
+            minipoly     │ █████████████████ 2.9K
+            minipoly-opt │ █████████████████████ 11.7K
+  N=1,000   core-js      │ ██████████████████████ 12.0K
+            es-shims     │ ███████████████ 1.3K
+            minipoly     │ ██████████████ 856
+            minipoly-opt │ ███████████████████ 4.9K
+  N=5,000   core-js      │ ██████████████ 924
+            es-shims     │ ██████ 64
+            minipoly     │ ████ 36
+            minipoly-opt │ █████████████ 730
+  N=10,000  core-js      │ ██████████████ 1.1K
+            es-shims     │ ██ 15
+            minipoly     │ █ 8
+            minipoly-opt │ ███████████ 378
+
+Map — Iterate (ops/sec by collection size N; bar length log-scaled)
+  N=50      core-js      │ ██████████████████████████████ 39.9M
+            es-shims     │ █████████████ 7.7M
+            minipoly     │ █████████ 5.4M
+            minipoly-opt │ ██████████████████████ 18.0M
+  N=100     core-js      │ ███████████████████████████ 29.7M
+            es-shims     │ ██████████████ 8.8M
+            minipoly     │ ████████ 5.2M
+            minipoly-opt │ ███████████████████████ 20.4M
+  N=500     core-js      │ ██████████████████████████ 27.4M
+            es-shims     │ █████████████ 8.2M
+            minipoly     │ ██████ 3.9M
+            minipoly-opt │ █████████████████████████ 25.4M
+  N=1,000   core-js      │ ███████████████████████████ 30.1M
+            es-shims     │ ███████████ 6.8M
+            minipoly     │ ████ 3.6M
+            minipoly-opt │ ████████████████████ 15.3M
+  N=5,000   core-js      │ ████████████████████ 15.2M
+            es-shims     │ ██████ 3.9M
+            minipoly     │ ██ 2.9M
+            minipoly-opt │ ████████████████ 10.9M
+  N=10,000  core-js      │ ████████████████████ 16.2M
+            es-shims     │ █████ 3.7M
+            minipoly     │ █ 2.3M
+            minipoly-opt │ ██████████████ 8.7M
+
+WeakMap — Simple (ops/sec by collection size N; bar length log-scaled)
+  N=50      core-js      │ █████████████████████████████ 42.8M
+            es-shims     │ --
+            minipoly     │ █████████████████████████ 19.1M
+            minipoly-opt │ ██████████████████████████████ 47.9M
+  N=100     core-js      │ █████████████████████████████ 44.2M
+            es-shims     │ --
+            minipoly     │ ████████████████████ 6.9M
+            minipoly-opt │ ██████████████████████████████ 50.6M
+  N=500     core-js      │ ████████████████████████████ 32.3M
+            es-shims     │ --
+            minipoly     │ ██████████████ 1.8M
+            minipoly-opt │ ██████████████████████████████ 50.4M
+  N=1,000   core-js      │ █████████████████████████████ 39.9M
+            es-shims     │ --
+            minipoly     │ ███████████ 950K
+            minipoly-opt │ ██████████████████████████████ 52.6M
+  N=5,000   core-js      │ █████████████████████████████ 39.0M
+            es-shims     │ --
+            minipoly     │ ███ 159K
+            minipoly-opt │ █████████████████████████████ 44.5M
+  N=10,000  core-js      │ ███████████████████████████ 25.8M
+            es-shims     │ --
+            minipoly     │ █ 93.4K
+            minipoly-opt │ ████████████████████████████ 35.2M
+
+WeakMap — Composite (ops/sec by collection size N; bar length log-scaled)
+  N=50      core-js      │ ██████████████████████████████ 511K
+            es-shims     │ --
+            minipoly     │ ███████████████████████████ 192K
+            minipoly-opt │ ████████████████████████████ 235K
+  N=100     core-js      │ ████████████████████████████ 264K
+            es-shims     │ --
+            minipoly     │ ████████████████████████ 56.5K
+            minipoly-opt │ ██████████████████████████ 119K
+  N=500     core-js      │ ███████████████████████ 45.1K
+            es-shims     │ --
+            minipoly     │ ████████████████ 3.0K
+            minipoly-opt │ ██████████████████████ 23.7K
+  N=1,000   core-js      │ ████████████████████ 16.0K
+            es-shims     │ --
+            minipoly     │ █████████████ 879
+            minipoly-opt │ ████████████████████ 12.0K
+  N=5,000   core-js      │ ████████████████ 3.1K
+            es-shims     │ --
+            minipoly     │ ███ 30
+            minipoly-opt │ ███████████████ 2.5K
+  N=10,000  core-js      │ ███████████████ 1.9K
+            es-shims     │ --
+            minipoly     │ █ 9
+            minipoly-opt │ █████████████ 1.2K
+
+Set — Simple (ops/sec by collection size N; bar length log-scaled)
+  N=50      core-js      │ ████████████████████████████ 37.4M
+            es-shims     │ ███████████████████ 6.6M
+            minipoly     │ ████████████████████████ 17.8M
+            minipoly-opt │ █████████████████████████████ 54.0M
+  N=100     core-js      │ ███████████████████████████ 35.6M
+            es-shims     │ ████████████████████ 7.0M
+            minipoly     │ █████████████████████ 10.1M
+            minipoly-opt │ █████████████████████████████ 55.3M
+  N=500     core-js      │ ████████████████████████████ 41.7M
+            es-shims     │ ███████████████████ 6.6M
+            minipoly     │ ██████████████ 2.1M
+            minipoly-opt │ ██████████████████████████████ 58.2M
+  N=1,000   core-js      │ ████████████████████████████ 40.9M
+            es-shims     │ ████████████████████ 7.0M
+            minipoly     │ ███████████ 1.1M
+            minipoly-opt │ ██████████████████████████████ 62.0M
+  N=5,000   core-js      │ ███████████████████████████ 31.3M
+            es-shims     │ ████████████████████ 6.8M
+            minipoly     │ ███ 202K
+            minipoly-opt │ █████████████████████████████ 49.6M
+  N=10,000  core-js      │ ███████████████████████████ 30.3M
+            es-shims     │ ███████████████████ 6.4M
+            minipoly     │ █ 108K
+            minipoly-opt │ ████████████████████████████ 40.3M
+
+Set — Composite (ops/sec by collection size N; bar length log-scaled)
+  N=50      core-js      │ █████████████████████████████ 305K
+            es-shims     │ ██████████████████████ 34.3K
+            minipoly     │ ████████████████████████████ 220K
+            minipoly-opt │ ██████████████████████████████ 396K
+  N=100     core-js      │ ███████████████████████████ 148K
+            es-shims     │ ████████████████████ 21.6K
+            minipoly     │ █████████████████████████ 96.8K
+            minipoly-opt │ ████████████████████████████ 238K
+  N=500     core-js      │ ███████████████████████ 47.7K
+            es-shims     │ ████████████████ 6.0K
+            minipoly     │ ██████████████████ 10.5K
+            minipoly-opt │ ███████████████████████ 58.8K
+  N=1,000   core-js      │ █████████████████████ 25.0K
+            es-shims     │ ██████████████ 3.4K
+            minipoly     │ ██████████████ 3.5K
+            minipoly-opt │ █████████████████████ 28.8K
+  N=5,000   core-js      │ ██████████████ 3.9K
+            es-shims     │ █████████ 758
+            minipoly     │ ████ 196
+            minipoly-opt │ ███████████████ 5.2K
+  N=10,000  core-js      │ ████████████ 2.2K
+            es-shims     │ ██████ 350
+            minipoly     │ █ 59
+            minipoly-opt │ █████████████ 2.7K
+
+Set — Iterate (ops/sec by collection size N; bar length log-scaled)
+  N=50      core-js      │ ██████████████████████████████ 36.3M
+            es-shims     │ ████████████████ 5.6M
+            minipoly     │ ██████████████ 4.2M
+            minipoly-opt │ █████████████████████████ 17.8M
+  N=100     core-js      │ ███████████████████████████ 25.5M
+            es-shims     │ ███████████████ 5.1M
+            minipoly     │ █████████████ 3.7M
+            minipoly-opt │ ██████████████████████████ 20.8M
+  N=500     core-js      │ █████████████████████████████ 32.6M
+            es-shims     │ ███████████████ 4.8M
+            minipoly     │ █████████ 2.1M
+            minipoly-opt │ █████████████████████████ 19.4M
+  N=1,000   core-js      │ █████████████████████████████ 31.6M
+            es-shims     │ ██████████████ 4.4M
+            minipoly     │ ███████ 1.6M
+            minipoly-opt │ ████████████████████████ 16.0M
+  N=5,000   core-js      │ ███████████████████████ 13.9M
+            es-shims     │ ███████████ 2.9M
+            minipoly     │ ██ 830K
+            minipoly-opt │ █████████████████████ 11.1M
+  N=10,000  core-js      │ ████████████████████████ 15.4M
+            es-shims     │ ██████████ 2.6M
+            minipoly     │ █ 654K
+            minipoly-opt │ ██████████████████████ 12.4M
+
+WeakSet — Simple (ops/sec by collection size N; bar length log-scaled)
+  N=50      core-js      │ █████████████████████████████ 31.4M
+            es-shims     │ --
+            minipoly     │ ██████████████████████████ 17.5M
+            minipoly-opt │ ██████████████████████████████ 36.7M
+  N=100     core-js      │ █████████████████████████████ 28.2M
+            es-shims     │ --
+            minipoly     │ ████████████████████████ 9.8M
+            minipoly-opt │ ██████████████████████████████ 35.6M
+  N=500     core-js      │ ██████████████████████████████ 33.7M
+            es-shims     │ --
+            minipoly     │ ███████████████ 1.8M
+            minipoly-opt │ █████████████████████████████ 32.2M
+  N=1,000   core-js      │ █████████████████████████████ 31.7M
+            es-shims     │ --
+            minipoly     │ █████████████ 1.1M
+            minipoly-opt │ ██████████████████████████████ 34.4M
+  N=5,000   core-js      │ █████████████████████████████ 27.1M
+            es-shims     │ --
+            minipoly     │ ███ 161K
+            minipoly-opt │ █████████████████████████████ 27.8M
+  N=10,000  core-js      │ ████████████████████████████ 22.4M
+            es-shims     │ --
+            minipoly     │ █ 80.3K
+            minipoly-opt │ ████████████████████████████ 23.6M
+
+WeakSet — Composite (ops/sec by collection size N; bar length log-scaled)
+  N=50      core-js      │ ██████████████████████████████ 577K
+            es-shims     │ --
+            minipoly     │ ███████████████████████████ 192K
+            minipoly-opt │ ███████████████████████████ 197K
+  N=100     core-js      │ ███████████████████████████ 225K
+            es-shims     │ --
+            minipoly     │ ████████████████████████ 67.4K
+            minipoly-opt │ █████████████████████████ 106K
+  N=500     core-js      │ ███████████████████████ 41.0K
+            es-shims     │ --
+            minipoly     │ ██████████████████ 8.2K
+            minipoly-opt │ █████████████████████ 19.9K
+  N=1,000   core-js      │ ████████████████████ 17.0K
+            es-shims     │ --
+            minipoly     │ ████████████ 866
+            minipoly-opt │ ██████████████████ 6.1K
+  N=5,000   core-js      │ ████████████████ 2.8K
+            es-shims     │ --
+            minipoly     │ ████ 36
+            minipoly-opt │ ████████████ 795
+  N=10,000  core-js      │ ███████████████ 2.1K
+            es-shims     │ --
+            minipoly     │ █ 9
+            minipoly-opt │ ██████████ 402
+

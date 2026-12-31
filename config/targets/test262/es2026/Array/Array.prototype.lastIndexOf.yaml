@@ -1,0 +1,8 @@
+name: Array.prototype.lastIndexOf
+deleteStmt: delete Array.prototype.lastIndexOf;
+testPattern: test/built-ins/Array/prototype/lastIndexOf/*.js
+sources:
+  core-js: core-js/actual/array/last-index-of
+  es-shims: es5-shim
+  minipoly: ./polyfill/minipoly/Array.prototype.lastIndexOf.js
+  minipoly-opt: ./polyfill/minipoly-opt/Array.prototype.lastIndexOf.js

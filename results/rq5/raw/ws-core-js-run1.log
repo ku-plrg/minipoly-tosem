@@ -1,0 +1,575 @@
+
+> ws@8.18.0 test
+> nyc --reporter=lcov --reporter=text mocha --throw-deprecation test/*.test.js --grep WebSocketServer .*fails if the Upgrade header field value cannot be read --invert
+
+
+
+  bufferUtil
+    concat
+      ✓ never returns uninitialized data
+
+  createWebSocketStream
+    ✓ is exposed as a property of the `WebSocket` class
+    ✓ returns a `Duplex` stream
+    ✓ passes the options object to the `Duplex` constructor
+    The returned stream
+      ✓ buffers writes if `readyState` is `CONNECTING`
+      ✓ errors if a write occurs when `readyState` is `CLOSING`
+      ✓ errors if a write occurs when `readyState` is `CLOSED`
+      ✓ does not error if `_final()` is called while connecting
+      ✓ makes `_final()` a noop if no socket is assigned
+      ✓ reemits errors
+      ✓ does not swallow errors that may occur while destroying
+      ✓ does not suppress the throwing behavior of 'error' events
+      ✓ is destroyed after 'end' and 'finish' are emitted (1/2)
+      ✓ is destroyed after 'end' and 'finish' are emitted (2/2)
+      ✓ handles backpressure (1/3)
+      ✓ handles backpressure (2/3)
+      ✓ handles backpressure (3/3)
+      ✓ can be destroyed (1/2)
+      ✓ can be destroyed (2/2)
+      ✓ converts text messages to strings in readable object mode
+      ✓ resumes the socket if `readyState` is `CLOSING`
+
+  Event
+    #ctor
+      ✓ takes a `type` argument
+    Properties
+      `target`
+        ✓ is enumerable and configurable
+        ✓ defaults to `null`
+      `type`
+        ✓ is enumerable and configurable
+
+  CloseEvent
+    ✓ inherits from `Event`
+    #ctor
+      ✓ takes a `type` argument
+      ✓ takes an optional `options` argument
+    Properties
+      `code`
+        ✓ is enumerable and configurable
+        ✓ defaults to 0
+      `reason`
+        ✓ is enumerable and configurable
+        ✓ defaults to an empty string
+      `wasClean`
+        ✓ is enumerable and configurable
+        ✓ defaults to false
+
+  ErrorEvent
+    ✓ inherits from `Event`
+    #ctor
+      ✓ takes a `type` argument
+      ✓ takes an optional `options` argument
+    Properties
+      `error`
+        ✓ is enumerable and configurable
+        ✓ defaults to `null`
+      `message`
+        ✓ is enumerable and configurable
+        ✓ defaults to an empty string
+
+  MessageEvent
+    ✓ inherits from `Event`
+    #ctor
+      ✓ takes a `type` argument
+      ✓ takes an optional `options` argument
+    Properties
+      `data`
+        ✓ is enumerable and configurable
+        ✓ defaults to `null`
+
+  extension
+    parse
+      ✓ parses a single extension
+      ✓ parses params
+      ✓ parses multiple extensions
+      ✓ parses quoted params
+      ✓ works with names that match `Object.prototype` property names
+      ✓ ignores the optional white spaces
+      ✓ throws an error if a name is empty
+      ✓ throws an error if a white space is misplaced
+      ✓ throws an error if a token contains invalid characters
+      ✓ throws an error if the header value ends prematurely
+    format
+      ✓ formats a single extension
+      ✓ formats params
+      ✓ formats multiple extensions
+
+  Limiter
+    #ctor
+      ✓ takes a `concurrency` argument
+    #kRun
+      ✓ limits the number of jobs allowed to run concurrently
+
+  PerMessageDeflate
+    #offer
+      ✓ creates an offer
+      ✓ uses the configuration options
+    #accept
+      ✓ throws an error if a parameter has multiple values
+      ✓ throws an error if a parameter has an invalid name
+      ✓ throws an error if client_no_context_takeover has a value
+      ✓ throws an error if server_no_context_takeover has a value
+      ✓ throws an error if server_max_window_bits has an invalid value
+      As server
+        ✓ accepts an offer with no parameters
+        ✓ accepts an offer with parameters
+        ✓ prefers the configuration options
+        ✓ accepts the first supported offer
+        ✓ throws an error if server_no_context_takeover is unsupported
+        ✓ throws an error if server_max_window_bits is unsupported
+        ✓ throws an error if server_max_window_bits is less than configuration
+        ✓ throws an error if client_max_window_bits is unsupported on client
+        ✓ throws an error if client_max_window_bits has an invalid value
+      As client
+        ✓ accepts a response with no parameters
+        ✓ accepts a response with parameters
+        ✓ throws an error if client_no_context_takeover is unsupported
+        ✓ throws an error if client_max_window_bits is unsupported
+        ✓ throws an error if client_max_window_bits is greater than configuration
+        ✓ throws an error if client_max_window_bits has an invalid value
+        ✓ uses the config value if client_max_window_bits is not specified
+    #compress and #decompress
+      ✓ works with unfragmented messages
+      ✓ works with fragmented messages
+      ✓ works with the negotiated parameters
+      ✓ honors the `level` option
+      ✓ honors the `zlib{Deflate,Inflate}Options` option
+      ✓ doesn't use contex takeover if not allowed
+      ✓ uses contex takeover if allowed
+      ✓ calls the callback when an error occurs (inflate)
+      ✓ doesn't call the callback twice when `maxPayload` is exceeded
+      ✓ calls the callback if the deflate stream is closed prematurely
+      ✓ recreates the inflate stream if it ends
+
+  Receiver
+    ✓ parses an unmasked text message
+    ✓ parses a close message
+    ✓ parses a close message spanning multiple writes
+    ✓ parses a masked text message
+    ✓ parses a masked text message longer than 125 B
+    ✓ parses a really long masked text message
+    ✓ parses a 300 B fragmented masked text message
+    ✓ parses a ping message
+    ✓ parses a ping message with no data
+    ✓ parses a 300 B fragmented masked text message with a ping in the middle (1/2)
+    ✓ parses a 300 B fragmented masked text message with a ping in the middle (2/2)
+    ✓ parses a 100 B masked binary message
+    ✓ parses a 256 B masked binary message
+    ✓ parses a 200 KiB masked binary message
+    ✓ parses a 200 KiB unmasked binary message
+    ✓ parses a compressed message
+    ✓ parses a compressed and fragmented message
+    ✓ parses a buffer with thousands of frames
+    ✓ resets `totalPayloadLength` only on final frame (unfragmented)
+    ✓ resets `totalPayloadLength` only on final frame (fragmented)
+    ✓ resets `totalPayloadLength` only on final frame (fragmented + ping)
+    ✓ ignores any data after a close frame
+    ✓ emits an error if RSV1 is on and permessage-deflate is disabled
+    ✓ emits an error if RSV1 is on and opcode is 0
+    ✓ emits an error if RSV2 is on
+    ✓ emits an error if RSV3 is on
+    ✓ emits an error if the first frame in a fragmented message has opcode 0
+    ✓ emits an error if a frame has opcode 1 in the middle of a fragmented message
+    ✓ emits an error if a frame has opcode 2 in the middle of a fragmented message
+    ✓ emits an error if a control frame has the FIN bit off
+    ✓ emits an error if a control frame has the RSV1 bit on
+    ✓ emits an error if a control frame has the FIN bit off
+    ✓ emits an error if a frame has the MASK bit off (server mode)
+    ✓ emits an error if a frame has the MASK bit on (client mode)
+    ✓ emits an error if a control frame has a payload bigger than 125 B
+    ✓ emits an error if a data frame has a payload bigger than 2^53 - 1 B
+    ✓ emits an error if a text frame contains invalid UTF-8 data (1/2)
+    ✓ emits an error if a text frame contains invalid UTF-8 data (2/2)
+    ✓ emits an error if a close frame has a payload of 1 B
+    ✓ emits an error if a close frame contains an invalid close code
+    ✓ emits an error if a close frame contains invalid UTF-8 data
+    ✓ emits an error if a frame payload length is bigger than `maxPayload`
+    ✓ emits an error if the message length exceeds `maxPayload`
+    ✓ emits an error if the sum of fragment lengths exceeds `maxPayload`
+    ✓ honors the 'nodebuffer' binary type
+    ✓ honors the 'arraybuffer' binary type
+    ✓ honors the 'fragments' binary type
+    ✓ honors the 'blob' binary type
+    ✓ honors the `skipUTF8Validation` option (1/2)
+    ✓ honors the `skipUTF8Validation` option (2/2)
+    ✓ honors the `allowSynchronousEvents` option
+    ✓ does not swallow errors thrown from event handlers
+
+  Sender
+    .frame
+      ✓ does not mutate the input buffer if data is `readOnly`
+      ✓ honors the `rsv1` option
+      ✓ accepts a string as first argument
+    #send
+      ✓ compresses data if compress option is enabled
+      when context takeover is disabled
+        ✓ honors the compression threshold
+        ✓ compresses all fragments of a fragmented message
+        ✓ does not compress any fragments of a fragmented message
+        ✓ compresses empty buffer as first fragment
+        ✓ compresses empty buffer as last fragment
+    #ping
+      ✓ can send a string as ping payload
+      ✓ can send a `TypedArray` as ping payload
+      ✓ can send an `ArrayBuffer` as ping payload
+      ✓ can send a `Blob` as ping payload
+    #pong
+      ✓ can send a string as ping payload
+      ✓ can send a `TypedArray` as ping payload
+      ✓ can send an `ArrayBuffer` as ping payload
+      ✓ can send a `Blob` as ping payload
+    #close
+      ✓ throws an error if the first argument is invalid
+      ✓ throws an error if the message is greater than 123 bytes
+      ✓ should consume all data before closing
+
+  subprotocol
+    parse
+      ✓ parses a single subprotocol
+      ✓ parses multiple subprotocols
+      ✓ ignores the optional white spaces
+      ✓ throws an error if a subprotocol is empty
+      ✓ throws an error if a subprotocol is duplicated
+      ✓ throws an error if a white space is misplaced
+      ✓ throws an error if a subprotocol contains invalid characters
+      ✓ throws an error if the header value ends prematurely
+
+  extension
+    isValidUTF8
+      ✓ returns false if it finds invalid bytes
+      ✓ returns false for overlong encodings
+      ✓ returns false for code points in the range U+D800 - U+DFFF
+      ✓ returns false for code points greater than U+10FFFF
+      ✓ returns true for a well-formed UTF-8 byte sequence
+
+  WebSocketServer
+    #ctor
+      ✓ throws an error if no option object is passed
+      ✓ emits an error if http server bind fails
+      ✓ starts a server on a given port
+      ✓ binds the server on any IPv6 address when available
+      ✓ uses a precreated http server
+      ✓ 426s for non-Upgrade requests
+      ✓ uses a precreated http server listening on IPC
+      options
+        ✓ throws an error if required options are not specified
+        ✓ throws an error if mutually exclusive options are specified
+        ✓ exposes options passed to constructor
+        ✓ accepts the `maxPayload` option
+        ✓ honors the `WebSocket` option
+        ✓ honors the `autoPong` option
+    #address
+      ✓ returns the address of the server
+      ✓ throws an error when operating in "noServer" mode
+      ✓ returns `null` if called after close
+    #close
+      ✓ does not throw if called multiple times
+      ✓ doesn't close a precreated server
+      ✓ invokes the callback in noServer mode
+      ✓ cleans event handlers on precreated server
+      ✓ emits the 'close' event after the server closes
+      ✓ emits the 'close' event if client tracking is disabled
+      ✓ calls the callback if the server is already closed
+      ✓ emits the 'close' event if the server is already closed
+    #clients
+      ✓ returns a list of connected clients
+      ✓ can be disabled
+      ✓ is updated when client terminates the connection
+      ✓ is updated when client closes the connection
+    #shouldHandle
+      ✓ returns true when the path matches
+      ✓ returns false when the path doesn't match
+    #handleUpgrade
+      ✓ can be used for a pre-existing server
+      ✓ closes the connection when path doesn't match
+      ✓ closes the connection when protocol version is Hixie-76
+      ✓ completes a WebSocket upgrade over any duplex stream
+    #completeUpgrade
+      ✓ throws an error if called twice with the same socket
+    Connection establishing
+      ✓ fails if the HTTP method is not GET
+      ✓ fails if the Upgrade header field value is not "websocket"
+      ✓ fails if the Sec-WebSocket-Key header is invalid (1/2)
+      ✓ fails if the Sec-WebSocket-Key header is invalid (2/2)
+      ✓ fails if the Sec-WebSocket-Version header is invalid (1/2)
+      ✓ fails if the Sec-WebSocket-Version header is invalid (2/2)
+      ✓ fails is the Sec-WebSocket-Protocol header is invalid
+      ✓ fails if the Sec-WebSocket-Extensions header is invalid
+      ✓ emits the 'wsClientError' event
+      ✓ fails if the WebSocket server is closing or closed
+      ✓ handles unsupported extensions
+      ✓ doesn't emit the 'connection' event if socket is closed prematurely
+      ✓ handles data passed along with the upgrade request
+      ✓ emits the 'headers' event
+      `verifyClient`
+        ✓ can reject client synchronously
+        ✓ can accept client synchronously
+        ✓ can accept client asynchronously
+        ✓ can reject client asynchronously
+        ✓ can reject client asynchronously w/ status code
+        ✓ can reject client asynchronously w/ custom headers
+      `handleProtocols`
+        ✓ allows to select a subprotocol
+    permessage-deflate
+      ✓ is disabled by default
+      ✓ uses configuration options
+
+  WebSocket
+    #ctor
+      ✓ throws an error when using an invalid url
+      ✓ throws an error if a subprotocol is invalid or duplicated
+      ✓ accepts `url.URL` objects as url
+      ✓ allows the http scheme
+      ✓ allows the https scheme
+      options
+        ✓ accepts the `options` object as 3rd argument
+        ✓ accepts the `maxPayload` option
+        ✓ throws an error when using an invalid `protocolVersion`
+        ✓ honors the `generateMask` option
+        ✓ honors the `autoPong` option
+    Constants
+      `CONNECTING`
+        ✓ is enumerable property of class
+        ✓ is enumerable property of prototype
+      `OPEN`
+        ✓ is enumerable property of class
+        ✓ is enumerable property of prototype
+      `CLOSING`
+        ✓ is enumerable property of class
+        ✓ is enumerable property of prototype
+      `CLOSED`
+        ✓ is enumerable property of class
+        ✓ is enumerable property of prototype
+    Attributes
+      `binaryType`
+        ✓ is enumerable and configurable
+        ✓ defaults to 'nodebuffer'
+        ✓ can be changed to 'arraybuffer' or 'fragments'
+      `bufferedAmount`
+        ✓ is enumerable and configurable
+        ✓ defaults to zero
+        ✓ defaults to zero upon "open"
+        ✓ takes into account the data in the sender queue
+        ✓ takes into account the data in the socket queue
+      `extensions`
+        ✓ is enumerable and configurable
+        ✓ exposes the negotiated extensions names (1/2)
+        ✓ exposes the negotiated extensions names (2/2)
+      `isPaused`
+        ✓ is enumerable and configurable
+        ✓ indicates whether the websocket is paused
+      `protocol`
+        ✓ is enumerable and configurable
+        ✓ exposes the subprotocol selected by the server
+      `readyState`
+        ✓ is enumerable and configurable
+        ✓ defaults to `CONNECTING`
+        ✓ is set to `OPEN` once connection is established
+        ✓ is set to `CLOSED` once connection is closed
+        ✓ is set to `CLOSED` once connection is terminated
+      `url`
+        ✓ is enumerable and configurable
+        ✓ exposes the server url
+    Events
+      ✓ emits an 'error' event if an error occurs (1/2)
+      ✓ emits an 'error' event if an error occurs (2/2)
+      ✓ emits the 'error' event only once (1/2)
+      ✓ emits the 'error' event only once (2/2)
+      ✓ does not emit 'error' after 'close'
+      ✓ does not re-emit `net.Socket` errors
+      ✓ emits an 'upgrade' event
+      ✓ emits a 'ping' event
+      ✓ emits a 'pong' event
+      ✓ emits a 'redirect' event
+    Connection establishing
+      ✓ fails if the Upgrade header field value cannot be read
+      ✓ fails if the Upgrade header field value is not "websocket"
+      ✓ fails if the Sec-WebSocket-Accept header is invalid
+      ✓ close event is raised when server closes connection
+      ✓ error is emitted if server aborts connection
+      ✓ unexpected response can be read when sent by server
+      ✓ request can be aborted when unexpected response is sent by server
+      ✓ fails if the opening handshake timeout expires (101ms)
+      ✓ fails if an unexpected Sec-WebSocket-Extensions header is received
+      ✓ fails if the Sec-WebSocket-Extensions header is invalid (1/2)
+      ✓ fails if the Sec-WebSocket-Extensions header is invalid (2/2)
+      ✓ fails if an unexpected extension is received (1/2)
+      ✓ fails if an unexpected extension is received (2/2)
+      ✓ fails if server sends a subprotocol when none was requested
+      ✓ fails if server sends an invalid subprotocol (1/2)
+      ✓ fails if server sends an invalid subprotocol (2/2)
+      ✓ fails if server sends no subprotocol
+      ✓ honors the `createConnection` option
+      ✓ does not follow redirects by default
+      ✓ honors the `followRedirects` option
+      ✓ honors the `maxRedirects` option
+      ✓ emits an error if the redirect URL is invalid (1/2)
+      ✓ emits an error if the redirect URL is invalid (2/2)
+      ✓ uses the first url userinfo when following redirects
+      When moving away from a secure context
+        If there is no 'redirect' event listener
+          ✓ drops the `auth` option
+          ✓ drops the Authorization and Cookie headers
+        If there is at least one 'redirect' event listener
+          ✓ does not drop any headers by default
+      When the redirect host is different
+        If there is no 'redirect' event listener
+          ✓ drops the `auth` option
+          ✓ drops the Authorization, Cookie and Host headers (1/4)
+          ✓ drops the Authorization, Cookie and Host headers (2/4)
+          ✓ drops the Authorization, Cookie and Host headers (3/4)
+          ✓ drops the Authorization, Cookie and Host headers (4/4)
+        If there is at least one 'redirect' event listener
+          ✓ does not drop any headers by default
+      In a listener of the 'redirect' event
+        ✓ allows to abort the request without swallowing errors
+        ✓ allows to remove headers
+    #pause
+      ✓ does nothing if `readyState` is `CONNECTING` or `CLOSED`
+      ✓ pauses the socket
+    #ping
+      ✓ throws an error if `readyState` is `CONNECTING`
+      ✓ increases `bufferedAmount` if `readyState` is 2 or 3
+      ✓ calls the callback w/ an error if `readyState` is 2 or 3
+      ✓ can send a ping with no data
+      ✓ can send a ping with data
+      ✓ can send numbers as ping payload
+      ✓ throws an error if the data size is greater than 125 bytes
+    #pong
+      ✓ throws an error if `readyState` is `CONNECTING`
+      ✓ increases `bufferedAmount` if `readyState` is 2 or 3
+      ✓ calls the callback w/ an error if `readyState` is 2 or 3
+      ✓ can send a pong with no data
+      ✓ can send a pong with data
+      ✓ can send numbers as pong payload
+      ✓ throws an error if the data size is greater than 125 bytes
+      ✓ is called automatically when a ping is received
+    #resume
+      ✓ does nothing if `readyState` is `CONNECTING` or `CLOSED`
+      ✓ resumes the socket
+    #send
+      ✓ throws an error if `readyState` is `CONNECTING`
+      ✓ increases `bufferedAmount` if `readyState` is 2 or 3
+      ✓ calls the callback w/ an error if `readyState` is 2 or 3
+      ✓ can send a big binary message
+      ✓ can send text data
+      ✓ does not override the `fin` option
+      ✓ sends numbers as strings
+      ✓ can send a `TypedArray`
+      ✓ can send an `ArrayBuffer`
+      ✓ can send a `Buffer`
+      ✓ can send a `Blob`
+      ✓ calls the callback when data is written out
+      ✓ calls the callback if the socket is forcibly closed
+      ✓ works when the `data` argument is falsy
+      ✓ honors the `mask` option
+    #close
+      ✓ closes the connection if called while connecting (1/3)
+      ✓ closes the connection if called while connecting (2/3) (301ms)
+      ✓ closes the connection if called while connecting (3/3)
+      ✓ can be called from an error listener while connecting
+      ✓ can be called from a listener of the 'redirect' event
+      ✓ can be called from a listener of the 'upgrade' event
+      ✓ sends the close status code only when necessary
+      ✓ works when close reason is not specified
+      ✓ works when close reason is specified
+      ✓ permits all buffered data to be delivered
+      ✓ allows close code 1013
+      ✓ allows close code 1014
+      ✓ does nothing if `readyState` is `CLOSED`
+      ✓ sets a timer for the closing handshake to complete
+    #terminate
+      ✓ closes the connection if called while connecting (1/2)
+      ✓ closes the connection if called while connecting (2/2) (302ms)
+      ✓ can be called from an error listener while connecting
+      ✓ can be called from a listener of the 'redirect' event
+      ✓ can be called from a listener of the 'upgrade' event
+      ✓ does nothing if `readyState` is `CLOSED`
+    WHATWG API emulation
+      ✓ supports the `on{close,error,message,open}` attributes
+      ✓ works like the `EventEmitter` interface
+      ✓ doesn't return listeners added with `on`
+      ✓ doesn't remove listeners added with `on`
+      ✓ supports the `addEventListener` method
+      ✓ doesn't return listeners added with `addEventListener`
+      ✓ doesn't remove listeners added with `addEventListener`
+      ✓ supports the `removeEventListener` method
+      ✓ wraps text data in a `MessageEvent`
+      ✓ receives a `CloseEvent` when server closes (1000)
+      ✓ receives a `CloseEvent` when server closes (4000)
+      ✓ sets `target` and `type` on events
+      ✓ passes binary data as a Node.js `Buffer` by default
+      ✓ ignores `binaryType` for text messages
+      ✓ allows to update `binaryType` on the fly
+    SSL
+      ✓ connects to secure websocket server
+      ✓ connects to secure websocket server with client side certificate
+      ✓ cannot connect to secure websocket server via ws://
+      ✓ can send and receive text data
+      ✓ can send a big binary message
+      ✓ allows to disable sending the SNI extension
+      ✓ works around a double 'error' event bug in Node.js
+    Request headers
+      ✓ adds the authorization header if the url has userinfo
+      ✓ honors the `auth` option
+      ✓ favors the url userinfo over the `auth` option
+      ✓ adds custom headers
+      ✓ excludes default ports from host header
+      ✓ doesn't add the origin header by default
+      ✓ honors the `origin` option (1/2)
+      ✓ honors the `origin` option (2/2)
+      ✓ honors the `finishRequest` option
+    permessage-deflate
+      ✓ is enabled by default
+      ✓ can be disabled
+      ✓ can send extension parameters
+      ✓ consumes all received data when connection is closed (1/2)
+      ✓ consumes all received data when connection is closed (2/2)
+      ✓ handles a close frame received while compressing data
+      #close
+        ✓ can be used while data is being decompressed
+      #send
+        ✓ can send text data
+        ✓ can send a `TypedArray`
+        ✓ can send an `ArrayBuffer`
+        ✓ can send a `Blob`
+        ✓ ignores the `compress` option if the extension is disabled
+        ✓ calls the callback if the socket is closed prematurely
+      #terminate
+        ✓ can be used while data is being compressed
+        ✓ can be used while data is being decompressed
+    Connection close
+      ✓ closes cleanly after simultaneous errors (1/2)
+      ✓ closes cleanly after simultaneous errors (2/2)
+      ✓ resumes the socket when an error occurs
+      ✓ resumes the socket when the close frame is received
+
+
+  427 passing (1s)
+
+------------------------|---------|----------|---------|---------|-------------------
+File                    | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+------------------------|---------|----------|---------|---------|-------------------
+All files               |   99.65 |     99.1 |   98.91 |   99.63 |                   
+ ws                     |     100 |      100 |     100 |     100 |                   
+  index.js              |     100 |      100 |     100 |     100 |                   
+ ws/lib                 |   99.64 |     99.1 |   98.91 |   99.62 |                   
+  buffer-util.js        |     100 |      100 |     100 |     100 |                   
+  constants.js          |     100 |       50 |     100 |     100 | 6                 
+  event-target.js       |     100 |      100 |     100 |     100 |                   
+  extension.js          |     100 |      100 |     100 |     100 |                   
+  limiter.js            |     100 |      100 |     100 |     100 |                   
+  permessage-deflate.js |     100 |    98.37 |     100 |     100 | 67,101            
+  receiver.js           |     100 |      100 |     100 |     100 |                   
+  sender.js             |     100 |      100 |     100 |     100 |                   
+  stream.js             |     100 |      100 |     100 |     100 |                   
+  subprotocol.js        |     100 |      100 |     100 |     100 |                   
+  validation.js         |   84.84 |    89.09 |      80 |   84.84 | 142-147           
+  websocket-server.js   |   99.42 |      100 |   94.73 |   99.39 | 479               
+  websocket.js          |     100 |    99.65 |     100 |     100 | 1384              
+------------------------|---------|----------|---------|---------|-------------------
+
+══════ STDERR ══════

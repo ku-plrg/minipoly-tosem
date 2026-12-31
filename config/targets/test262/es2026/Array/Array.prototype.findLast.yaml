@@ -1,0 +1,8 @@
+name: Array.prototype.findLast
+deleteStmt: delete Array.prototype.findLast;
+testPattern: test/built-ins/Array/prototype/findLast/*.js
+sources:
+  core-js: core-js/actual/array/find-last
+  es-shims: Array.prototype.findLast = require("array.prototype.findlast").shim();
+  minipoly: ./polyfill/minipoly/Array.prototype.findLast.js
+  minipoly-opt: ./polyfill/minipoly-opt/Array.prototype.findLast.js

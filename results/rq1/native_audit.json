@@ -1,0 +1,30 @@
+{
+  "core-js": {
+    "native": [
+      "%ArrayIteratorPrototype%.next",
+      "%StringIteratorPrototype%.next"
+    ],
+    "missing": []
+  },
+  "es-shims": {
+    "native": [
+      "%ArrayIteratorPrototype%.next",
+      "%StringIteratorPrototype%.next"
+    ],
+    "missing": []
+  },
+  "minipoly": {
+    "native": [
+      "%ArrayIteratorPrototype%.next",
+      "%StringIteratorPrototype%.next"
+    ],
+    "missing": []
+  },
+  "minipoly-opt": {
+    "native": [
+      "%ArrayIteratorPrototype%.next",
+      "%StringIteratorPrototype%.next"
+    ],
+    "missing": []
+  }
+}

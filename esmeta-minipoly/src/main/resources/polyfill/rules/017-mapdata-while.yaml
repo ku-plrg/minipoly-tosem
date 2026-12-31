@@ -1,0 +1,26 @@
+name: "MapData While"
+pattern: |
+    1. Repeat, while {{ index : var }} < {{ length : var }},
+      1. Let {{ elem : var }} be {{ base : ref }}[ {{ index }} ].
+      1. {{ body : step* }}
+replace: |
+    1. Set {{ index }} to IN__MapDataIterate({{ base }}, *undefined*).
+    1. Repeat, while {{ index }} is not *undefined*,
+      1. Let {{ elem }} be {{ index }}.
+      1. {{ body }}
+      1. Set {{ index }} to IN__MapDataIterate({{ base }}, {{ index }}).
+where:
+  - isMapData(base)
+  - { isMapData: "_ (.[[MapData]] | .[[WeakMapData]]) .copy*" }
+subrules:
+  - name: Remove Set Length
+    pattern: "1. Set {{ length }} to the number of elements in {{ base }}."
+    replace: "1. Do nothing."
+  - name: Remove Index Increment
+    pattern: "1. Set {{ index }} to {{ index }} + 1."
+    replace: "1. Do nothing."
+  - name: MapData Remove
+    pattern: |
+      1. Set {{ elem }}.[[Key]] to ~empty~.
+      1. Set {{ elem }}.[[Value]] to ~empty~.
+    replace: "1. Perform IN__MapDataRemove({{ base }}, {{ elem }})."

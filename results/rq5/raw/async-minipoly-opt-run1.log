@@ -1,0 +1,821 @@
+
+
+  concat
+    ✓ apply
+
+  applyEach
+    ✓ applyEach
+    ✓ applyEach canceled
+    ✓ applyEachSeries
+    ✓ applyEachSeries canceled
+
+  async function support
+    ✓ should asyncify async functions
+    ✓ should handle errors in async functions
+    ✓ should handle async functions in each
+    ✓ should handle async functions in eachLimit
+    ✓ should handle async functions in eachSeries
+    ✓ should handle async functions in eachOf
+    ✓ should handle async functions in eachOfLimit
+    ✓ should handle async functions in eachOfSeries
+    ✓ should handle async functions in map
+    ✓ should handle async functions in mapLimit
+    ✓ should handle async functions in mapSeries
+    ✓ should handle async functions in mapValues
+    ✓ should handle async functions in mapValuesLimit
+    ✓ should handle async functions in mapValuesSeries
+    ✓ should handle async functions in filter
+    ✓ should handle async functions in filterLimit
+    ✓ should handle async functions in filterSeries
+    ✓ should handle async functions in reject
+    ✓ should handle async functions in rejectLimit
+    ✓ should handle async functions in rejectSeries
+    ✓ should handle async functions in every
+    ✓ should handle async functions in everyLimit
+    ✓ should handle async functions in everySeries
+    ✓ should handle async functions in some
+    ✓ should handle async functions in someLimit
+    ✓ should handle async functions in someSeries
+    ✓ should handle async functions in groupBy
+    ✓ should handle async functions in groupByLimit
+    ✓ should handle async functions in groupBySeries
+    ✓ should handle async functions in concat
+    ✓ should handle async functions in concatLimit
+    ✓ should handle async functions in concatSeries
+    ✓ should handle async functions in reduce
+    ✓ should handle async functions in reduceRight
+    ✓ should handle async functions in sortBy
+    ✓ should handle async functions in transform
+    ✓ should handle async functions in applyEach
+    ✓ should handle async functions in applyEachSeries
+    ✓ should handle async functions in auto
+    ✓ should handle async functions in autoInject
+    ✓ should handle async functions in autoInject (shorthand)
+    ✓ should handle async functions in cargo
+    ✓ should handle async functions in queue
+    ✓ should handle async functions in priorityQueue
+    ✓ should handle async functions in compose
+    ✓ should handle async functions in seq
+    ✓ should handle async functions in whilst
+    ✓ should handle async functions in doWhilst
+    ✓ should handle async functions in until
+    ✓ should handle async functions in doUntil
+    ✓ should handle async functions in forever
+    ✓ should handle async functions in parallel
+    ✓ should handle async functions in parallel (object)
+    ✓ should handle async functions in parallelLimit
+    ✓ should handle async functions in parallelLimit (object)
+    ✓ should handle async functions in series
+    ✓ should handle async functions in series (object)
+    ✓ should handle async functions in race
+    ✓ should handle async functions in retry
+    ✓ should handle async functions in retryable
+    ✓ should handle async functions in times
+    ✓ should handle async functions in timesLimit
+    ✓ should handle async functions in timesSeries
+    ✓ should handle async functions in waterfall
+    ✓ should handle async functons in tryEach
+'foo'
+    ✓ should handle async functions in dir
+foo
+    ✓ should handle async functions in log
+    ✓ should handle async functions in ensureAsync
+    ✓ should handle async functions in memoize
+    ✓ should handle async functions in reflect
+    ✓ should handle async functions in reflect (error case)
+    ✓ should handle async functions in timeout
+    ✓ should handle async functions in timeout (error case)
+    ✓ should handle async generators in each
+    ✓ should handle async generators in eachLimit
+    ✓ should handle async generators in eachSeries
+    ✓ should handle async iterables in each
+    ✓ should handle async iterables in each (errors)
+    ✓ should handle async iterables in each (cancelled)
+    awaitable functions
+      ✓ asyncify should not add an additional level of wrapping
+      ✓ should throw as expected (async)
+      ✓ should throw as expected (callback)
+      ✓ should throw as expected (callback, try/catch)
+      ✓ should return a Promise: each
+      ✓ should return a Promise: eachSeries
+      ✓ should return a Promise: eachLimit
+      ✓ should return a Promise: eachOf
+      ✓ should return a Promise: eachOfSeries
+      ✓ should return a Promise: eachOfLimit
+      ✓ should return a Promise: concat
+      ✓ should return a Promise: concatSeries
+      ✓ should return a Promise: concatLimit
+      ✓ should return a Promise: detect
+      ✓ should return a Promise: detectSeries
+      ✓ should return a Promise: detectLimit
+      ✓ should return a Promise: every
+      ✓ should return a Promise: everySeries
+      ✓ should return a Promise: everyLimit
+      ✓ should return a Promise: filter
+      ✓ should return a Promise: filterSeries
+      ✓ should return a Promise: filterLimit
+      ✓ should return a Promise: groupBy
+      ✓ should return a Promise: groupBySeries
+      ✓ should return a Promise: groupByLimit
+      ✓ should return a Promise: map
+      ✓ should return a Promise: mapSeries
+      ✓ should return a Promise: mapLimit
+      ✓ should return a Promise: mapValues
+      ✓ should return a Promise: mapValuesSeries
+      ✓ should return a Promise: mapValuesLimit
+      ✓ should return a Promise: reduce
+      ✓ should return a Promise: reduceRight
+      ✓ should return a Promise: reject
+      ✓ should return a Promise: rejectSeries
+      ✓ should return a Promise: rejectLimit
+      ✓ should return a Promise: some
+      ✓ should return a Promise: someSeries
+      ✓ should return a Promise: someLimit
+      ✓ should return a Promise: sortBy
+      ✓ should return a Promise: times
+      ✓ should return a Promise: timesSeries
+      ✓ should return a Promise: timesLimit
+      ✓ should return a Promise: transform
+      ✓ should return a Promise: transform (2 args)
+      ✓ should return a Promise: applyEach
+      ✓ should return a Promise: applyEachSeries
+      ✓ should return a Promise: auto
+      ✓ should return a Promise: autoInject
+      ✓ should return a Promise: compose
+      ✓ should return a Promise: seq
+      ✓ should return a Promise: whilst
+      ✓ should return a Promise: until
+      ✓ should return a Promise: doWhilst
+      ✓ should return a Promise: doUntil
+      ✓ should return a Promise: forever
+      ✓ should return a Promise: parallel
+      ✓ should return a Promise: parallelLimit
+      ✓ should return a Promise: series
+      ✓ should return a Promise: race
+      ✓ should return a Promise: retryable
+      ✓ should return a Promise: retryable (arity 0)
+      ✓ should return a Promise: retry
+      ✓ should return a Promise: retry (multiple cb args)
+      ✓ should return a Promise: tryEach
+      ✓ should return a Promise: waterfall
+      ✓ should work with queues
+      ✓ should work with priorityQueues
+
+  asyncify
+    ✓ asyncify
+    ✓ asyncify null
+    ✓ variable numbers of arguments
+    ✓ catch errors
+    ✓ dont catch errors in the callback
+    ✓ propagates error with empty message without modification
+    promisified
+      native-promise-only
+        ✓ resolve
+        ✓ reject
+        ✓ reject without reason
+        ✓ callback error @nodeonly
+        ✓ dont catch errors in the callback @nodeonly
+      bluebird
+        ✓ resolve
+        ✓ reject
+        ✓ reject without reason
+        ✓ callback error @nodeonly
+        ✓ dont catch errors in the callback @nodeonly
+      es6-promise
+        ✓ resolve
+        ✓ reject
+        ✓ reject without reason
+        ✓ callback error @nodeonly
+        ✓ dont catch errors in the callback @nodeonly
+      rsvp
+        ✓ resolve
+        ✓ reject
+        ✓ reject without reason
+        ✓ callback error @nodeonly
+        ✓ dont catch errors in the callback @nodeonly
+
+  auto
+    ✓ basics (77ms)
+    ✓ auto concurrency
+    ✓ auto petrify (302ms)
+    ✓ auto results (76ms)
+    ✓ auto empty object
+    ✓ auto error (100ms)
+    ✓ auto canceled
+    ✓ does not start other tasks when it has been canceled
+    ✓ auto no callback
+    ✓ auto concurrency no callback
+    ✓ auto error should pass partial results
+    ✓ auto removeListener has side effect on loop iteratee
+    ✓ auto calls callback multiple times
+    ✓ auto calls callback multiple times with parallel functions
+    ✓ auto modifying results causes final callback to run early (101ms)
+    ✓ auto prevent dead-locks due to inexistant dependencies
+    ✓ auto prevent dead-locks due to cyclic dependencies
+    ✓ extended cycle detection
+    ✓ auto stops running tasks on error
+    ✓ ignores results after an error (50ms)
+    ✓ does not allow calling callbacks twice
+    ✓ should handle array tasks with just a function
+    ✓ should avoid unncecessary deferrals
+    ✓ should report errors when a task name is an array method
+    ✓ should report errors when a task name is an obj prototype method
+
+  autoInject
+    ✓ basics (76ms)
+    ✓ should work with array tasks
+    ✓ should handle array tasks with just a function
+    ✓ should throw error for function without explicit parameters
+    ✓ should work with es6 arrow syntax
+    ✓ should work with es6 default param syntax
+    ✓ should be cancelable
+    ✓ should work with complicated functions
+    ✓ should work with functions with args on multiple lines
+    ✓ should work with methods with args on multiple lines
+    ✓ should work with arrow functions with args on multiple lines
+    ✓ should not be subject to ReDoS (325ms)
+    ✓ should properly strip comments in argument definitions
+
+  cargo
+    ✓ cargo (101ms)
+    ✓ without callback (181ms)
+    ✓ bulk task (201ms)
+    ✓ drain once (50ms)
+    ✓ drain twice
+    ✓ events
+    ✓ expose payload (51ms)
+    ✓ workersList
+    ✓ running
+
+  cargoQueue
+    ✓ cargoQueue (102ms)
+    ✓ without callback
+    ✓ bulk task (201ms)
+    ✓ drain once (51ms)
+    ✓ drain twice
+    ✓ events
+    ✓ expose payload (51ms)
+    ✓ expose concurrency (51ms)
+    ✓ workersList
+    ✓ running
+
+  compose
+    ✓ calls each function with the binding of the composed function
+    ✓ should be cancelable
+    all functions succeed
+      ✓ yields the result of the composition of the functions
+    a function errors
+      ✓ yields the error and does not call later functions
+
+  concat
+    concat
+      ✓ basics (76ms)
+      ✓ error
+      ✓ canceled
+      ✓ original untouched
+      ✓ empty results
+      ✓ empty arrays
+      ✓ handles empty object
+      ✓ variadic
+      ✓ flattens arrays
+      ✓ handles fasly values
+      ✓ handles objects
+      ✓ main callback optional
+      ✓ iteratee callback is only called once
+      ✓ preserves order
+      ✓ handles Map
+      ✓ handles sparse results
+    concatLimit
+      ✓ basics
+      ✓ error
+      ✓ canceled (51ms)
+      ✓ handles objects
+      ✓ handles empty object
+      ✓ handles undefined
+      ✓ limit exceeds size (76ms)
+      ✓ limit equal size (76ms)
+      ✓ zero limit
+      ✓ does not continue replenishing after error
+    concatSeries
+      ✓ basics (61ms)
+      ✓ error
+      ✓ canceled (50ms)
+      ✓ handles objects
+      ✓ handles empty object
+      ✓ handles undefined
+
+  console functions
+    ✓ log
+    ✓ log with multiple result params
+    ✓ dir
+    ✓ dir with multiple result params
+
+  constant
+    ✓ basic usage
+    ✓ called with multiple arguments
+
+  detect
+    ✓ detect
+    ✓ detect - multiple matches
+    ✓ detect error
+    ✓ detect canceled
+    ✓ detectSeries
+    ✓ detectSeries - multiple matches
+    ✓ detect no callback
+    ✓ detectSeries - ensure stop
+    ✓ detectSeries canceled (50ms)
+    ✓ detectLimit (50ms)
+    ✓ detectLimit - multiple matches (51ms)
+    ✓ detectLimit - ensure stop
+    ✓ detectLimit canceled (51ms)
+    ✓ detectSeries doesn't cause stack overflow (#1293)
+    ✓ detectLimit doesn't cause stack overflow (#1293)
+    ✓ find alias
+    ✓ findLimit alias
+    ✓ findSeries alias
+
+  each
+    ✓ each (76ms)
+    ✓ each extra callback
+    ✓ each empty array
+    ✓ each empty array, with other property on the array
+    ✓ each error (51ms)
+    ✓ each canceled
+    ✓ each no callback
+    ✓ each no callback
+    ✓ eachSeries (152ms)
+    ✓ eachSeries empty array
+    ✓ eachSeries array modification (49ms)
+    ✓ eachSeries single item
+    ✓ eachSeries single item
+    ✓ eachSeries error (50ms)
+    ✓ eachSeries canceled (51ms)
+    ✓ eachSeries no callback
+    ✓ eachLimit (126ms)
+    ✓ eachLimit empty array
+    ✓ eachLimit limit exceeds size (225ms)
+    ✓ eachLimit limit equal size (225ms)
+    ✓ eachLimit zero limit
+    ✓ eachLimit error
+    ✓ eachLimit canceled (51ms)
+    ✓ eachLimit no callback
+    ✓ eachLimit synchronous
+    ✓ eachLimit does not continue replenishing after error (100ms)
+    ✓ forEach alias
+    ✓ forEachSeries alias
+    ✓ forEachLimit alias
+
+  eachOf
+    ✓ eachOf alias
+    ✓ eachOfLimit alias
+    ✓ eachOfSeries alias
+    ✓ forEachOf (50ms)
+    ✓ forEachOf no call stack size exceed error
+    ✓ forEachOf - instant resolver
+    ✓ forEachOf empty object
+    ✓ forEachOf empty array
+    ✓ forEachOf error (50ms)
+    ✓ forEachOf no callback
+    ✓ forEachOf with array
+    ✓ forEachOf with Set (iterators)
+    ✓ forEachOf with Map (iterators)
+    ✓ forEachOfSeries (76ms)
+    ✓ forEachOfSeries no call stack size exceed error
+    ✓ forEachOfSeries empty object
+    ✓ forEachOfSeries error (51ms)
+    ✓ forEachOfSeries no callback
+    ✓ forEachOfSeries with array
+    ✓ forEachOfSeries with Set (iterators)
+    ✓ forEachOfSeries with Map (iterators)
+    ✓ forEachOfLimit
+    ✓ forEachOfLimit empty object
+    ✓ forEachOfLimit limit exceeds size (126ms)
+    ✓ forEachOfLimit limit equal size (126ms)
+    ✓ forEachOfLimit zero limit
+    ✓ forEachOfLimit no limit
+    ✓ forEachOfLimit no call stack size exceed error (55ms)
+    ✓ forEachOfLimit error
+    ✓ forEachOfLimit no callback
+    ✓ forEachOfLimit synchronous (51ms)
+    ✓ forEachOfLimit with array
+    ✓ forEachOfLimit with Set (iterators)
+    ✓ forEachOfLimit with Map (iterators)
+    ✓ forEachOfLimit canceled
+    ✓ forEachOfLimit canceled (async)
+    ✓ eachOfLimit canceled (async, array)
+    ✓ eachOf canceled (async, array)
+    ✓ forEachOfLimit canceled (async, w/ error)
+
+  ensureAsync
+    ✓ defer sync functions
+    ✓ do not defer async functions
+    ✓ double wrapping
+    ✓ should propely bind context to the wrapped function
+    ✓ should not override the bound context of a function when wrapping
+
+  every
+    ✓ everyLimit true
+    ✓ everyLimit false
+    ✓ everyLimit short-circuit
+    ✓ true
+    ✓ false
+    ✓ early return
+    ✓ error
+    ✓ canceled
+    ✓ everySeries doesn't cause stack overflow (#1293)
+    ✓ everySeries canceled (50ms)
+    ✓ everyLimit doesn't cause stack overflow (#1293)
+    ✓ everyLimit canceled (51ms)
+    ✓ all alias
+    ✓ allLimit alias
+    ✓ allSeries alias
+
+  filter
+    ✓ filter
+    ✓ filter original untouched
+    ✓ filter collection
+    ✓ filter iterator (500ms)
+    ✓ filter error
+    ✓ filter canceled
+    ✓ filterSeries
+    ✓ filterSeries canceled (51ms)
+    ✓ select alias
+    ✓ selectSeries alias
+    ✓ filterLimit
+    ✓ filterLimit canceled (51ms)
+
+  reject
+    ✓ reject
+    ✓ reject original untouched
+    ✓ reject error
+    ✓ reject canceled
+    ✓ rejectSeries
+    ✓ rejectSeries canceled (51ms)
+    ✓ rejectLimit
+    ✓ rejectLimit canceled (51ms)
+    ✓ filter fails
+
+  forever
+    function is asynchronous
+      ✓ executes the function over and over until it yields an error
+    function is synchronous
+      ✓ does not cause a stack overflow @nodeonly (49ms)
+      ✓ should cancel
+
+  groupBy
+    groupBy
+      ✓ basics (76ms)
+      ✓ error
+      ✓ canceled
+      ✓ original untouched
+      ✓ handles multiple matches (76ms)
+      ✓ handles objects
+      ✓ handles undefined
+      ✓ handles empty object
+      ✓ main callback optional
+      ✓ iteratee callback is only called once
+      ✓ handles Map
+      ✓ handles sparse results
+    groupByLimit
+      ✓ basics
+      ✓ error
+      ✓ canceled (51ms)
+      ✓ handles empty object
+      ✓ handles undefined
+      ✓ limit exceeds size (76ms)
+      ✓ limit equal size (76ms)
+      ✓ zero limit
+      ✓ does not continue replenishing after error (100ms)
+    groupBySeries
+      ✓ basics
+      ✓ error
+      ✓ canceled (51ms)
+      ✓ handles arrays
+      ✓ handles empty object
+      ✓ handles undefined
+
+  Heap
+    ✓ push
+    ✓ toArray
+    ✓ remove
+    ✓ remove (head)
+    ✓ remove (tail)
+    ✓ remove (all)
+    ✓ empty
+
+  DoublyLinkedList
+    ✓ toArray
+    ✓ remove
+    ✓ remove (head)
+    ✓ remove (tail)
+    ✓ remove (all)
+    ✓ empty
+
+  map
+    ✓ basic (76ms)
+    ✓ with reflect (76ms)
+    ✓ error with reflect (76ms)
+    ✓ map original untouched
+    ✓ map without main callback
+    ✓ map error (50ms)
+    ✓ map canceled
+    ✓ map undefined array (51ms)
+    ✓ map object
+    ✓ mapSeries (151ms)
+    ✓ mapSeries error (51ms)
+    ✓ mapSeries canceled (51ms)
+    ✓ mapSeries undefined array (50ms)
+    ✓ mapSeries object
+    ✓ mapLimit (126ms)
+    ✓ mapLimit empty array
+    ✓ mapLimit undefined array (51ms)
+    ✓ mapLimit limit exceeds size (226ms)
+    ✓ mapLimit limit equal size (226ms)
+    ✓ mapLimit zero limit
+    ✓ mapLimit error
+    ✓ mapLimit canceled (51ms)
+    ✓ mapLimit does not continue replenishing after error (101ms)
+    ✓ map with Map
+    ✓ map main callback is called only once
+
+  mapValues
+    mapValuesLimit
+      ✓ basics
+      ✓ error
+      ✓ canceled (51ms)
+      ✓ prototype pollution
+    mapValues
+      ✓ basics
+      ✓ canceled
+    mapValuesSeries
+      ✓ basics
+      ✓ canceled (51ms)
+
+  memoize
+    ✓ memoize
+    ✓ maintains asynchrony
+    ✓ unmemoize
+    ✓ unmemoize a not memoized function
+    ✓ error
+    ✓ should not memoize result if error occurs
+    ✓ multiple calls
+    ✓ custom hash function
+    ✓ manually added memo value
+    ✓ avoid constructor key return undefined (100ms)
+    ✓ avoid __proto__ key return undefined (100ms)
+    ✓ allow hasOwnProperty as key (101ms)
+
+  nextTick
+    ✓ basics (51ms)
+    ✓ nextTick in the browser @nodeonly (51ms)
+    ✓ extra args
+
+  parallel
+    ✓ parallel (101ms)
+    ✓ parallel empty array
+    ✓ parallel error (100ms)
+    ✓ parallel canceled
+    ✓ parallel no callback
+    ✓ parallel object (350ms)
+    ✓ paralel falsy return values
+    ✓ parallel limit (181ms)
+    ✓ parallel limit empty array
+    ✓ parallel limit error (100ms)
+    ✓ parallel limit no callback
+    ✓ parallel limit object (351ms)
+    ✓ parallel limit canceled
+    ✓ parallel call in another context @nycinvalid @nodeonly
+    ✓ parallel error with reflect
+    ✓ parallel object with reflect all (values and errors) (200ms)
+    ✓ parallel empty object with reflect all
+    ✓ parallel array with reflect all (errors)
+    ✓ parallel empty object with reflect all (values)
+    ✓ parallel does not continue replenishing after error (91ms)
+
+  priorityQueue
+    ✓ priorityQueue
+    ✓ concurrency (201ms)
+    ✓ pushAsync
+    ✓ pause in worker with concurrency (61ms)
+    ✓ kill (41ms)
+    ✓ should call the drain callback if receives an empty push
+    ✓ should not call the drain callback if receives empty push and tasks are still pending
+    ✓ should be iterable
+    ✓ should error when calling unshift
+    ✓ should error when calling unshiftAsync
+    ✓ should error when the callback is called more than once
+    q.workersList():
+      ✓ should be the same length as running()
+      ✓ should contain the items being processed
+    q.saturated(): 
+      ✓ should call the saturated callback if tasks length is concurrency (51ms)
+    q.unsaturated(): 
+      ✓ should have a default buffer property that equals 25% of the concurrenct rate
+      ✓ should allow a user to change the buffer property
+      ✓ should call the unsaturated callback if tasks length is less than concurrency minus buffer (62ms)
+
+  queue
+    ✓ basics (192ms)
+    ✓ default concurrency (252ms)
+    ✓ zero concurrency
+    ✓ error propagation
+    ✓ pushAsync
+    ✓ unshiftAsync
+    ✓ global error handler
+    ✓ changing concurrency (167ms)
+    ✓ push without callback (191ms)
+    ✓ push with non-function
+    ✓ push with arrays
+    ✓ unshift (101ms)
+    ✓ too many callbacks
+    ✓ bulk task (191ms)
+    ✓ idle
+    ✓ pause (41ms)
+    ✓ pause in worker with concurrency (62ms)
+    ✓ start paused (86ms)
+    ✓ kill (40ms)
+    ✓ events
+    ✓ empty
+    ✓ empty and not idle()
+    ✓ saturated
+    ✓ started
+    ✓ remove
+    ✓ should be iterable
+    ✓ should error when re-assigning event methods
+    q.saturated(): 
+      ✓ should call the saturated callback if tasks length is concurrency (51ms)
+    q.unsaturated(): 
+      ✓ should have a default buffer property that equals 25% of the concurrenct rate
+      ✓ should allow a user to change the buffer property
+      ✓ should call the unsaturated callback if tasks length is less than concurrency minus buffer (51ms)
+    workersList
+      ✓ should be the same length as running()
+      ✓ should contain the items being processed
+
+  race
+    ✓ should call each function in parallel and callback with first result
+    ✓ should callback with the first error (41ms)
+    ✓ should callback when task is empty
+    ✓ should callback in error the task arg is not an Array
+
+  reduce
+    ✓ reduce
+    ✓ reduce async with non-reference memo (153ms)
+    ✓ reduce error (51ms)
+    ✓ reduce canceled
+    ✓ inject alias
+    ✓ foldl alias
+    ✓ reduceRight
+    ✓ reduceRight canceled
+    ✓ foldr alias
+
+  retry
+    ✓ retry when attempt succeeds
+    ✓ retry when all attempts fail
+    ✓ retry fails with invalid arguments
+    ✓ retry with interval when all attempts fail (101ms)
+    ✓ retry with custom interval when all attempts fail (302ms)
+    ✓ should not require a callback
+    ✓ should not require a callback and use the default times (101ms)
+    ✓ should be cancelable
+    ✓ retry does not precompute the intervals (#1226) (301ms)
+    ✓ retry passes all resolve arguments to callback
+    ✓ retry calls fn immediately and will call callback if successful
+    ✓ retry when all attempts fail and error continue test returns true
+    ✓ retry when some attempts fail and error test returns false at some invokation
+    ✓ retry with interval when some attempts fail and error test returns false at some invokation (101ms)
+    ✓ retry when first attempt succeeds and error test should not be called
+
+  retryable
+    ✓ basics
+    ✓ success
+    ✓ basics with error test function
+    ✓ should work as an embedded task
+    ✓ should work as an embedded task with interval (82ms)
+    ✓ should be cancelable
+
+  seq
+    ✓ seq (167ms)
+    ✓ seq error (66ms)
+    ✓ seq canceled
+    ✓ seq binding (67ms)
+    ✓ seq without callback (66ms)
+
+  series
+    ✓ series (92ms)
+    ✓ with reflect (92ms)
+    ✓ empty array
+    ✓ error (101ms)
+    ✓ canceled
+    ✓ error with reflect
+    ✓ no callback
+    ✓ object (527ms)
+    ✓ call in another context @nycinvalid @nodeonly
+    ✓ falsy return values
+
+  setImmediate
+    ✓ basics
+    ✓ extra args
+
+  some
+    ✓ some true
+    ✓ some false
+    ✓ some early return
+    ✓ some error
+    ✓ some canceled
+    ✓ some no callback
+    ✓ someLimit true
+    ✓ someLimit false
+    ✓ someLimit canceled (51ms)
+    ✓ someSeries canceled (50ms)
+    ✓ someLimit short-circuit
+    ✓ someSeries doesn't cause stack overflow (#1293)
+    ✓ someLimit doesn't cause stack overflow (#1293)
+    ✓ any alias
+    ✓ anyLimit alias
+    ✓ anySeries alias
+
+  sortBy
+    ✓ sortBy
+    ✓ sortBy inverted
+    ✓ sortBy error
+    ✓ sortBy canceled
+
+  timeout
+    ✓ timeout with series (77ms)
+    ✓ timeout with series and info (77ms)
+    ✓ timeout with parallel
+    ✓ timeout with multiple calls (#1418)
+
+  times
+    ✓ times
+    ✓ times 3
+    ✓ times 0
+    ✓ times error
+    ✓ times canceled
+    ✓ timesSeries
+    ✓ timesSeries error
+    ✓ timesSeries canceled
+    ✓ timesLimit
+    ✓ timesLimit canceled
+
+  transform
+    ✓ transform implictly determines memo if not provided
+    ✓ transform async with object memo
+    ✓ transform iterating object
+    ✓ transform error
+    ✓ transform canceled
+    ✓ transform with two arguments
+
+  tryEach
+    ✓ no callback
+    ✓ empty
+    ✓ one task, multiple results
+    ✓ one task
+    ✓ two tasks, one failing
+    ✓ two tasks, both failing
+    ✓ two tasks, non failing
+    ✓ canceled
+
+  until
+    ✓ until
+    ✓ until canceling
+    ✓ doUntil
+    ✓ doUntil callback params
+    ✓ doUntil canceling
+
+  waterfall
+    ✓ basics
+    ✓ empty array
+    ✓ non-array
+    ✓ no callback
+    ✓ async
+    ✓ error
+    ✓ canceled
+    ✓ multiple callback calls
+    ✓ multiple callback calls (trickier) @nodeonly
+    ✓ call in another context @nycinvalid @nodeonly
+    ✓ should not use unnecessary deferrals
+
+  whilst
+    ✓ whilst
+    ✓ errors
+    ✓ errors (iteratee)
+    ✓ whilst optional callback
+    ✓ whilst canceling
+    ✓ should not error when test is false on first iteration
+    ✓ doWhilst
+    ✓ doWhilst callback params
+    ✓ doWhilst - error
+    ✓ doWhilst canceling
+
+
+  690 passing (16s)
+
+
+══════ STDERR ══════
+(node:1128) TimeoutNaNWarning: NaN is not a number.
+Timeout duration was set to 1.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1128) TimeoutNegativeWarning: -25 is a negative number.
+Timeout duration was set to 1.

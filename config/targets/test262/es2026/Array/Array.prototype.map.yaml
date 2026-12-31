@@ -1,0 +1,8 @@
+name: Array.prototype.map
+deleteStmt: delete Array.prototype.map;
+testPattern: test/built-ins/Array/prototype/map/*.js
+sources:
+  core-js: core-js/actual/array/map
+  es-shims: es5-shim
+  minipoly: ./polyfill/minipoly/Array.prototype.map.js
+  minipoly-opt: ./polyfill/minipoly-opt/Array.prototype.map.js

@@ -1,0 +1,8 @@
+name: String.prototype.trim
+deleteStmt: delete String.prototype.trim;
+testPattern: test/built-ins/String/prototype/trim/*.js
+sources:
+  core-js: core-js/actual/string/trim
+  es-shims: es5-shim
+  minipoly: ./polyfill/minipoly/String.prototype.trim.js
+  minipoly-opt: ./polyfill/minipoly-opt/String.prototype.trim.js

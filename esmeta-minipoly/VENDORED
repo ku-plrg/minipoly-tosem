@@ -1,0 +1,4 @@
+source:  https://github.com/ku-plrg/minipoly-ext
+commit:  97595b81869f56812a0ee2501062b480546d7a62
+subject: Faster M_Get, drop rule 024
+date:    2026-12-31T07:28:41Z

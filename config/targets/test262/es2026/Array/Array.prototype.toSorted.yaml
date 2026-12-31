@@ -1,0 +1,8 @@
+name: Array.prototype.toSorted
+deleteStmt: delete Array.prototype.toSorted;
+testPattern: test/built-ins/Array/prototype/toSorted/*.js
+sources:
+  core-js: core-js/actual/array/to-sorted
+  es-shims: require("array.prototype.tosorted").shim();
+  minipoly: ./polyfill/minipoly/Array.prototype.toSorted.js
+  minipoly-opt: ./polyfill/minipoly-opt/Array.prototype.toSorted.js

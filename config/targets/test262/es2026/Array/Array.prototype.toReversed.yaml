@@ -1,0 +1,8 @@
+name: Array.prototype.toReversed
+deleteStmt: delete Array.prototype.toReversed;
+testPattern: test/built-ins/Array/prototype/toReversed/*.js
+sources:
+  core-js: core-js/actual/array/to-reversed
+  es-shims: Array.prototype.toReversed = require("array.prototype.toreversed").shim();
+  minipoly: ./polyfill/minipoly/Array.prototype.toReversed.js
+  minipoly-opt: ./polyfill/minipoly-opt/Array.prototype.toReversed.js

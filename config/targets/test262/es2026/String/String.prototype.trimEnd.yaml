@@ -1,0 +1,8 @@
+name: String.prototype.trimEnd
+deleteStmt: delete String.prototype.trimEnd;
+testPattern: test/built-ins/String/prototype/trimEnd/*.js
+sources:
+  core-js: core-js/actual/string/trim-end
+  es-shims: String.prototype.trimEnd = require("string.prototype.trimend").shim();
+  minipoly: ./polyfill/minipoly/String.prototype.trimEnd.js
+  minipoly-opt: ./polyfill/minipoly-opt/String.prototype.trimEnd.js

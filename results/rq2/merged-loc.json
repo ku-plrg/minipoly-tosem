@@ -1,0 +1,170 @@
+{
+  "Array": {
+    "core-js": {
+      "loc": 4066,
+      "autoLoc": 0,
+      "manualLoc": 0
+    },
+    "es-shims": {
+      "loc": 10877,
+      "autoLoc": 0,
+      "manualLoc": 0
+    },
+    "minipoly": {
+      "loc": 3809,
+      "autoLoc": 3225,
+      "manualLoc": 584
+    },
+    "minipoly-opt": {
+      "loc": 3842,
+      "autoLoc": 3201,
+      "manualLoc": 641
+    }
+  },
+  "String": {
+    "core-js": {
+      "loc": 2216,
+      "autoLoc": 0,
+      "manualLoc": 0
+    },
+    "es-shims": {
+      "loc": 8163,
+      "autoLoc": 0,
+      "manualLoc": 0
+    },
+    "minipoly": {
+      "loc": 1465,
+      "autoLoc": 1037,
+      "manualLoc": 428
+    },
+    "minipoly-opt": {
+      "loc": 1451,
+      "autoLoc": 1011,
+      "manualLoc": 440
+    }
+  },
+  "Iterator": {
+    "core-js": {
+      "loc": 3468,
+      "autoLoc": 0,
+      "manualLoc": 0
+    },
+    "es-shims": {
+      "loc": 6224,
+      "autoLoc": 0,
+      "manualLoc": 0
+    },
+    "minipoly": {
+      "loc": 2685,
+      "autoLoc": 2196,
+      "manualLoc": 489
+    },
+    "minipoly-opt": {
+      "loc": 2699,
+      "autoLoc": 2178,
+      "manualLoc": 521
+    }
+  },
+  "Set": {
+    "core-js": {
+      "loc": 2313,
+      "autoLoc": 0,
+      "manualLoc": 0
+    },
+    "es-shims": {
+      "loc": 5880,
+      "autoLoc": 0,
+      "manualLoc": 0
+    },
+    "minipoly": {
+      "loc": 2359,
+      "autoLoc": 1928,
+      "manualLoc": 431
+    },
+    "minipoly-opt": {
+      "loc": 2405,
+      "autoLoc": 1829,
+      "manualLoc": 576
+    }
+  },
+  "Map": {
+    "core-js": {
+      "loc": 1986,
+      "autoLoc": 0,
+      "manualLoc": 0
+    },
+    "es-shims": {
+      "loc": 3163,
+      "autoLoc": 0,
+      "manualLoc": 0
+    },
+    "minipoly": {
+      "loc": 2195,
+      "autoLoc": 1780,
+      "manualLoc": 415
+    },
+    "minipoly-opt": {
+      "loc": 2280,
+      "autoLoc": 1716,
+      "manualLoc": 564
+    }
+  },
+  "WeakMap": {
+    "core-js": {
+      "loc": 2034,
+      "autoLoc": 0,
+      "manualLoc": 0
+    },
+    "es-shims": null,
+    "minipoly": {
+      "loc": 1560,
+      "autoLoc": 1203,
+      "manualLoc": 357
+    },
+    "minipoly-opt": {
+      "loc": 1628,
+      "autoLoc": 1162,
+      "manualLoc": 466
+    }
+  },
+  "WeakSet": {
+    "core-js": {
+      "loc": 1882,
+      "autoLoc": 0,
+      "manualLoc": 0
+    },
+    "es-shims": null,
+    "minipoly": {
+      "loc": 1435,
+      "autoLoc": 1067,
+      "manualLoc": 368
+    },
+    "minipoly-opt": {
+      "loc": 1495,
+      "autoLoc": 1038,
+      "manualLoc": 457
+    }
+  },
+  "Promise": {
+    "core-js": {
+      "loc": 2518,
+      "autoLoc": 0,
+      "manualLoc": 0
+    },
+    "es-shims": {
+      "loc": 8031,
+      "autoLoc": 0,
+      "manualLoc": 0
+    },
+    "minipoly": {
+      "loc": 2305,
+      "autoLoc": 1928,
+      "manualLoc": 377
+    },
+    "minipoly-opt": {
+      "loc": 2319,
+      "autoLoc": 1910,
+      "manualLoc": 409
+    }
+  }
+}

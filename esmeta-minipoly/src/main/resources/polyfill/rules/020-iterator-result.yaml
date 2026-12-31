@@ -1,0 +1,7 @@
+name: "Iterator Result Object"
+pattern: |
+  1. Let {{ obj : var }} be OrdinaryObjectCreate({{ proto : expr }}).
+  1. Perform ! CreateDataPropertyOrThrow({{ obj }}, *"value"*, {{ value : expr }}).
+  1. Perform ! CreateDataPropertyOrThrow({{ obj }}, *"done"*, {{ done : expr }}).
+replace: |
+  1. Let {{ obj }} be IN__IteratorResult({{ proto }}, {{ value }}, {{ done }}).

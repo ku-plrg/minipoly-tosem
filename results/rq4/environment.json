@@ -1,0 +1,124 @@
+{
+  "date": "2026-12-31T08:18:26.136Z",
+  "hardware": {
+    "cpu": "AMD Ryzen 9 7950X 16-Core Processor",
+    "sockets": 1,
+    "coresPerSocket": 16,
+    "logicalCpus": 32,
+    "cpusAvailableToContainer": 32,
+    "memoryGiB": 125,
+    "architecture": "x86_64"
+  },
+  "host": {
+    "os": "Ubuntu 22.04.4 LTS",
+    "kernel": "5.15.0-186-generic",
+    "docker": "28.3.1",
+    "imageId": "sha256:62e36d308f64448b3e3e20b172bd2155ab787fbe4ea9ba3010c4d5a61a827b88",
+    "loadAverageAtStart": [
+      4.37,
+      3.3,
+      2.24
+    ]
+  },
+  "software": {
+    "containerOs": "Debian GNU/Linux 12 (bookworm)",
+    "node": "v26.15.1",
+    "v8": "14.6.202.34-node.59",
+    "java": "openjdk version \"17.0.21.1\" 2026-11-17",
+    "test262Harness": "10.0.0",
+    "webpack": "5.104.0"
+  },
+  "presets": {
+    "ES2026": {
+      "ecma262": "es2026",
+      "ecma262ArtifactCommit": "138ce73b8f14daa78706e3d84b68e6fe2c8b5e46",
+      "test262Commit": "5c8206929d81b2d3d727ca6aac56c18358c8d790",
+      "coreJs": "3.47.0"
+    },
+    "PROPOSALS": {
+      "ecma262": "es2026-proposals",
+      "ecma262ArtifactCommit": "9bc2d58422c938ade0b53e77de63a4e024ddc376",
+      "test262Commit": "b0f0d0972a66d8d35665c16edba725889faef15b",
+      "coreJs": "3.52.0"
+    }
+  },
+  "esShims": {
+    "array-includes": "3.1.9",
+    "array.isarray": "1.0.0",
+    "array.prototype.at": "1.1.3",
+    "array.prototype.entries": "1.1.3",
+    "array.prototype.findlast": "1.2.5",
+    "array.prototype.findlastindex": "1.2.6",
+    "array.prototype.flat": "1.3.3",
+    "array.prototype.flatmap": "1.3.3",
+    "array.prototype.keys": "1.1.3",
+    "array.prototype.reduce": "1.0.8",
+    "array.prototype.reduceright": "1.0.8",
+    "array.prototype.toreversed": "1.1.2",
+    "array.prototype.tosorted": "1.1.4",
+    "array.prototype.tospliced": "1.1.5",
+    "array.prototype.values": "1.1.3",
+    "array.prototype.with": "1.1.6",
+    "es-iterator-helpers": "1.4.0",
+    "es-map": "2.0.1",
+    "es-set": "2.0.1",
+    "es5-shim": "4.6.7",
+    "es6-shim": "0.35.8",
+    "map.prototype.getorinsert": "1.0.1",
+    "map.prototype.getorinsertcomputed": "1.0.1",
+    "promise.allkeyed": "1.0.1",
+    "promise.allsettled": "1.0.7",
+    "promise.allsettledkeyed": "1.0.1",
+    "promise.any": "2.0.6",
+    "promise.prototype.finally": "3.1.8",
+    "promise.try": "2.0.1",
+    "promise.withresolvers": "1.0.4",
+    "set.prototype.difference": "1.1.7",
+    "set.prototype.intersection": "1.1.8",
+    "set.prototype.isdisjointfrom": "1.1.5",
+    "set.prototype.issubsetof": "1.1.4",
+    "set.prototype.issupersetof": "1.1.3",
+    "set.prototype.symmetricdifference": "1.1.3",
+    "set.prototype.union": "1.1.3",
+    "string.fromcodepoint": "1.0.3",
+    "string.prototype.at": "1.0.6",
+    "string.prototype.iswellformed": "1.0.2",
+    "string.prototype.padend": "3.1.6",
+    "string.prototype.padstart": "3.1.7",
+    "string.prototype.replaceall": "1.0.11",
+    "string.prototype.towellformed": "1.0.2",
+    "string.prototype.trimend": "1.0.9",
+    "string.prototype.trimstart": "1.0.8",
+    "string.raw": "1.0.6"
+  },
+  "rq5Libraries": {
+    "lodash": {
+      "version": "4.17.21",
+      "commit": "f299b52f39486275a9e6483b60a410e06520c538"
+    },
+    "underscore": {
+      "version": "1.13.7",
+      "commit": "d2e7e613a597bec6b16c946e42c91950dcc1a215"
+    },
+    "ramda": {
+      "version": "0.30.1",
+      "commit": "980b3bf7712adb8ad8b5d9b2c6aca525cb3cf143"
+    },
+    "axios": {
+      "version": "1.7.9",
+      "commit": "b2cb45d5a533a5465c99559b16987e4d5fc08cbc"
+    },
+    "async": {
+      "version": "3.2.5",
+      "commit": "87e94e658f24030f9104626e00456a5a0c1f9566"
+    },
+    "express": {
+      "version": "4.21.2",
+      "commit": "1faf228935aa0a13111f92c28ee795be64ce3f0f"
+    },
+    "ws": {
+      "version": "8.18.0",
+      "commit": "976c53c4065c49ede73bfba824caf5a6e0f290cb"
+    }
+  }
+}

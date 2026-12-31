@@ -1,0 +1,8 @@
+name: String.fromCodePoint
+deleteStmt: delete String.fromCodePoint;
+testPattern: test/built-ins/String/fromCodePoint/*.js
+sources:
+  core-js: core-js/actual/string/from-code-point
+  es-shims: require("string.fromcodepoint").shim();
+  minipoly: ./polyfill/minipoly/String.fromCodePoint.js
+  minipoly-opt: ./polyfill/minipoly-opt/String.fromCodePoint.js

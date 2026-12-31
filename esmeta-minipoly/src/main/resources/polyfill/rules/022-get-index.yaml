@@ -1,0 +1,9 @@
+name: "Get by Index"
+# The key is kept: the specification may use it again after the Get (e.g.,
+# CreateDataPropertyOrThrow(A, Pk, …) in Array.from).
+pattern: |
+  1. Let {{ key : var }} be ! ToString({{ n : expr }}).
+  1. Let {{ value : var }} be ? Get({{ obj : expr }}, {{ key }}).
+replace: |
+  1. Let {{ key }} be ! ToString({{ n }}).
+  1. Let {{ value }} be ? IN__GetIndex({{ obj }}, {{ n }}).

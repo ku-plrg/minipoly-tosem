@@ -1,0 +1,8 @@
+name: Array.prototype.values
+deleteStmt: delete Array.prototype.values;
+testPattern: test/built-ins/Array/prototype/values/*.js
+sources:
+  core-js: core-js/actual/array/values
+  es-shims: require("array.prototype.values").shim();
+  minipoly: ./polyfill/minipoly/Array.prototype.values.js
+  minipoly-opt: ./polyfill/minipoly-opt/Array.prototype.values.js

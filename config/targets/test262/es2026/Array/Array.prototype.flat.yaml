@@ -1,0 +1,8 @@
+name: Array.prototype.flat
+deleteStmt: delete Array.prototype.flat;
+testPattern: test/built-ins/Array/prototype/flat/*.js
+sources:
+  core-js: core-js/actual/array/flat
+  es-shims: Array.prototype.flat = require("array.prototype.flat").shim();
+  minipoly: ./polyfill/minipoly/Array.prototype.flat.js
+  minipoly-opt: ./polyfill/minipoly-opt/Array.prototype.flat.js

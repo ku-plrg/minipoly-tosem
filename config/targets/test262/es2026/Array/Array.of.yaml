@@ -1,0 +1,7 @@
+name: Array.of
+deleteStmt: delete Array.of;
+testPattern: test/built-ins/Array/of/*.js
+sources:
+  core-js: core-js/actual/array/of
+  minipoly: ./polyfill/minipoly/Array.of.js
+  minipoly-opt: ./polyfill/minipoly-opt/Array.of.js

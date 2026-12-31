@@ -1,0 +1,7 @@
+name: "String.prototype[Symbol.iterator]"
+deleteStmt: "delete String.prototype[Symbol.iterator];"
+testPattern: test/built-ins/String/prototype/Symbol.iterator/*.js
+sources:
+  core-js: core-js/actual/string/iterator
+  minipoly: "./polyfill/minipoly/String.prototype[%Symbol.iterator%].js"
+  minipoly-opt: "./polyfill/minipoly-opt/String.prototype[%Symbol.iterator%].js"

@@ -1,0 +1,71 @@
+# RQ5 library configurations (the seven libraries in Table tab:rq5).
+# testCmd: bare test command — the runner injects polyfills via NODE_OPTIONS --require
+# parser: qunit | mocha | jest | tap | vitest
+# build: optional build step run during setup (before testCmd)
+# tag: git branch/tag for shallow clone; omit to clone default branch
+
+- name: lodash
+  repo: https://github.com/lodash/lodash.git
+  tag: "4.17.21"
+  version: "4.17.21"
+  expectedTests: 6794
+  build: "npm run build"
+  testCmd: "node test/test && node test/test-fp"
+  parser: qunit
+
+- name: underscore
+  repo: https://github.com/jashkenas/underscore.git
+  tag: "1.13.7"
+  version: "1.13.7"
+  expectedTests: 208
+  testCmd: "npm test"
+  parser: qunit
+
+- name: ramda
+  repo: https://github.com/ramda/ramda.git
+  tag: "v0.30.1"
+  version: "0.30.1"
+  expectedTests: 1192
+  testCmd: "cross-env BABEL_ENV=cjs mocha --require @babel/register --reporter spec"
+  parser: mocha
+
+- name: axios
+  repo: https://github.com/axios/axios.git
+  tag: "v1.7.9"
+  version: "1.7.9"
+  expectedTests: 195
+  # The paper reports the 195 official Node.js unit tests. `npm test` also
+  # launches the browser-only Karma suite, which requires Chrome and is not
+  # part of the reported count.
+  testCmd: "npm run test:mocha"
+  parser: mocha
+
+- name: async
+  repo: https://github.com/caolan/async.git
+  tag: "v3.2.5"
+  version: "3.2.5"
+  expectedTests: 690
+  # No package.json in cloned dir; invoke mocha directly with opts from test/mocha.opts
+  # mocha.opts: --require babel-register --require test/support/setup --ui bdd
+  testCmd: "./node_modules/.bin/mocha --opts test/mocha.opts test/*.js"
+  parser: mocha
+
+- name: express
+  repo: https://github.com/expressjs/express.git
+  tag: "4.21.2"
+  version: "4.21.2"
+  expectedTests: 1288
+  testCmd: "mocha --require test/support/env --reporter spec --bail --check-leaks test/ test/acceptance/"
+  parser: mocha
+
+- name: ws
+  repo: https://github.com/websockets/ws.git
+  tag: "8.18.0"
+  version: "8.18.0"
+  # 428 tests, minus one that cannot pass on Node.js >= 26.5.1: the HTTP server
+  # itself rejects the request before ws sees it. Upstream skips it there too
+  # (websockets/ws commit 2eb3be0). The WebSocket client test of the same name
+  # still runs.
+  expectedTests: 427
+  testCmd: "npm test -- --grep 'WebSocketServer .*fails if the Upgrade header field value cannot be read' --invert"
+  parser: mocha

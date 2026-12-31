@@ -1,0 +1,8 @@
+name: String.prototype.codePointAt
+deleteStmt: delete String.prototype.codePointAt;
+testPattern: test/built-ins/String/prototype/codePointAt/*.js
+sources:
+  core-js: core-js/actual/string/code-point-at
+  es-shims: es6-shim
+  minipoly: ./polyfill/minipoly/String.prototype.codePointAt.js
+  minipoly-opt: ./polyfill/minipoly-opt/String.prototype.codePointAt.js

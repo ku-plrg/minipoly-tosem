@@ -1,0 +1,8 @@
+name: Array.prototype.at
+deleteStmt: delete Array.prototype.at;
+testPattern: test/built-ins/Array/prototype/at/*.js
+sources:
+  core-js: core-js/actual/array/at
+  es-shims: Array.prototype.at = require("array.prototype.at").shim();
+  minipoly: ./polyfill/minipoly/Array.prototype.at.js
+  minipoly-opt: ./polyfill/minipoly-opt/Array.prototype.at.js

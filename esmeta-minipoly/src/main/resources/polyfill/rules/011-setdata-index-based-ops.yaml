@@ -1,0 +1,15 @@
+name: "Where SetDataIndex"
+pattern: "1. Let {{ index : var }} be SetDataIndex({{ base : ref }}, {{ elem : var }})."
+where:
+  - isSetData(base)
+  - { isSetData: "_ (.[[SetData]] | .[[WeakSetData]]) .copy*" }
+subrules:
+  - name: "Where SetDataIndex >> SetData Remove"
+    pattern: "1. Set {{ base }}[{{ index }}] to ~empty~."
+    replace: "1. Perform IN__SetDataRemove({{ base }}, {{ index }})."
+  - name: "Where SetDataIndex >> found"
+    pattern: "{{ index }} is not ~not-found~"
+    replace: "{{ index }} is not *undefined*"
+  - name: "Where SetDataIndex >> not found"
+    pattern: "{{ index }} is ~not-found~"
+    replace: "{{ index }} is *undefined*"

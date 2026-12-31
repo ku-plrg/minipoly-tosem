@@ -1,0 +1,7673 @@
+{
+  "implementations": [
+    "native",
+    "core-js",
+    "es-shims",
+    "minipoly",
+    "minipoly-opt"
+  ],
+  "targets": [
+    {
+      "name": "Array.from",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 90,
+            "total": 90,
+            "percentage": 100,
+            "description": "100.00% (90/90)"
+          },
+          "speedMs": 657,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 21.65,
+          "correctness": {
+            "passed": 84,
+            "total": 90,
+            "percentage": 93.33,
+            "description": "93.33% (84/90)"
+          },
+          "speedMs": 683,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": null,
+          "correctness": {
+            "passed": 0,
+            "total": 0,
+            "percentage": null,
+            "description": "-"
+          },
+          "speedMs": null,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 9.3,
+          "correctness": {
+            "passed": 90,
+            "total": 90,
+            "percentage": 100,
+            "description": "100.00% (90/90)"
+          },
+          "speedMs": 642,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 9.39,
+          "correctness": {
+            "passed": 90,
+            "total": 90,
+            "percentage": 100,
+            "description": "100.00% (90/90)"
+          },
+          "speedMs": 655,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Array.fromAsync",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 186,
+            "total": 186,
+            "percentage": 100,
+            "description": "100.00% (186/186)"
+          },
+          "speedMs": 1068,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 36.86,
+          "correctness": {
+            "passed": 160,
+            "total": 186,
+            "percentage": 86.02,
+            "description": "86.02% (160/186)"
+          },
+          "speedMs": 11341,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": null,
+          "correctness": {
+            "passed": 0,
+            "total": 0,
+            "percentage": null,
+            "description": "-"
+          },
+          "speedMs": null,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 32.59,
+          "correctness": {
+            "passed": 186,
+            "total": 186,
+            "percentage": 100,
+            "description": "100.00% (186/186)"
+          },
+          "speedMs": 1144,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 33.2,
+          "correctness": {
+            "passed": 186,
+            "total": 186,
+            "percentage": 100,
+            "description": "100.00% (186/186)"
+          },
+          "speedMs": 1159,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Array.isArray",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 58,
+            "total": 58,
+            "percentage": 100,
+            "description": "100.00% (58/58)"
+          },
+          "speedMs": 516,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 13.05,
+          "correctness": {
+            "passed": 56,
+            "total": 58,
+            "percentage": 96.55,
+            "description": "96.55% (56/58)"
+          },
+          "speedMs": 529,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 19.22,
+          "correctness": {
+            "passed": 56,
+            "total": 58,
+            "percentage": 96.55,
+            "description": "96.55% (56/58)"
+          },
+          "speedMs": 525,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 0.59,
+          "correctness": {
+            "passed": 58,
+            "total": 58,
+            "percentage": 100,
+            "description": "100.00% (58/58)"
+          },
+          "speedMs": 509,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 0.59,
+          "correctness": {
+            "passed": 58,
+            "total": 58,
+            "percentage": 100,
+            "description": "100.00% (58/58)"
+          },
+          "speedMs": 517,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Array.of",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 32,
+            "total": 32,
+            "percentage": 100,
+            "description": "100.00% (32/32)"
+          },
+          "speedMs": 407,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 14.26,
+          "correctness": {
+            "passed": 30,
+            "total": 32,
+            "percentage": 93.75,
+            "description": "93.75% (30/32)"
+          },
+          "speedMs": 414,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": null,
+          "correctness": {
+            "passed": 0,
+            "total": 0,
+            "percentage": null,
+            "description": "-"
+          },
+          "speedMs": null,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 3.57,
+          "correctness": {
+            "passed": 32,
+            "total": 32,
+            "percentage": 100,
+            "description": "100.00% (32/32)"
+          },
+          "speedMs": 407,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 3.57,
+          "correctness": {
+            "passed": 32,
+            "total": 32,
+            "percentage": 100,
+            "description": "100.00% (32/32)"
+          },
+          "speedMs": 409,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Array.prototype.at",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 26,
+            "total": 26,
+            "percentage": 100,
+            "description": "100.00% (26/26)"
+          },
+          "speedMs": 389,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 14.71,
+          "correctness": {
+            "passed": 26,
+            "total": 26,
+            "percentage": 100,
+            "description": "100.00% (26/26)"
+          },
+          "speedMs": 393,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 37.86,
+          "correctness": {
+            "passed": 26,
+            "total": 26,
+            "percentage": 100,
+            "description": "100.00% (26/26)"
+          },
+          "speedMs": 429,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 3.91,
+          "correctness": {
+            "passed": 26,
+            "total": 26,
+            "percentage": 100,
+            "description": "100.00% (26/26)"
+          },
+          "speedMs": 384,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 3.95,
+          "correctness": {
+            "passed": 26,
+            "total": 26,
+            "percentage": 100,
+            "description": "100.00% (26/26)"
+          },
+          "speedMs": 388,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Array.prototype.copyWithin",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 78,
+            "total": 78,
+            "percentage": 100,
+            "description": "100.00% (78/78)"
+          },
+          "speedMs": 597,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 15.11,
+          "correctness": {
+            "passed": 76,
+            "total": 78,
+            "percentage": 97.44,
+            "description": "97.44% (76/78)"
+          },
+          "speedMs": 589,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 54.79,
+          "correctness": {
+            "passed": 76,
+            "total": 78,
+            "percentage": 97.44,
+            "description": "97.44% (76/78)"
+          },
+          "speedMs": 706,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 5.96,
+          "correctness": {
+            "passed": 78,
+            "total": 78,
+            "percentage": 100,
+            "description": "100.00% (78/78)"
+          },
+          "speedMs": 588,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 6,
+          "correctness": {
+            "passed": 78,
+            "total": 78,
+            "percentage": 100,
+            "description": "100.00% (78/78)"
+          },
+          "speedMs": 607,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Array.prototype.entries",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 24,
+            "total": 24,
+            "percentage": 100,
+            "description": "100.00% (24/24)"
+          },
+          "speedMs": 376,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 19.33,
+          "correctness": {
+            "passed": 20,
+            "total": 24,
+            "percentage": 83.33,
+            "description": "83.33% (20/24)"
+          },
+          "speedMs": 372,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 60.14,
+          "correctness": {
+            "passed": 12,
+            "total": 24,
+            "percentage": 50,
+            "description": "50.00% (12/24)"
+          },
+          "speedMs": 409,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 9.82,
+          "correctness": {
+            "passed": 22,
+            "total": 24,
+            "percentage": 91.67,
+            "description": "91.67% (22/24)"
+          },
+          "speedMs": 382,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 9.6,
+          "correctness": {
+            "passed": 22,
+            "total": 24,
+            "percentage": 91.67,
+            "description": "91.67% (22/24)"
+          },
+          "speedMs": 382,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Array.prototype.every",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 433,
+            "total": 433,
+            "percentage": 100,
+            "description": "100.00% (433/433)"
+          },
+          "speedMs": 2053,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 15.64,
+          "correctness": {
+            "passed": 431,
+            "total": 433,
+            "percentage": 99.54,
+            "description": "99.54% (431/433)"
+          },
+          "speedMs": 2067,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 25.84,
+          "correctness": {
+            "passed": 419,
+            "total": 433,
+            "percentage": 96.77,
+            "description": "96.77% (419/433)"
+          },
+          "speedMs": 2325,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 4.37,
+          "correctness": {
+            "passed": 433,
+            "total": 433,
+            "percentage": 100,
+            "description": "100.00% (433/433)"
+          },
+          "speedMs": 2014,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 4.42,
+          "correctness": {
+            "passed": 433,
+            "total": 433,
+            "percentage": 100,
+            "description": "100.00% (433/433)"
+          },
+          "speedMs": 2108,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Array.prototype.fill",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 44,
+            "total": 44,
+            "percentage": 100,
+            "description": "100.00% (44/44)"
+          },
+          "speedMs": 461,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 14.84,
+          "correctness": {
+            "passed": 42,
+            "total": 44,
+            "percentage": 95.45,
+            "description": "95.45% (42/44)"
+          },
+          "speedMs": 464,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 54.77,
+          "correctness": {
+            "passed": 42,
+            "total": 44,
+            "percentage": 95.45,
+            "description": "95.45% (42/44)"
+          },
+          "speedMs": 537,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 5.14,
+          "correctness": {
+            "passed": 44,
+            "total": 44,
+            "percentage": 100,
+            "description": "100.00% (44/44)"
+          },
+          "speedMs": 466,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 5.18,
+          "correctness": {
+            "passed": 44,
+            "total": 44,
+            "percentage": 100,
+            "description": "100.00% (44/44)"
+          },
+          "speedMs": 476,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Array.prototype.filter",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 480,
+            "total": 480,
+            "percentage": 100,
+            "description": "100.00% (480/480)"
+          },
+          "speedMs": 2245,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 15.71,
+          "correctness": {
+            "passed": 462,
+            "total": 480,
+            "percentage": 96.25,
+            "description": "96.25% (462/480)"
+          },
+          "speedMs": 2339,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 25.84,
+          "correctness": {
+            "passed": 440,
+            "total": 480,
+            "percentage": 91.67,
+            "description": "91.67% (440/480)"
+          },
+          "speedMs": 2523,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 5.91,
+          "correctness": {
+            "passed": 480,
+            "total": 480,
+            "percentage": 100,
+            "description": "100.00% (480/480)"
+          },
+          "speedMs": 2256,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 5.96,
+          "correctness": {
+            "passed": 480,
+            "total": 480,
+            "percentage": 100,
+            "description": "100.00% (480/480)"
+          },
+          "speedMs": 2221,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Array.prototype.find",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 44,
+            "total": 44,
+            "percentage": 100,
+            "description": "100.00% (44/44)"
+          },
+          "speedMs": 476,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 17.12,
+          "correctness": {
+            "passed": 42,
+            "total": 44,
+            "percentage": 95.45,
+            "description": "95.45% (42/44)"
+          },
+          "speedMs": 485,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 54.77,
+          "correctness": {
+            "passed": 42,
+            "total": 44,
+            "percentage": 95.45,
+            "description": "95.45% (42/44)"
+          },
+          "speedMs": 524,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 4.3,
+          "correctness": {
+            "passed": 44,
+            "total": 44,
+            "percentage": 100,
+            "description": "100.00% (44/44)"
+          },
+          "speedMs": 473,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 4.34,
+          "correctness": {
+            "passed": 44,
+            "total": 44,
+            "percentage": 100,
+            "description": "100.00% (44/44)"
+          },
+          "speedMs": 455,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Array.prototype.findIndex",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 44,
+            "total": 44,
+            "percentage": 100,
+            "description": "100.00% (44/44)"
+          },
+          "speedMs": 456,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 17.15,
+          "correctness": {
+            "passed": 42,
+            "total": 44,
+            "percentage": 95.45,
+            "description": "95.45% (42/44)"
+          },
+          "speedMs": 465,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 54.78,
+          "correctness": {
+            "passed": 42,
+            "total": 44,
+            "percentage": 95.45,
+            "description": "95.45% (42/44)"
+          },
+          "speedMs": 540,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 4.33,
+          "correctness": {
+            "passed": 44,
+            "total": 44,
+            "percentage": 100,
+            "description": "100.00% (44/44)"
+          },
+          "speedMs": 462,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 4.37,
+          "correctness": {
+            "passed": 44,
+            "total": 44,
+            "percentage": 100,
+            "description": "100.00% (44/44)"
+          },
+          "speedMs": 464,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Array.prototype.findLast",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 46,
+            "total": 46,
+            "percentage": 100,
+            "description": "100.00% (46/46)"
+          },
+          "speedMs": 472,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 15.33,
+          "correctness": {
+            "passed": 44,
+            "total": 46,
+            "percentage": 95.65,
+            "description": "95.65% (44/46)"
+          },
+          "speedMs": 498,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 38.92,
+          "correctness": {
+            "passed": 44,
+            "total": 46,
+            "percentage": 95.65,
+            "description": "95.65% (44/46)"
+          },
+          "speedMs": 542,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 4.32,
+          "correctness": {
+            "passed": 46,
+            "total": 46,
+            "percentage": 100,
+            "description": "100.00% (46/46)"
+          },
+          "speedMs": 474,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 4.36,
+          "correctness": {
+            "passed": 46,
+            "total": 46,
+            "percentage": 100,
+            "description": "100.00% (46/46)"
+          },
+          "speedMs": 483,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Array.prototype.findLastIndex",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 46,
+            "total": 46,
+            "percentage": 100,
+            "description": "100.00% (46/46)"
+          },
+          "speedMs": 464,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 15.36,
+          "correctness": {
+            "passed": 44,
+            "total": 46,
+            "percentage": 95.65,
+            "description": "95.65% (44/46)"
+          },
+          "speedMs": 492,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 38.79,
+          "correctness": {
+            "passed": 44,
+            "total": 46,
+            "percentage": 95.65,
+            "description": "95.65% (44/46)"
+          },
+          "speedMs": 525,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 4.35,
+          "correctness": {
+            "passed": 46,
+            "total": 46,
+            "percentage": 100,
+            "description": "100.00% (46/46)"
+          },
+          "speedMs": 480,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 4.39,
+          "correctness": {
+            "passed": 46,
+            "total": 46,
+            "percentage": 100,
+            "description": "100.00% (46/46)"
+          },
+          "speedMs": 480,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Array.prototype.flat",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 38,
+            "total": 38,
+            "percentage": 100,
+            "description": "100.00% (38/38)"
+          },
+          "speedMs": 437,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 16.93,
+          "correctness": {
+            "passed": 32,
+            "total": 38,
+            "percentage": 84.21,
+            "description": "84.21% (32/38)"
+          },
+          "speedMs": 439,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 49.29,
+          "correctness": {
+            "passed": 36,
+            "total": 38,
+            "percentage": 94.74,
+            "description": "94.74% (36/38)"
+          },
+          "speedMs": 482,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 6.25,
+          "correctness": {
+            "passed": 38,
+            "total": 38,
+            "percentage": 100,
+            "description": "100.00% (38/38)"
+          },
+          "speedMs": 433,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 6.3,
+          "correctness": {
+            "passed": 38,
+            "total": 38,
+            "percentage": 100,
+            "description": "100.00% (38/38)"
+          },
+          "speedMs": 425,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Array.prototype.flatMap",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 47,
+            "total": 47,
+            "percentage": 100,
+            "description": "100.00% (47/47)"
+          },
+          "speedMs": 486,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 16.94,
+          "correctness": {
+            "passed": 39,
+            "total": 47,
+            "percentage": 82.98,
+            "description": "82.98% (39/47)"
+          },
+          "speedMs": 494,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 49.36,
+          "correctness": {
+            "passed": 45,
+            "total": 47,
+            "percentage": 95.74,
+            "description": "95.74% (45/47)"
+          },
+          "speedMs": 545,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 6.27,
+          "correctness": {
+            "passed": 47,
+            "total": 47,
+            "percentage": 100,
+            "description": "100.00% (47/47)"
+          },
+          "speedMs": 473,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 6.32,
+          "correctness": {
+            "passed": 47,
+            "total": 47,
+            "percentage": 100,
+            "description": "100.00% (47/47)"
+          },
+          "speedMs": 489,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Array.prototype.forEach",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 376,
+            "total": 376,
+            "percentage": 100,
+            "description": "100.00% (376/376)"
+          },
+          "speedMs": 1806,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 15.73,
+          "correctness": {
+            "passed": 374,
+            "total": 376,
+            "percentage": 99.47,
+            "description": "99.47% (374/376)"
+          },
+          "speedMs": 1840,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 25.85,
+          "correctness": {
+            "passed": 368,
+            "total": 376,
+            "percentage": 97.87,
+            "description": "97.87% (368/376)"
+          },
+          "speedMs": 2068,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 4.27,
+          "correctness": {
+            "passed": 376,
+            "total": 376,
+            "percentage": 100,
+            "description": "100.00% (376/376)"
+          },
+          "speedMs": 1821,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 4.32,
+          "correctness": {
+            "passed": 376,
+            "total": 376,
+            "percentage": 100,
+            "description": "100.00% (376/376)"
+          },
+          "speedMs": 1852,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Array.prototype.includes",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 60,
+            "total": 60,
+            "percentage": 100,
+            "description": "100.00% (60/60)"
+          },
+          "speedMs": 543,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 14.77,
+          "correctness": {
+            "passed": 58,
+            "total": 60,
+            "percentage": 96.67,
+            "description": "96.67% (58/60)"
+          },
+          "speedMs": 564,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 27.99,
+          "correctness": {
+            "passed": 52,
+            "total": 60,
+            "percentage": 86.67,
+            "description": "86.67% (52/60)"
+          },
+          "speedMs": 579,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 4.69,
+          "correctness": {
+            "passed": 60,
+            "total": 60,
+            "percentage": 100,
+            "description": "100.00% (60/60)"
+          },
+          "speedMs": 543,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 4.73,
+          "correctness": {
+            "passed": 60,
+            "total": 60,
+            "percentage": 100,
+            "description": "100.00% (60/60)"
+          },
+          "speedMs": 530,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Array.prototype.indexOf",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 401,
+            "total": 401,
+            "percentage": 100,
+            "description": "100.00% (401/401)"
+          },
+          "speedMs": 1897,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 13.45,
+          "correctness": {
+            "passed": 399,
+            "total": 401,
+            "percentage": 99.5,
+            "description": "99.50% (399/401)"
+          },
+          "speedMs": 1983,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 25.85,
+          "correctness": {
+            "passed": 379,
+            "total": 401,
+            "percentage": 94.51,
+            "description": "94.51% (379/401)"
+          },
+          "speedMs": 2166,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 4.42,
+          "correctness": {
+            "passed": 401,
+            "total": 401,
+            "percentage": 100,
+            "description": "100.00% (401/401)"
+          },
+          "speedMs": 1926,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 4.46,
+          "correctness": {
+            "passed": 401,
+            "total": 401,
+            "percentage": 100,
+            "description": "100.00% (401/401)"
+          },
+          "speedMs": 1912,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Array.prototype.keys",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 24,
+            "total": 24,
+            "percentage": 100,
+            "description": "100.00% (24/24)"
+          },
+          "speedMs": 377,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 19.33,
+          "correctness": {
+            "passed": 18,
+            "total": 24,
+            "percentage": 75,
+            "description": "75.00% (18/24)"
+          },
+          "speedMs": 400,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 60.1,
+          "correctness": {
+            "passed": 12,
+            "total": 24,
+            "percentage": 50,
+            "description": "50.00% (12/24)"
+          },
+          "speedMs": 422,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 9.8,
+          "correctness": {
+            "passed": 20,
+            "total": 24,
+            "percentage": 83.33,
+            "description": "83.33% (20/24)"
+          },
+          "speedMs": 373,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 9.58,
+          "correctness": {
+            "passed": 20,
+            "total": 24,
+            "percentage": 83.33,
+            "description": "83.33% (20/24)"
+          },
+          "speedMs": 382,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Array.prototype.lastIndexOf",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 395,
+            "total": 395,
+            "percentage": 100,
+            "description": "100.00% (395/395)"
+          },
+          "speedMs": 1881,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 13.77,
+          "correctness": {
+            "passed": 393,
+            "total": 395,
+            "percentage": 99.49,
+            "description": "99.49% (393/395)"
+          },
+          "speedMs": 1936,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 25.85,
+          "correctness": {
+            "passed": 379,
+            "total": 395,
+            "percentage": 95.95,
+            "description": "95.95% (379/395)"
+          },
+          "speedMs": 12041,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 4.46,
+          "correctness": {
+            "passed": 395,
+            "total": 395,
+            "percentage": 100,
+            "description": "100.00% (395/395)"
+          },
+          "speedMs": 1870,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 4.5,
+          "correctness": {
+            "passed": 395,
+            "total": 395,
+            "percentage": 100,
+            "description": "100.00% (395/395)"
+          },
+          "speedMs": 1903,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Array.prototype.map",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 429,
+            "total": 429,
+            "percentage": 100,
+            "description": "100.00% (429/429)"
+          },
+          "speedMs": 2048,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 15.7,
+          "correctness": {
+            "passed": 407,
+            "total": 429,
+            "percentage": 94.87,
+            "description": "94.87% (407/429)"
+          },
+          "speedMs": 2089,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 25.84,
+          "correctness": {
+            "passed": 373,
+            "total": 429,
+            "percentage": 86.95,
+            "description": "86.95% (373/429)"
+          },
+          "speedMs": 2318,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 5.79,
+          "correctness": {
+            "passed": 429,
+            "total": 429,
+            "percentage": 100,
+            "description": "100.00% (429/429)"
+          },
+          "speedMs": 1992,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 5.84,
+          "correctness": {
+            "passed": 429,
+            "total": 429,
+            "percentage": 100,
+            "description": "100.00% (429/429)"
+          },
+          "speedMs": 2046,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Array.prototype.reduce",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 517,
+            "total": 517,
+            "percentage": 100,
+            "description": "100.00% (517/517)"
+          },
+          "speedMs": 2380,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 14.25,
+          "correctness": {
+            "passed": 515,
+            "total": 517,
+            "percentage": 99.61,
+            "description": "99.61% (515/517)"
+          },
+          "speedMs": 2405,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 25.84,
+          "correctness": {
+            "passed": 509,
+            "total": 517,
+            "percentage": 98.45,
+            "description": "98.45% (509/517)"
+          },
+          "speedMs": 2672,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 4.46,
+          "correctness": {
+            "passed": 517,
+            "total": 517,
+            "percentage": 100,
+            "description": "100.00% (517/517)"
+          },
+          "speedMs": 2367,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 4.5,
+          "correctness": {
+            "passed": 517,
+            "total": 517,
+            "percentage": 100,
+            "description": "100.00% (517/517)"
+          },
+          "speedMs": 2365,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Array.prototype.reduceRight",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 517,
+            "total": 517,
+            "percentage": 100,
+            "description": "100.00% (517/517)"
+          },
+          "speedMs": 2379,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 14.29,
+          "correctness": {
+            "passed": 515,
+            "total": 517,
+            "percentage": 99.61,
+            "description": "99.61% (515/517)"
+          },
+          "speedMs": 2429,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 25.85,
+          "correctness": {
+            "passed": 507,
+            "total": 517,
+            "percentage": 98.07,
+            "description": "98.07% (507/517)"
+          },
+          "speedMs": 12558,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 4.49,
+          "correctness": {
+            "passed": 517,
+            "total": 517,
+            "percentage": 100,
+            "description": "100.00% (517/517)"
+          },
+          "speedMs": 2394,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 4.53,
+          "correctness": {
+            "passed": 517,
+            "total": 517,
+            "percentage": 100,
+            "description": "100.00% (517/517)"
+          },
+          "speedMs": 2423,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Array.prototype.some",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 434,
+            "total": 434,
+            "percentage": 100,
+            "description": "100.00% (434/434)"
+          },
+          "speedMs": 1982,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 15.63,
+          "correctness": {
+            "passed": 432,
+            "total": 434,
+            "percentage": 99.54,
+            "description": "99.54% (432/434)"
+          },
+          "speedMs": 2072,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 25.84,
+          "correctness": {
+            "passed": 418,
+            "total": 434,
+            "percentage": 96.31,
+            "description": "96.31% (418/434)"
+          },
+          "speedMs": 2321,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 4.37,
+          "correctness": {
+            "passed": 434,
+            "total": 434,
+            "percentage": 100,
+            "description": "100.00% (434/434)"
+          },
+          "speedMs": 2093,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 4.41,
+          "correctness": {
+            "passed": 434,
+            "total": 434,
+            "percentage": 100,
+            "description": "100.00% (434/434)"
+          },
+          "speedMs": 2043,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Array.prototype.toReversed",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 34,
+            "total": 34,
+            "percentage": 100,
+            "description": "100.00% (34/34)"
+          },
+          "speedMs": 427,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 14.86,
+          "correctness": {
+            "passed": 32,
+            "total": 34,
+            "percentage": 94.12,
+            "description": "94.12% (32/34)"
+          },
+          "speedMs": 428,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 47.12,
+          "correctness": {
+            "passed": 32,
+            "total": 34,
+            "percentage": 94.12,
+            "description": "94.12% (32/34)"
+          },
+          "speedMs": 473,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 4.83,
+          "correctness": {
+            "passed": 34,
+            "total": 34,
+            "percentage": 100,
+            "description": "100.00% (34/34)"
+          },
+          "speedMs": 427,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 4.88,
+          "correctness": {
+            "passed": 34,
+            "total": 34,
+            "percentage": 100,
+            "description": "100.00% (34/34)"
+          },
+          "speedMs": 427,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Array.prototype.toSorted",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 42,
+            "total": 42,
+            "percentage": 100,
+            "description": "100.00% (42/42)"
+          },
+          "speedMs": 461,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 17.64,
+          "correctness": {
+            "passed": 40,
+            "total": 42,
+            "percentage": 95.24,
+            "description": "95.24% (40/42)"
+          },
+          "speedMs": 471,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 52.65,
+          "correctness": {
+            "passed": 40,
+            "total": 42,
+            "percentage": 95.24,
+            "description": "95.24% (40/42)"
+          },
+          "speedMs": 512,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 7.54,
+          "correctness": {
+            "passed": 42,
+            "total": 42,
+            "percentage": 100,
+            "description": "100.00% (42/42)"
+          },
+          "speedMs": 464,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 7.58,
+          "correctness": {
+            "passed": 42,
+            "total": 42,
+            "percentage": 100,
+            "description": "100.00% (42/42)"
+          },
+          "speedMs": 472,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Array.prototype.toSpliced",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 60,
+            "total": 60,
+            "percentage": 100,
+            "description": "100.00% (60/60)"
+          },
+          "speedMs": 524,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 15.12,
+          "correctness": {
+            "passed": 58,
+            "total": 60,
+            "percentage": 96.67,
+            "description": "96.67% (58/60)"
+          },
+          "speedMs": 553,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 47.75,
+          "correctness": {
+            "passed": 58,
+            "total": 60,
+            "percentage": 96.67,
+            "description": "96.67% (58/60)"
+          },
+          "speedMs": 618,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 5.27,
+          "correctness": {
+            "passed": 60,
+            "total": 60,
+            "percentage": 100,
+            "description": "100.00% (60/60)"
+          },
+          "speedMs": 525,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 5.36,
+          "correctness": {
+            "passed": 60,
+            "total": 60,
+            "percentage": 100,
+            "description": "100.00% (60/60)"
+          },
+          "speedMs": 549,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Array.prototype.values",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 24,
+            "total": 24,
+            "percentage": 100,
+            "description": "100.00% (24/24)"
+          },
+          "speedMs": 383,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 19,
+          "correctness": {
+            "passed": 24,
+            "total": 24,
+            "percentage": 100,
+            "description": "100.00% (24/24)"
+          },
+          "speedMs": 387,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 60.29,
+          "correctness": {
+            "passed": 24,
+            "total": 24,
+            "percentage": 100,
+            "description": "100.00% (24/24)"
+          },
+          "speedMs": 429,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 9.44,
+          "correctness": {
+            "passed": 24,
+            "total": 24,
+            "percentage": 100,
+            "description": "100.00% (24/24)"
+          },
+          "speedMs": 386,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 9.22,
+          "correctness": {
+            "passed": 24,
+            "total": 24,
+            "percentage": 100,
+            "description": "100.00% (24/24)"
+          },
+          "speedMs": 368,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Array.prototype.with",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 42,
+            "total": 42,
+            "percentage": 100,
+            "description": "100.00% (42/42)"
+          },
+          "speedMs": 447,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 13.42,
+          "correctness": {
+            "passed": 40,
+            "total": 42,
+            "percentage": 95.24,
+            "description": "95.24% (40/42)"
+          },
+          "speedMs": 470,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 47.4,
+          "correctness": {
+            "passed": 40,
+            "total": 42,
+            "percentage": 95.24,
+            "description": "95.24% (40/42)"
+          },
+          "speedMs": 488,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 4.9,
+          "correctness": {
+            "passed": 42,
+            "total": 42,
+            "percentage": 100,
+            "description": "100.00% (42/42)"
+          },
+          "speedMs": 459,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 4.94,
+          "correctness": {
+            "passed": 42,
+            "total": 42,
+            "percentage": 100,
+            "description": "100.00% (42/42)"
+          },
+          "speedMs": 466,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Array.prototype[Symbol.unscopables]",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 8,
+            "total": 8,
+            "percentage": 100,
+            "description": "100.00% (8/8)"
+          },
+          "speedMs": 311,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 54.57,
+          "correctness": {
+            "passed": 8,
+            "total": 8,
+            "percentage": 100,
+            "description": "100.00% (8/8)"
+          },
+          "speedMs": 312,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": null,
+          "correctness": {
+            "passed": 0,
+            "total": 0,
+            "percentage": null,
+            "description": "-"
+          },
+          "speedMs": null,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 2.81,
+          "correctness": {
+            "passed": 8,
+            "total": 8,
+            "percentage": 100,
+            "description": "100.00% (8/8)"
+          },
+          "speedMs": 318,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 2.8,
+          "correctness": {
+            "passed": 8,
+            "total": 8,
+            "percentage": 100,
+            "description": "100.00% (8/8)"
+          },
+          "speedMs": 299,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "String.fromCodePoint",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 22,
+            "total": 22,
+            "percentage": 100,
+            "description": "100.00% (22/22)"
+          },
+          "speedMs": 356,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 13.31,
+          "correctness": {
+            "passed": 20,
+            "total": 22,
+            "percentage": 90.91,
+            "description": "90.91% (20/22)"
+          },
+          "speedMs": 373,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 27.35,
+          "correctness": {
+            "passed": 20,
+            "total": 22,
+            "percentage": 90.91,
+            "description": "90.91% (20/22)"
+          },
+          "speedMs": 396,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 3.9,
+          "correctness": {
+            "passed": 22,
+            "total": 22,
+            "percentage": 100,
+            "description": "100.00% (22/22)"
+          },
+          "speedMs": 365,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 3.9,
+          "correctness": {
+            "passed": 22,
+            "total": 22,
+            "percentage": 100,
+            "description": "100.00% (22/22)"
+          },
+          "speedMs": 375,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "String.prototype.at",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 22,
+            "total": 22,
+            "percentage": 100,
+            "description": "100.00% (22/22)"
+          },
+          "speedMs": 381,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 13.81,
+          "correctness": {
+            "passed": 22,
+            "total": 22,
+            "percentage": 100,
+            "description": "100.00% (22/22)"
+          },
+          "speedMs": 387,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 27.1,
+          "correctness": {
+            "passed": 22,
+            "total": 22,
+            "percentage": 100,
+            "description": "100.00% (22/22)"
+          },
+          "speedMs": 389,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 3.89,
+          "correctness": {
+            "passed": 22,
+            "total": 22,
+            "percentage": 100,
+            "description": "100.00% (22/22)"
+          },
+          "speedMs": 374,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 3.89,
+          "correctness": {
+            "passed": 22,
+            "total": 22,
+            "percentage": 100,
+            "description": "100.00% (22/22)"
+          },
+          "speedMs": 371,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "String.prototype.codePointAt",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 32,
+            "total": 32,
+            "percentage": 100,
+            "description": "100.00% (32/32)"
+          },
+          "speedMs": 410,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 14.08,
+          "correctness": {
+            "passed": 30,
+            "total": 32,
+            "percentage": 93.75,
+            "description": "93.75% (30/32)"
+          },
+          "speedMs": 417,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 54.79,
+          "correctness": {
+            "passed": 30,
+            "total": 32,
+            "percentage": 93.75,
+            "description": "93.75% (30/32)"
+          },
+          "speedMs": 471,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 4.37,
+          "correctness": {
+            "passed": 32,
+            "total": 32,
+            "percentage": 100,
+            "description": "100.00% (32/32)"
+          },
+          "speedMs": 415,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 4.36,
+          "correctness": {
+            "passed": 32,
+            "total": 32,
+            "percentage": 100,
+            "description": "100.00% (32/32)"
+          },
+          "speedMs": 411,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "String.prototype.endsWith",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 54,
+            "total": 54,
+            "percentage": 100,
+            "description": "100.00% (54/54)"
+          },
+          "speedMs": 513,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 14.53,
+          "correctness": {
+            "passed": 52,
+            "total": 54,
+            "percentage": 96.3,
+            "description": "96.30% (52/54)"
+          },
+          "speedMs": 516,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 54.78,
+          "correctness": {
+            "passed": 52,
+            "total": 54,
+            "percentage": 96.3,
+            "description": "96.30% (52/54)"
+          },
+          "speedMs": 577,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 5.29,
+          "correctness": {
+            "passed": 54,
+            "total": 54,
+            "percentage": 100,
+            "description": "100.00% (54/54)"
+          },
+          "speedMs": 509,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 5.29,
+          "correctness": {
+            "passed": 54,
+            "total": 54,
+            "percentage": 100,
+            "description": "100.00% (54/54)"
+          },
+          "speedMs": 497,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "String.prototype.includes",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 54,
+            "total": 54,
+            "percentage": 100,
+            "description": "100.00% (54/54)"
+          },
+          "speedMs": 507,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 14.25,
+          "correctness": {
+            "passed": 52,
+            "total": 54,
+            "percentage": 96.3,
+            "description": "96.30% (52/54)"
+          },
+          "speedMs": 505,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 54.78,
+          "correctness": {
+            "passed": 52,
+            "total": 54,
+            "percentage": 96.3,
+            "description": "96.30% (52/54)"
+          },
+          "speedMs": 595,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 5.44,
+          "correctness": {
+            "passed": 54,
+            "total": 54,
+            "percentage": 100,
+            "description": "100.00% (54/54)"
+          },
+          "speedMs": 535,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 5.43,
+          "correctness": {
+            "passed": 54,
+            "total": 54,
+            "percentage": 100,
+            "description": "100.00% (54/54)"
+          },
+          "speedMs": 515,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "String.prototype.isWellFormed",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 16,
+            "total": 16,
+            "percentage": 100,
+            "description": "100.00% (16/16)"
+          },
+          "speedMs": 353,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 13.88,
+          "correctness": {
+            "passed": 14,
+            "total": 16,
+            "percentage": 87.5,
+            "description": "87.50% (14/16)"
+          },
+          "speedMs": 353,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 21.24,
+          "correctness": {
+            "passed": 14,
+            "total": 16,
+            "percentage": 87.5,
+            "description": "87.50% (14/16)"
+          },
+          "speedMs": 349,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 1.56,
+          "correctness": {
+            "passed": 16,
+            "total": 16,
+            "percentage": 100,
+            "description": "100.00% (16/16)"
+          },
+          "speedMs": 349,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 1.56,
+          "correctness": {
+            "passed": 16,
+            "total": 16,
+            "percentage": 100,
+            "description": "100.00% (16/16)"
+          },
+          "speedMs": 340,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "String.prototype.padEnd",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 26,
+            "total": 26,
+            "percentage": 100,
+            "description": "100.00% (26/26)"
+          },
+          "speedMs": 381,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 14.43,
+          "correctness": {
+            "passed": 24,
+            "total": 26,
+            "percentage": 92.31,
+            "description": "92.31% (24/26)"
+          },
+          "speedMs": 384,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 27.56,
+          "correctness": {
+            "passed": 20,
+            "total": 26,
+            "percentage": 76.92,
+            "description": "76.92% (20/26)"
+          },
+          "speedMs": 413,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 4.44,
+          "correctness": {
+            "passed": 26,
+            "total": 26,
+            "percentage": 100,
+            "description": "100.00% (26/26)"
+          },
+          "speedMs": 388,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 4.43,
+          "correctness": {
+            "passed": 26,
+            "total": 26,
+            "percentage": 100,
+            "description": "100.00% (26/26)"
+          },
+          "speedMs": 388,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "String.prototype.padStart",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 26,
+            "total": 26,
+            "percentage": 100,
+            "description": "100.00% (26/26)"
+          },
+          "speedMs": 389,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 14.44,
+          "correctness": {
+            "passed": 24,
+            "total": 26,
+            "percentage": 92.31,
+            "description": "92.31% (24/26)"
+          },
+          "speedMs": 383,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 27.39,
+          "correctness": {
+            "passed": 20,
+            "total": 26,
+            "percentage": 76.92,
+            "description": "76.92% (20/26)"
+          },
+          "speedMs": 412,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 4.45,
+          "correctness": {
+            "passed": 26,
+            "total": 26,
+            "percentage": 100,
+            "description": "100.00% (26/26)"
+          },
+          "speedMs": 391,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 4.44,
+          "correctness": {
+            "passed": 26,
+            "total": 26,
+            "percentage": 100,
+            "description": "100.00% (26/26)"
+          },
+          "speedMs": 386,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "String.prototype.replaceAll",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 90,
+            "total": 90,
+            "percentage": 100,
+            "description": "100.00% (90/90)"
+          },
+          "speedMs": 642,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 22.05,
+          "correctness": {
+            "passed": 88,
+            "total": 90,
+            "percentage": 97.78,
+            "description": "97.78% (88/90)"
+          },
+          "speedMs": 691,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 39.17,
+          "correctness": {
+            "passed": 64,
+            "total": 90,
+            "percentage": 71.11,
+            "description": "71.11% (64/90)"
+          },
+          "speedMs": 739,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 5.56,
+          "correctness": {
+            "passed": 90,
+            "total": 90,
+            "percentage": 100,
+            "description": "100.00% (90/90)"
+          },
+          "speedMs": 668,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 5.55,
+          "correctness": {
+            "passed": 90,
+            "total": 90,
+            "percentage": 100,
+            "description": "100.00% (90/90)"
+          },
+          "speedMs": 668,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "String.prototype.startsWith",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 42,
+            "total": 42,
+            "percentage": 100,
+            "description": "100.00% (42/42)"
+          },
+          "speedMs": 457,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 14.52,
+          "correctness": {
+            "passed": 40,
+            "total": 42,
+            "percentage": 95.24,
+            "description": "95.24% (40/42)"
+          },
+          "speedMs": 473,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 54.79,
+          "correctness": {
+            "passed": 40,
+            "total": 42,
+            "percentage": 95.24,
+            "description": "95.24% (40/42)"
+          },
+          "speedMs": 528,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 5.3,
+          "correctness": {
+            "passed": 42,
+            "total": 42,
+            "percentage": 100,
+            "description": "100.00% (42/42)"
+          },
+          "speedMs": 462,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 5.29,
+          "correctness": {
+            "passed": 42,
+            "total": 42,
+            "percentage": 100,
+            "description": "100.00% (42/42)"
+          },
+          "speedMs": 457,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "String.prototype.toWellFormed",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 16,
+            "total": 16,
+            "percentage": 100,
+            "description": "100.00% (16/16)"
+          },
+          "speedMs": 342,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 14.07,
+          "correctness": {
+            "passed": 14,
+            "total": 16,
+            "percentage": 87.5,
+            "description": "87.50% (14/16)"
+          },
+          "speedMs": 358,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 21.07,
+          "correctness": {
+            "passed": 14,
+            "total": 16,
+            "percentage": 87.5,
+            "description": "87.50% (14/16)"
+          },
+          "speedMs": 362,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 1.74,
+          "correctness": {
+            "passed": 16,
+            "total": 16,
+            "percentage": 100,
+            "description": "100.00% (16/16)"
+          },
+          "speedMs": 349,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 1.74,
+          "correctness": {
+            "passed": 16,
+            "total": 16,
+            "percentage": 100,
+            "description": "100.00% (16/16)"
+          },
+          "speedMs": 340,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "String.prototype.trim",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 258,
+            "total": 258,
+            "percentage": 100,
+            "description": "100.00% (258/258)"
+          },
+          "speedMs": 1333,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 14.28,
+          "correctness": {
+            "passed": 256,
+            "total": 258,
+            "percentage": 99.22,
+            "description": "99.22% (256/258)"
+          },
+          "speedMs": 1401,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 25.84,
+          "correctness": {
+            "passed": 256,
+            "total": 258,
+            "percentage": 99.22,
+            "description": "99.22% (256/258)"
+          },
+          "speedMs": 1503,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 1.48,
+          "correctness": {
+            "passed": 258,
+            "total": 258,
+            "percentage": 100,
+            "description": "100.00% (258/258)"
+          },
+          "speedMs": 1336,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 1.48,
+          "correctness": {
+            "passed": 258,
+            "total": 258,
+            "percentage": 100,
+            "description": "100.00% (258/258)"
+          },
+          "speedMs": 1360,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "String.prototype.trimEnd",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 46,
+            "total": 46,
+            "percentage": 100,
+            "description": "100.00% (46/46)"
+          },
+          "speedMs": 477,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 14.52,
+          "correctness": {
+            "passed": 44,
+            "total": 46,
+            "percentage": 95.65,
+            "description": "95.65% (44/46)"
+          },
+          "speedMs": 505,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 19.76,
+          "correctness": {
+            "passed": 46,
+            "total": 46,
+            "percentage": 100,
+            "description": "100.00% (46/46)"
+          },
+          "speedMs": 503,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 1.49,
+          "correctness": {
+            "passed": 46,
+            "total": 46,
+            "percentage": 100,
+            "description": "100.00% (46/46)"
+          },
+          "speedMs": 481,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 1.49,
+          "correctness": {
+            "passed": 46,
+            "total": 46,
+            "percentage": 100,
+            "description": "100.00% (46/46)"
+          },
+          "speedMs": 485,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "String.prototype.trimStart",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 46,
+            "total": 46,
+            "percentage": 100,
+            "description": "100.00% (46/46)"
+          },
+          "speedMs": 479,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 14.54,
+          "correctness": {
+            "passed": 44,
+            "total": 46,
+            "percentage": 95.65,
+            "description": "95.65% (44/46)"
+          },
+          "speedMs": 493,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 19.78,
+          "correctness": {
+            "passed": 46,
+            "total": 46,
+            "percentage": 100,
+            "description": "100.00% (46/46)"
+          },
+          "speedMs": 507,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 1.5,
+          "correctness": {
+            "passed": 46,
+            "total": 46,
+            "percentage": 100,
+            "description": "100.00% (46/46)"
+          },
+          "speedMs": 489,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 1.5,
+          "correctness": {
+            "passed": 46,
+            "total": 46,
+            "percentage": 100,
+            "description": "100.00% (46/46)"
+          },
+          "speedMs": 483,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "String.prototype[Symbol.iterator]",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 12,
+            "total": 12,
+            "percentage": 100,
+            "description": "100.00% (12/12)"
+          },
+          "speedMs": 311,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 19.04,
+          "correctness": {
+            "passed": 8,
+            "total": 12,
+            "percentage": 66.67,
+            "description": "66.67% (8/12)"
+          },
+          "speedMs": 334,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": null,
+          "correctness": {
+            "passed": 0,
+            "total": 0,
+            "percentage": null,
+            "description": "-"
+          },
+          "speedMs": null,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 7.42,
+          "correctness": {
+            "passed": 12,
+            "total": 12,
+            "percentage": 100,
+            "description": "100.00% (12/12)"
+          },
+          "speedMs": 321,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 6.92,
+          "correctness": {
+            "passed": 12,
+            "total": 12,
+            "percentage": 100,
+            "description": "100.00% (12/12)"
+          },
+          "speedMs": 329,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "String.raw",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 60,
+            "total": 60,
+            "percentage": 100,
+            "description": "100.00% (60/60)"
+          },
+          "speedMs": 533,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 13.78,
+          "correctness": {
+            "passed": 58,
+            "total": 60,
+            "percentage": 96.67,
+            "description": "96.67% (58/60)"
+          },
+          "speedMs": 550,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 37.96,
+          "correctness": {
+            "passed": 58,
+            "total": 60,
+            "percentage": 96.67,
+            "description": "96.67% (58/60)"
+          },
+          "speedMs": 601,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 3.96,
+          "correctness": {
+            "passed": 60,
+            "total": 60,
+            "percentage": 100,
+            "description": "100.00% (60/60)"
+          },
+          "speedMs": 546,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 4,
+          "correctness": {
+            "passed": 60,
+            "total": 60,
+            "percentage": 100,
+            "description": "100.00% (60/60)"
+          },
+          "speedMs": 539,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "StringIteratorPrototype.next",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 10,
+            "total": 10,
+            "percentage": 100,
+            "description": "100.00% (10/10)"
+          },
+          "speedMs": 314,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 19.04,
+          "correctness": {
+            "passed": 10,
+            "total": 10,
+            "percentage": 100,
+            "description": "100.00% (10/10)"
+          },
+          "speedMs": 323,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": null,
+          "correctness": {
+            "passed": 0,
+            "total": 0,
+            "percentage": null,
+            "description": "-"
+          },
+          "speedMs": null,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 7.42,
+          "correctness": {
+            "passed": 10,
+            "total": 10,
+            "percentage": 100,
+            "description": "100.00% (10/10)"
+          },
+          "speedMs": 311,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 6.92,
+          "correctness": {
+            "passed": 10,
+            "total": 10,
+            "percentage": 100,
+            "description": "100.00% (10/10)"
+          },
+          "speedMs": 317,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Iterator",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 16,
+            "total": 16,
+            "percentage": 100,
+            "description": "100.00% (16/16)"
+          },
+          "speedMs": 373,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 50.28,
+          "correctness": {
+            "passed": 14,
+            "total": 16,
+            "percentage": 87.5,
+            "description": "87.50% (14/16)"
+          },
+          "speedMs": 380,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 99.84,
+          "correctness": {
+            "passed": 14,
+            "total": 16,
+            "percentage": 87.5,
+            "description": "87.50% (14/16)"
+          },
+          "speedMs": 426,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 33.46,
+          "correctness": {
+            "passed": 14,
+            "total": 16,
+            "percentage": 87.5,
+            "description": "87.50% (14/16)"
+          },
+          "speedMs": 376,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 33.77,
+          "correctness": {
+            "passed": 14,
+            "total": 16,
+            "percentage": 87.5,
+            "description": "87.50% (14/16)"
+          },
+          "speedMs": 382,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Iterator.concat",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 64,
+            "total": 64,
+            "percentage": 100,
+            "description": "100.00% (64/64)"
+          },
+          "speedMs": 542,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 50.28,
+          "correctness": {
+            "passed": 56,
+            "total": 64,
+            "percentage": 87.5,
+            "description": "87.50% (56/64)"
+          },
+          "speedMs": 579,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 99.84,
+          "correctness": {
+            "passed": 64,
+            "total": 64,
+            "percentage": 100,
+            "description": "100.00% (64/64)"
+          },
+          "speedMs": 721,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 33.46,
+          "correctness": {
+            "passed": 64,
+            "total": 64,
+            "percentage": 100,
+            "description": "100.00% (64/64)"
+          },
+          "speedMs": 550,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 33.77,
+          "correctness": {
+            "passed": 64,
+            "total": 64,
+            "percentage": 100,
+            "description": "100.00% (64/64)"
+          },
+          "speedMs": 568,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Iterator.from",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 38,
+            "total": 38,
+            "percentage": 100,
+            "description": "100.00% (38/38)"
+          },
+          "speedMs": 444,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 50.28,
+          "correctness": {
+            "passed": 30,
+            "total": 38,
+            "percentage": 78.95,
+            "description": "78.95% (30/38)"
+          },
+          "speedMs": 467,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 99.84,
+          "correctness": {
+            "passed": 36,
+            "total": 38,
+            "percentage": 94.74,
+            "description": "94.74% (36/38)"
+          },
+          "speedMs": 553,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 33.46,
+          "correctness": {
+            "passed": 38,
+            "total": 38,
+            "percentage": 100,
+            "description": "100.00% (38/38)"
+          },
+          "speedMs": 467,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 33.77,
+          "correctness": {
+            "passed": 38,
+            "total": 38,
+            "percentage": 100,
+            "description": "100.00% (38/38)"
+          },
+          "speedMs": 471,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Iterator.prototype.constructor",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 4,
+            "total": 4,
+            "percentage": 100,
+            "description": "100.00% (4/4)"
+          },
+          "speedMs": 296,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 50.28,
+          "correctness": {
+            "passed": 4,
+            "total": 4,
+            "percentage": 100,
+            "description": "100.00% (4/4)"
+          },
+          "speedMs": 301,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 99.84,
+          "correctness": {
+            "passed": 4,
+            "total": 4,
+            "percentage": 100,
+            "description": "100.00% (4/4)"
+          },
+          "speedMs": 306,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 33.46,
+          "correctness": {
+            "passed": 4,
+            "total": 4,
+            "percentage": 100,
+            "description": "100.00% (4/4)"
+          },
+          "speedMs": 285,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 33.77,
+          "correctness": {
+            "passed": 4,
+            "total": 4,
+            "percentage": 100,
+            "description": "100.00% (4/4)"
+          },
+          "speedMs": 294,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Iterator.prototype.drop",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 68,
+            "total": 68,
+            "percentage": 100,
+            "description": "100.00% (68/68)"
+          },
+          "speedMs": 568,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 50.28,
+          "correctness": {
+            "passed": 60,
+            "total": 68,
+            "percentage": 88.24,
+            "description": "88.24% (60/68)"
+          },
+          "speedMs": 619,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 99.84,
+          "correctness": {
+            "passed": 68,
+            "total": 68,
+            "percentage": 100,
+            "description": "100.00% (68/68)"
+          },
+          "speedMs": 735,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 33.46,
+          "correctness": {
+            "passed": 68,
+            "total": 68,
+            "percentage": 100,
+            "description": "100.00% (68/68)"
+          },
+          "speedMs": 581,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 33.77,
+          "correctness": {
+            "passed": 68,
+            "total": 68,
+            "percentage": 100,
+            "description": "100.00% (68/68)"
+          },
+          "speedMs": 603,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Iterator.prototype.every",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 66,
+            "total": 66,
+            "percentage": 100,
+            "description": "100.00% (66/66)"
+          },
+          "speedMs": 541,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 50.28,
+          "correctness": {
+            "passed": 66,
+            "total": 66,
+            "percentage": 100,
+            "description": "100.00% (66/66)"
+          },
+          "speedMs": 604,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 99.84,
+          "correctness": {
+            "passed": 66,
+            "total": 66,
+            "percentage": 100,
+            "description": "100.00% (66/66)"
+          },
+          "speedMs": 715,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 33.46,
+          "correctness": {
+            "passed": 66,
+            "total": 66,
+            "percentage": 100,
+            "description": "100.00% (66/66)"
+          },
+          "speedMs": 589,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 33.77,
+          "correctness": {
+            "passed": 66,
+            "total": 66,
+            "percentage": 100,
+            "description": "100.00% (66/66)"
+          },
+          "speedMs": 579,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Iterator.prototype.filter",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 74,
+            "total": 74,
+            "percentage": 100,
+            "description": "100.00% (74/74)"
+          },
+          "speedMs": 593,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 50.28,
+          "correctness": {
+            "passed": 66,
+            "total": 74,
+            "percentage": 89.19,
+            "description": "89.19% (66/74)"
+          },
+          "speedMs": 640,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 99.84,
+          "correctness": {
+            "passed": 74,
+            "total": 74,
+            "percentage": 100,
+            "description": "100.00% (74/74)"
+          },
+          "speedMs": 782,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 33.46,
+          "correctness": {
+            "passed": 74,
+            "total": 74,
+            "percentage": 100,
+            "description": "100.00% (74/74)"
+          },
+          "speedMs": 620,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 33.77,
+          "correctness": {
+            "passed": 74,
+            "total": 74,
+            "percentage": 100,
+            "description": "100.00% (74/74)"
+          },
+          "speedMs": 621,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Iterator.prototype.find",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 64,
+            "total": 64,
+            "percentage": 100,
+            "description": "100.00% (64/64)"
+          },
+          "speedMs": 541,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 50.28,
+          "correctness": {
+            "passed": 64,
+            "total": 64,
+            "percentage": 100,
+            "description": "100.00% (64/64)"
+          },
+          "speedMs": 587,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 99.84,
+          "correctness": {
+            "passed": 64,
+            "total": 64,
+            "percentage": 100,
+            "description": "100.00% (64/64)"
+          },
+          "speedMs": 719,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 33.46,
+          "correctness": {
+            "passed": 64,
+            "total": 64,
+            "percentage": 100,
+            "description": "100.00% (64/64)"
+          },
+          "speedMs": 560,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 33.77,
+          "correctness": {
+            "passed": 64,
+            "total": 64,
+            "percentage": 100,
+            "description": "100.00% (64/64)"
+          },
+          "speedMs": 577,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Iterator.prototype.flatMap",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 88,
+            "total": 88,
+            "percentage": 100,
+            "description": "100.00% (88/88)"
+          },
+          "speedMs": 652,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 50.28,
+          "correctness": {
+            "passed": 78,
+            "total": 88,
+            "percentage": 88.64,
+            "description": "88.64% (78/88)"
+          },
+          "speedMs": 704,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 99.84,
+          "correctness": {
+            "passed": 88,
+            "total": 88,
+            "percentage": 100,
+            "description": "100.00% (88/88)"
+          },
+          "speedMs": 875,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 33.46,
+          "correctness": {
+            "passed": 88,
+            "total": 88,
+            "percentage": 100,
+            "description": "100.00% (88/88)"
+          },
+          "speedMs": 705,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 33.77,
+          "correctness": {
+            "passed": 88,
+            "total": 88,
+            "percentage": 100,
+            "description": "100.00% (88/88)"
+          },
+          "speedMs": 700,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Iterator.prototype.forEach",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 54,
+            "total": 54,
+            "percentage": 100,
+            "description": "100.00% (54/54)"
+          },
+          "speedMs": 508,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 50.28,
+          "correctness": {
+            "passed": 54,
+            "total": 54,
+            "percentage": 100,
+            "description": "100.00% (54/54)"
+          },
+          "speedMs": 545,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 99.84,
+          "correctness": {
+            "passed": 54,
+            "total": 54,
+            "percentage": 100,
+            "description": "100.00% (54/54)"
+          },
+          "speedMs": 666,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 33.46,
+          "correctness": {
+            "passed": 54,
+            "total": 54,
+            "percentage": 100,
+            "description": "100.00% (54/54)"
+          },
+          "speedMs": 531,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 33.77,
+          "correctness": {
+            "passed": 54,
+            "total": 54,
+            "percentage": 100,
+            "description": "100.00% (54/54)"
+          },
+          "speedMs": 525,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Iterator.prototype.map",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 72,
+            "total": 72,
+            "percentage": 100,
+            "description": "100.00% (72/72)"
+          },
+          "speedMs": 589,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 50.28,
+          "correctness": {
+            "passed": 64,
+            "total": 72,
+            "percentage": 88.89,
+            "description": "88.89% (64/72)"
+          },
+          "speedMs": 644,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 99.84,
+          "correctness": {
+            "passed": 72,
+            "total": 72,
+            "percentage": 100,
+            "description": "100.00% (72/72)"
+          },
+          "speedMs": 782,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 33.46,
+          "correctness": {
+            "passed": 72,
+            "total": 72,
+            "percentage": 100,
+            "description": "100.00% (72/72)"
+          },
+          "speedMs": 605,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 33.77,
+          "correctness": {
+            "passed": 72,
+            "total": 72,
+            "percentage": 100,
+            "description": "100.00% (72/72)"
+          },
+          "speedMs": 618,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Iterator.prototype.reduce",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 60,
+            "total": 60,
+            "percentage": 100,
+            "description": "100.00% (60/60)"
+          },
+          "speedMs": 515,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 50.28,
+          "correctness": {
+            "passed": 60,
+            "total": 60,
+            "percentage": 100,
+            "description": "100.00% (60/60)"
+          },
+          "speedMs": 547,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 99.84,
+          "correctness": {
+            "passed": 60,
+            "total": 60,
+            "percentage": 100,
+            "description": "100.00% (60/60)"
+          },
+          "speedMs": 672,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 33.46,
+          "correctness": {
+            "passed": 60,
+            "total": 60,
+            "percentage": 100,
+            "description": "100.00% (60/60)"
+          },
+          "speedMs": 558,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 33.77,
+          "correctness": {
+            "passed": 60,
+            "total": 60,
+            "percentage": 100,
+            "description": "100.00% (60/60)"
+          },
+          "speedMs": 549,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Iterator.prototype.some",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 66,
+            "total": 66,
+            "percentage": 100,
+            "description": "100.00% (66/66)"
+          },
+          "speedMs": 555,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 50.28,
+          "correctness": {
+            "passed": 66,
+            "total": 66,
+            "percentage": 100,
+            "description": "100.00% (66/66)"
+          },
+          "speedMs": 591,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 99.84,
+          "correctness": {
+            "passed": 66,
+            "total": 66,
+            "percentage": 100,
+            "description": "100.00% (66/66)"
+          },
+          "speedMs": 719,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 33.46,
+          "correctness": {
+            "passed": 66,
+            "total": 66,
+            "percentage": 100,
+            "description": "100.00% (66/66)"
+          },
+          "speedMs": 560,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 33.77,
+          "correctness": {
+            "passed": 66,
+            "total": 66,
+            "percentage": 100,
+            "description": "100.00% (66/66)"
+          },
+          "speedMs": 582,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Iterator.prototype.take",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 66,
+            "total": 66,
+            "percentage": 100,
+            "description": "100.00% (66/66)"
+          },
+          "speedMs": 538,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 50.28,
+          "correctness": {
+            "passed": 58,
+            "total": 66,
+            "percentage": 87.88,
+            "description": "87.88% (58/66)"
+          },
+          "speedMs": 587,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 99.84,
+          "correctness": {
+            "passed": 66,
+            "total": 66,
+            "percentage": 100,
+            "description": "100.00% (66/66)"
+          },
+          "speedMs": 704,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 33.46,
+          "correctness": {
+            "passed": 66,
+            "total": 66,
+            "percentage": 100,
+            "description": "100.00% (66/66)"
+          },
+          "speedMs": 568,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 33.77,
+          "correctness": {
+            "passed": 66,
+            "total": 66,
+            "percentage": 100,
+            "description": "100.00% (66/66)"
+          },
+          "speedMs": 565,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Iterator.prototype.toArray",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 36,
+            "total": 36,
+            "percentage": 100,
+            "description": "100.00% (36/36)"
+          },
+          "speedMs": 412,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 50.28,
+          "correctness": {
+            "passed": 36,
+            "total": 36,
+            "percentage": 100,
+            "description": "100.00% (36/36)"
+          },
+          "speedMs": 461,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 99.84,
+          "correctness": {
+            "passed": 36,
+            "total": 36,
+            "percentage": 100,
+            "description": "100.00% (36/36)"
+          },
+          "speedMs": 527,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 33.46,
+          "correctness": {
+            "passed": 36,
+            "total": 36,
+            "percentage": 100,
+            "description": "100.00% (36/36)"
+          },
+          "speedMs": 436,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 33.77,
+          "correctness": {
+            "passed": 36,
+            "total": 36,
+            "percentage": 100,
+            "description": "100.00% (36/36)"
+          },
+          "speedMs": 435,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Iterator.prototype[Symbol.iterator]",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 10,
+            "total": 10,
+            "percentage": 100,
+            "description": "100.00% (10/10)"
+          },
+          "speedMs": 301,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 50.31,
+          "correctness": {
+            "passed": 10,
+            "total": 10,
+            "percentage": 100,
+            "description": "100.00% (10/10)"
+          },
+          "speedMs": 323,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 99.87,
+          "correctness": {
+            "passed": 10,
+            "total": 10,
+            "percentage": 100,
+            "description": "100.00% (10/10)"
+          },
+          "speedMs": 344,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 33.48,
+          "correctness": {
+            "passed": 10,
+            "total": 10,
+            "percentage": 100,
+            "description": "100.00% (10/10)"
+          },
+          "speedMs": 318,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 33.79,
+          "correctness": {
+            "passed": 10,
+            "total": 10,
+            "percentage": 100,
+            "description": "100.00% (10/10)"
+          },
+          "speedMs": 304,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Iterator.prototype[Symbol.toStringTag]",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 4,
+            "total": 4,
+            "percentage": 100,
+            "description": "100.00% (4/4)"
+          },
+          "speedMs": 283,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 50.28,
+          "correctness": {
+            "passed": 4,
+            "total": 4,
+            "percentage": 100,
+            "description": "100.00% (4/4)"
+          },
+          "speedMs": 284,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 99.84,
+          "correctness": {
+            "passed": 4,
+            "total": 4,
+            "percentage": 100,
+            "description": "100.00% (4/4)"
+          },
+          "speedMs": 293,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 33.46,
+          "correctness": {
+            "passed": 4,
+            "total": 4,
+            "percentage": 100,
+            "description": "100.00% (4/4)"
+          },
+          "speedMs": 291,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 33.77,
+          "correctness": {
+            "passed": 4,
+            "total": 4,
+            "percentage": 100,
+            "description": "100.00% (4/4)"
+          },
+          "speedMs": 285,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Set",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 44,
+            "total": 44,
+            "percentage": 100,
+            "description": "100.00% (44/44)"
+          },
+          "speedMs": 479,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 34.63,
+          "correctness": {
+            "passed": 38,
+            "total": 44,
+            "percentage": 86.36,
+            "description": "86.36% (38/44)"
+          },
+          "speedMs": 487,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 94.76,
+          "correctness": {
+            "passed": 32,
+            "total": 44,
+            "percentage": 72.73,
+            "description": "72.73% (32/44)"
+          },
+          "speedMs": 599,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 27.72,
+          "correctness": {
+            "passed": 42,
+            "total": 44,
+            "percentage": 95.45,
+            "description": "95.45% (42/44)"
+          },
+          "speedMs": 519,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 28.68,
+          "correctness": {
+            "passed": 42,
+            "total": 44,
+            "percentage": 95.45,
+            "description": "95.45% (42/44)"
+          },
+          "speedMs": 512,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Set.prototype.add",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 42,
+            "total": 42,
+            "percentage": 100,
+            "description": "100.00% (42/42)"
+          },
+          "speedMs": 452,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 34.63,
+          "correctness": {
+            "passed": 40,
+            "total": 42,
+            "percentage": 95.24,
+            "description": "95.24% (40/42)"
+          },
+          "speedMs": 461,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 66.56,
+          "correctness": {
+            "passed": 40,
+            "total": 42,
+            "percentage": 95.24,
+            "description": "95.24% (40/42)"
+          },
+          "speedMs": 489,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 27.72,
+          "correctness": {
+            "passed": 42,
+            "total": 42,
+            "percentage": 100,
+            "description": "100.00% (42/42)"
+          },
+          "speedMs": 461,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 28.68,
+          "correctness": {
+            "passed": 42,
+            "total": 42,
+            "percentage": 100,
+            "description": "100.00% (42/42)"
+          },
+          "speedMs": 467,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Set.prototype.clear",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 38,
+            "total": 38,
+            "percentage": 100,
+            "description": "100.00% (38/38)"
+          },
+          "speedMs": 434,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 34.63,
+          "correctness": {
+            "passed": 36,
+            "total": 38,
+            "percentage": 94.74,
+            "description": "94.74% (36/38)"
+          },
+          "speedMs": 459,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 66.56,
+          "correctness": {
+            "passed": 36,
+            "total": 38,
+            "percentage": 94.74,
+            "description": "94.74% (36/38)"
+          },
+          "speedMs": 479,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 27.72,
+          "correctness": {
+            "passed": 38,
+            "total": 38,
+            "percentage": 100,
+            "description": "100.00% (38/38)"
+          },
+          "speedMs": 449,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 28.68,
+          "correctness": {
+            "passed": 38,
+            "total": 38,
+            "percentage": 100,
+            "description": "100.00% (38/38)"
+          },
+          "speedMs": 449,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Set.prototype.constructor",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 4,
+            "total": 4,
+            "percentage": 100,
+            "description": "100.00% (4/4)"
+          },
+          "speedMs": 289,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 34.63,
+          "correctness": {
+            "passed": 4,
+            "total": 4,
+            "percentage": 100,
+            "description": "100.00% (4/4)"
+          },
+          "speedMs": 288,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": null,
+          "correctness": {
+            "passed": 0,
+            "total": 0,
+            "percentage": null,
+            "description": "-"
+          },
+          "speedMs": null,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 27.72,
+          "correctness": {
+            "passed": 4,
+            "total": 4,
+            "percentage": 100,
+            "description": "100.00% (4/4)"
+          },
+          "speedMs": 287,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 28.68,
+          "correctness": {
+            "passed": 4,
+            "total": 4,
+            "percentage": 100,
+            "description": "100.00% (4/4)"
+          },
+          "speedMs": 290,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Set.prototype.delete",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 40,
+            "total": 40,
+            "percentage": 100,
+            "description": "100.00% (40/40)"
+          },
+          "speedMs": 427,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 34.63,
+          "correctness": {
+            "passed": 38,
+            "total": 40,
+            "percentage": 95,
+            "description": "95.00% (38/40)"
+          },
+          "speedMs": 484,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 66.56,
+          "correctness": {
+            "passed": 38,
+            "total": 40,
+            "percentage": 95,
+            "description": "95.00% (38/40)"
+          },
+          "speedMs": 479,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 27.72,
+          "correctness": {
+            "passed": 40,
+            "total": 40,
+            "percentage": 100,
+            "description": "100.00% (40/40)"
+          },
+          "speedMs": 473,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 28.68,
+          "correctness": {
+            "passed": 40,
+            "total": 40,
+            "percentage": 100,
+            "description": "100.00% (40/40)"
+          },
+          "speedMs": 474,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Set.prototype.difference",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 56,
+            "total": 56,
+            "percentage": 100,
+            "description": "100.00% (56/56)"
+          },
+          "speedMs": 507,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 34.63,
+          "correctness": {
+            "passed": 54,
+            "total": 56,
+            "percentage": 96.43,
+            "description": "96.43% (54/56)"
+          },
+          "speedMs": 559,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 79.31,
+          "correctness": {
+            "passed": 54,
+            "total": 56,
+            "percentage": 96.43,
+            "description": "96.43% (54/56)"
+          },
+          "speedMs": 627,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 27.72,
+          "correctness": {
+            "passed": 56,
+            "total": 56,
+            "percentage": 100,
+            "description": "100.00% (56/56)"
+          },
+          "speedMs": 522,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 28.68,
+          "correctness": {
+            "passed": 56,
+            "total": 56,
+            "percentage": 100,
+            "description": "100.00% (56/56)"
+          },
+          "speedMs": 537,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Set.prototype.entries",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 34,
+            "total": 34,
+            "percentage": 100,
+            "description": "100.00% (34/34)"
+          },
+          "speedMs": 403,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 34.63,
+          "correctness": {
+            "passed": 32,
+            "total": 34,
+            "percentage": 94.12,
+            "description": "94.12% (32/34)"
+          },
+          "speedMs": 423,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 66.56,
+          "correctness": {
+            "passed": 32,
+            "total": 34,
+            "percentage": 94.12,
+            "description": "94.12% (32/34)"
+          },
+          "speedMs": 442,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 27.72,
+          "correctness": {
+            "passed": 34,
+            "total": 34,
+            "percentage": 100,
+            "description": "100.00% (34/34)"
+          },
+          "speedMs": 440,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 28.68,
+          "correctness": {
+            "passed": 34,
+            "total": 34,
+            "percentage": 100,
+            "description": "100.00% (34/34)"
+          },
+          "speedMs": 435,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Set.prototype.forEach",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 64,
+            "total": 64,
+            "percentage": 100,
+            "description": "100.00% (64/64)"
+          },
+          "speedMs": 537,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 34.63,
+          "correctness": {
+            "passed": 62,
+            "total": 64,
+            "percentage": 96.88,
+            "description": "96.88% (62/64)"
+          },
+          "speedMs": 570,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 66.56,
+          "correctness": {
+            "passed": 62,
+            "total": 64,
+            "percentage": 96.88,
+            "description": "96.88% (62/64)"
+          },
+          "speedMs": 608,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 27.72,
+          "correctness": {
+            "passed": 64,
+            "total": 64,
+            "percentage": 100,
+            "description": "100.00% (64/64)"
+          },
+          "speedMs": 562,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 28.68,
+          "correctness": {
+            "passed": 64,
+            "total": 64,
+            "percentage": 100,
+            "description": "100.00% (64/64)"
+          },
+          "speedMs": 553,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Set.prototype.has",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 60,
+            "total": 60,
+            "percentage": 100,
+            "description": "100.00% (60/60)"
+          },
+          "speedMs": 528,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 34.63,
+          "correctness": {
+            "passed": 58,
+            "total": 60,
+            "percentage": 96.67,
+            "description": "96.67% (58/60)"
+          },
+          "speedMs": 564,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 66.56,
+          "correctness": {
+            "passed": 58,
+            "total": 60,
+            "percentage": 96.67,
+            "description": "96.67% (58/60)"
+          },
+          "speedMs": 587,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 27.72,
+          "correctness": {
+            "passed": 60,
+            "total": 60,
+            "percentage": 100,
+            "description": "100.00% (60/60)"
+          },
+          "speedMs": 542,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 28.68,
+          "correctness": {
+            "passed": 60,
+            "total": 60,
+            "percentage": 100,
+            "description": "100.00% (60/60)"
+          },
+          "speedMs": 544,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Set.prototype.intersection",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 56,
+            "total": 56,
+            "percentage": 100,
+            "description": "100.00% (56/56)"
+          },
+          "speedMs": 505,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 34.63,
+          "correctness": {
+            "passed": 54,
+            "total": 56,
+            "percentage": 96.43,
+            "description": "96.43% (54/56)"
+          },
+          "speedMs": 537,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 82.08,
+          "correctness": {
+            "passed": 54,
+            "total": 56,
+            "percentage": 96.43,
+            "description": "96.43% (54/56)"
+          },
+          "speedMs": 630,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 27.72,
+          "correctness": {
+            "passed": 56,
+            "total": 56,
+            "percentage": 100,
+            "description": "100.00% (56/56)"
+          },
+          "speedMs": 528,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 28.68,
+          "correctness": {
+            "passed": 56,
+            "total": 56,
+            "percentage": 100,
+            "description": "100.00% (56/56)"
+          },
+          "speedMs": 525,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Set.prototype.isDisjointFrom",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 50,
+            "total": 50,
+            "percentage": 100,
+            "description": "100.00% (50/50)"
+          },
+          "speedMs": 482,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 34.63,
+          "correctness": {
+            "passed": 46,
+            "total": 50,
+            "percentage": 92,
+            "description": "92.00% (46/50)"
+          },
+          "speedMs": 516,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 79.38,
+          "correctness": {
+            "passed": 46,
+            "total": 50,
+            "percentage": 92,
+            "description": "92.00% (46/50)"
+          },
+          "speedMs": 602,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 27.72,
+          "correctness": {
+            "passed": 50,
+            "total": 50,
+            "percentage": 100,
+            "description": "100.00% (50/50)"
+          },
+          "speedMs": 533,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 28.68,
+          "correctness": {
+            "passed": 50,
+            "total": 50,
+            "percentage": 100,
+            "description": "100.00% (50/50)"
+          },
+          "speedMs": 501,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Set.prototype.isSubsetOf",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 46,
+            "total": 46,
+            "percentage": 100,
+            "description": "100.00% (46/46)"
+          },
+          "speedMs": 463,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 34.63,
+          "correctness": {
+            "passed": 44,
+            "total": 46,
+            "percentage": 95.65,
+            "description": "95.65% (44/46)"
+          },
+          "speedMs": 507,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 78.5,
+          "correctness": {
+            "passed": 42,
+            "total": 46,
+            "percentage": 91.3,
+            "description": "91.30% (42/46)"
+          },
+          "speedMs": 566,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 27.72,
+          "correctness": {
+            "passed": 46,
+            "total": 46,
+            "percentage": 100,
+            "description": "100.00% (46/46)"
+          },
+          "speedMs": 488,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 28.68,
+          "correctness": {
+            "passed": 46,
+            "total": 46,
+            "percentage": 100,
+            "description": "100.00% (46/46)"
+          },
+          "speedMs": 478,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Set.prototype.isSupersetOf",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 50,
+            "total": 50,
+            "percentage": 100,
+            "description": "100.00% (50/50)"
+          },
+          "speedMs": 476,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 34.63,
+          "correctness": {
+            "passed": 46,
+            "total": 50,
+            "percentage": 92,
+            "description": "92.00% (46/50)"
+          },
+          "speedMs": 515,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 79.02,
+          "correctness": {
+            "passed": 48,
+            "total": 50,
+            "percentage": 96,
+            "description": "96.00% (48/50)"
+          },
+          "speedMs": 599,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 27.72,
+          "correctness": {
+            "passed": 50,
+            "total": 50,
+            "percentage": 100,
+            "description": "100.00% (50/50)"
+          },
+          "speedMs": 520,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 28.68,
+          "correctness": {
+            "passed": 50,
+            "total": 50,
+            "percentage": 100,
+            "description": "100.00% (50/50)"
+          },
+          "speedMs": 515,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Set.prototype.keys",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 2,
+            "total": 2,
+            "percentage": 100,
+            "description": "100.00% (2/2)"
+          },
+          "speedMs": 275,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 34.63,
+          "correctness": {
+            "passed": 2,
+            "total": 2,
+            "percentage": 100,
+            "description": "100.00% (2/2)"
+          },
+          "speedMs": 274,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 66.56,
+          "correctness": {
+            "passed": 2,
+            "total": 2,
+            "percentage": 100,
+            "description": "100.00% (2/2)"
+          },
+          "speedMs": 279,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 27.72,
+          "correctness": {
+            "passed": 2,
+            "total": 2,
+            "percentage": 100,
+            "description": "100.00% (2/2)"
+          },
+          "speedMs": 270,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 28.68,
+          "correctness": {
+            "passed": 2,
+            "total": 2,
+            "percentage": 100,
+            "description": "100.00% (2/2)"
+          },
+          "speedMs": 271,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Set.prototype.size",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 12,
+            "total": 12,
+            "percentage": 100,
+            "description": "100.00% (12/12)"
+          },
+          "speedMs": 317,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 34.63,
+          "correctness": {
+            "passed": 12,
+            "total": 12,
+            "percentage": 100,
+            "description": "100.00% (12/12)"
+          },
+          "speedMs": 314,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 66.56,
+          "correctness": {
+            "passed": 10,
+            "total": 12,
+            "percentage": 83.33,
+            "description": "83.33% (10/12)"
+          },
+          "speedMs": 329,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 27.72,
+          "correctness": {
+            "passed": 12,
+            "total": 12,
+            "percentage": 100,
+            "description": "100.00% (12/12)"
+          },
+          "speedMs": 317,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 28.68,
+          "correctness": {
+            "passed": 12,
+            "total": 12,
+            "percentage": 100,
+            "description": "100.00% (12/12)"
+          },
+          "speedMs": 314,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Set.prototype.symmetricDifference",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 56,
+            "total": 56,
+            "percentage": 100,
+            "description": "100.00% (56/56)"
+          },
+          "speedMs": 512,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 34.63,
+          "correctness": {
+            "passed": 54,
+            "total": 56,
+            "percentage": 96.43,
+            "description": "96.43% (54/56)"
+          },
+          "speedMs": 543,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 78.99,
+          "correctness": {
+            "passed": 54,
+            "total": 56,
+            "percentage": 96.43,
+            "description": "96.43% (54/56)"
+          },
+          "speedMs": 623,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 27.72,
+          "correctness": {
+            "passed": 56,
+            "total": 56,
+            "percentage": 100,
+            "description": "100.00% (56/56)"
+          },
+          "speedMs": 518,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 28.68,
+          "correctness": {
+            "passed": 56,
+            "total": 56,
+            "percentage": 100,
+            "description": "100.00% (56/56)"
+          },
+          "speedMs": 538,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Set.prototype.union",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 58,
+            "total": 58,
+            "percentage": 100,
+            "description": "100.00% (58/58)"
+          },
+          "speedMs": 513,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 34.63,
+          "correctness": {
+            "passed": 56,
+            "total": 58,
+            "percentage": 96.55,
+            "description": "96.55% (56/58)"
+          },
+          "speedMs": 541,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 79.11,
+          "correctness": {
+            "passed": 56,
+            "total": 58,
+            "percentage": 96.55,
+            "description": "96.55% (56/58)"
+          },
+          "speedMs": 659,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 27.72,
+          "correctness": {
+            "passed": 58,
+            "total": 58,
+            "percentage": 100,
+            "description": "100.00% (58/58)"
+          },
+          "speedMs": 545,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 28.68,
+          "correctness": {
+            "passed": 58,
+            "total": 58,
+            "percentage": 100,
+            "description": "100.00% (58/58)"
+          },
+          "speedMs": 529,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Set.prototype.values",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 36,
+            "total": 36,
+            "percentage": 100,
+            "description": "100.00% (36/36)"
+          },
+          "speedMs": 415,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 34.63,
+          "correctness": {
+            "passed": 34,
+            "total": 36,
+            "percentage": 94.44,
+            "description": "94.44% (34/36)"
+          },
+          "speedMs": 451,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 66.56,
+          "correctness": {
+            "passed": 34,
+            "total": 36,
+            "percentage": 94.44,
+            "description": "94.44% (34/36)"
+          },
+          "speedMs": 459,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 27.72,
+          "correctness": {
+            "passed": 36,
+            "total": 36,
+            "percentage": 100,
+            "description": "100.00% (36/36)"
+          },
+          "speedMs": 437,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 28.68,
+          "correctness": {
+            "passed": 36,
+            "total": 36,
+            "percentage": 100,
+            "description": "100.00% (36/36)"
+          },
+          "speedMs": 441,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Set[Symbol.species]",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 8,
+            "total": 8,
+            "percentage": 100,
+            "description": "100.00% (8/8)"
+          },
+          "speedMs": 305,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 34.63,
+          "correctness": {
+            "passed": 8,
+            "total": 8,
+            "percentage": 100,
+            "description": "100.00% (8/8)"
+          },
+          "speedMs": 323,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 66.56,
+          "correctness": {
+            "passed": 0,
+            "total": 8,
+            "percentage": 0,
+            "description": "0.00% (0/8)"
+          },
+          "speedMs": 317,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 27.72,
+          "correctness": {
+            "passed": 8,
+            "total": 8,
+            "percentage": 100,
+            "description": "100.00% (8/8)"
+          },
+          "speedMs": 306,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 28.68,
+          "correctness": {
+            "passed": 8,
+            "total": 8,
+            "percentage": 100,
+            "description": "100.00% (8/8)"
+          },
+          "speedMs": 303,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "SetIteratorPrototype.next",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 20,
+            "total": 20,
+            "percentage": 100,
+            "description": "100.00% (20/20)"
+          },
+          "speedMs": 361,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 34.63,
+          "correctness": {
+            "passed": 18,
+            "total": 20,
+            "percentage": 90,
+            "description": "90.00% (18/20)"
+          },
+          "speedMs": 363,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 66.56,
+          "correctness": {
+            "passed": 20,
+            "total": 20,
+            "percentage": 100,
+            "description": "100.00% (20/20)"
+          },
+          "speedMs": 376,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 27.72,
+          "correctness": {
+            "passed": 20,
+            "total": 20,
+            "percentage": 100,
+            "description": "100.00% (20/20)"
+          },
+          "speedMs": 368,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 28.68,
+          "correctness": {
+            "passed": 20,
+            "total": 20,
+            "percentage": 100,
+            "description": "100.00% (20/20)"
+          },
+          "speedMs": 365,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Map",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 60,
+            "total": 60,
+            "percentage": 100,
+            "description": "100.00% (60/60)"
+          },
+          "speedMs": 542,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 30.12,
+          "correctness": {
+            "passed": 54,
+            "total": 60,
+            "percentage": 90,
+            "description": "90.00% (54/60)"
+          },
+          "speedMs": 543,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 55.36,
+          "correctness": {
+            "passed": 42,
+            "total": 60,
+            "percentage": 70,
+            "description": "70.00% (42/60)"
+          },
+          "speedMs": 600,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 26.08,
+          "correctness": {
+            "passed": 58,
+            "total": 60,
+            "percentage": 96.67,
+            "description": "96.67% (58/60)"
+          },
+          "speedMs": 563,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 27.25,
+          "correctness": {
+            "passed": 58,
+            "total": 60,
+            "percentage": 96.67,
+            "description": "96.67% (58/60)"
+          },
+          "speedMs": 572,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Map.groupBy",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 28,
+            "total": 28,
+            "percentage": 100,
+            "description": "100.00% (28/28)"
+          },
+          "speedMs": 393,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 30.12,
+          "correctness": {
+            "passed": 28,
+            "total": 28,
+            "percentage": 100,
+            "description": "100.00% (28/28)"
+          },
+          "speedMs": 407,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 53.6,
+          "correctness": {
+            "passed": 4,
+            "total": 28,
+            "percentage": 14.29,
+            "description": "14.29% (4/28)"
+          },
+          "speedMs": 432,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 26.08,
+          "correctness": {
+            "passed": 28,
+            "total": 28,
+            "percentage": 100,
+            "description": "100.00% (28/28)"
+          },
+          "speedMs": 422,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 27.25,
+          "correctness": {
+            "passed": 28,
+            "total": 28,
+            "percentage": 100,
+            "description": "100.00% (28/28)"
+          },
+          "speedMs": 416,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Map.prototype.clear",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 22,
+            "total": 22,
+            "percentage": 100,
+            "description": "100.00% (22/22)"
+          },
+          "speedMs": 375,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 30.12,
+          "correctness": {
+            "passed": 20,
+            "total": 22,
+            "percentage": 90.91,
+            "description": "90.91% (20/22)"
+          },
+          "speedMs": 391,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 53.6,
+          "correctness": {
+            "passed": 20,
+            "total": 22,
+            "percentage": 90.91,
+            "description": "90.91% (20/22)"
+          },
+          "speedMs": 388,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 26.08,
+          "correctness": {
+            "passed": 22,
+            "total": 22,
+            "percentage": 100,
+            "description": "100.00% (22/22)"
+          },
+          "speedMs": 379,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 27.25,
+          "correctness": {
+            "passed": 22,
+            "total": 22,
+            "percentage": 100,
+            "description": "100.00% (22/22)"
+          },
+          "speedMs": 381,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Map.prototype.delete",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 22,
+            "total": 22,
+            "percentage": 100,
+            "description": "100.00% (22/22)"
+          },
+          "speedMs": 368,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 30.12,
+          "correctness": {
+            "passed": 20,
+            "total": 22,
+            "percentage": 90.91,
+            "description": "90.91% (20/22)"
+          },
+          "speedMs": 382,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 53.6,
+          "correctness": {
+            "passed": 20,
+            "total": 22,
+            "percentage": 90.91,
+            "description": "90.91% (20/22)"
+          },
+          "speedMs": 409,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 26.08,
+          "correctness": {
+            "passed": 22,
+            "total": 22,
+            "percentage": 100,
+            "description": "100.00% (22/22)"
+          },
+          "speedMs": 392,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 27.25,
+          "correctness": {
+            "passed": 22,
+            "total": 22,
+            "percentage": 100,
+            "description": "100.00% (22/22)"
+          },
+          "speedMs": 389,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Map.prototype.entries",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 20,
+            "total": 20,
+            "percentage": 100,
+            "description": "100.00% (20/20)"
+          },
+          "speedMs": 355,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 30.12,
+          "correctness": {
+            "passed": 18,
+            "total": 20,
+            "percentage": 90,
+            "description": "90.00% (18/20)"
+          },
+          "speedMs": 374,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 53.6,
+          "correctness": {
+            "passed": 18,
+            "total": 20,
+            "percentage": 90,
+            "description": "90.00% (18/20)"
+          },
+          "speedMs": 384,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 26.08,
+          "correctness": {
+            "passed": 20,
+            "total": 20,
+            "percentage": 100,
+            "description": "100.00% (20/20)"
+          },
+          "speedMs": 371,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 27.25,
+          "correctness": {
+            "passed": 20,
+            "total": 20,
+            "percentage": 100,
+            "description": "100.00% (20/20)"
+          },
+          "speedMs": 373,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Map.prototype.forEach",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 36,
+            "total": 36,
+            "percentage": 100,
+            "description": "100.00% (36/36)"
+          },
+          "speedMs": 429,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 30.12,
+          "correctness": {
+            "passed": 34,
+            "total": 36,
+            "percentage": 94.44,
+            "description": "94.44% (34/36)"
+          },
+          "speedMs": 474,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 53.6,
+          "correctness": {
+            "passed": 32,
+            "total": 36,
+            "percentage": 88.89,
+            "description": "88.89% (32/36)"
+          },
+          "speedMs": 487,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 26.08,
+          "correctness": {
+            "passed": 36,
+            "total": 36,
+            "percentage": 100,
+            "description": "100.00% (36/36)"
+          },
+          "speedMs": 451,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 27.25,
+          "correctness": {
+            "passed": 36,
+            "total": 36,
+            "percentage": 100,
+            "description": "100.00% (36/36)"
+          },
+          "speedMs": 468,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Map.prototype.get",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 22,
+            "total": 22,
+            "percentage": 100,
+            "description": "100.00% (22/22)"
+          },
+          "speedMs": 365,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 30.12,
+          "correctness": {
+            "passed": 20,
+            "total": 22,
+            "percentage": 90.91,
+            "description": "90.91% (20/22)"
+          },
+          "speedMs": 394,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 53.6,
+          "correctness": {
+            "passed": 20,
+            "total": 22,
+            "percentage": 90.91,
+            "description": "90.91% (20/22)"
+          },
+          "speedMs": 402,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 26.08,
+          "correctness": {
+            "passed": 22,
+            "total": 22,
+            "percentage": 100,
+            "description": "100.00% (22/22)"
+          },
+          "speedMs": 377,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 27.25,
+          "correctness": {
+            "passed": 22,
+            "total": 22,
+            "percentage": 100,
+            "description": "100.00% (22/22)"
+          },
+          "speedMs": 400,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Map.prototype.getOrInsert",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 28,
+            "total": 28,
+            "percentage": 100,
+            "description": "100.00% (28/28)"
+          },
+          "speedMs": 403,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 30.12,
+          "correctness": {
+            "passed": 26,
+            "total": 28,
+            "percentage": 92.86,
+            "description": "92.86% (26/28)"
+          },
+          "speedMs": 413,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 54.4,
+          "correctness": {
+            "passed": 26,
+            "total": 28,
+            "percentage": 92.86,
+            "description": "92.86% (26/28)"
+          },
+          "speedMs": 429,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 26.08,
+          "correctness": {
+            "passed": 28,
+            "total": 28,
+            "percentage": 100,
+            "description": "100.00% (28/28)"
+          },
+          "speedMs": 415,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 27.25,
+          "correctness": {
+            "passed": 28,
+            "total": 28,
+            "percentage": 100,
+            "description": "100.00% (28/28)"
+          },
+          "speedMs": 418,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Map.prototype.getOrInsertComputed",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 37,
+            "total": 37,
+            "percentage": 100,
+            "description": "100.00% (37/37)"
+          },
+          "speedMs": 429,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 30.12,
+          "correctness": {
+            "passed": 35,
+            "total": 37,
+            "percentage": 94.59,
+            "description": "94.59% (35/37)"
+          },
+          "speedMs": 450,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 54.58,
+          "correctness": {
+            "passed": 35,
+            "total": 37,
+            "percentage": 94.59,
+            "description": "94.59% (35/37)"
+          },
+          "speedMs": 463,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 26.08,
+          "correctness": {
+            "passed": 37,
+            "total": 37,
+            "percentage": 100,
+            "description": "100.00% (37/37)"
+          },
+          "speedMs": 456,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 27.25,
+          "correctness": {
+            "passed": 37,
+            "total": 37,
+            "percentage": 100,
+            "description": "100.00% (37/37)"
+          },
+          "speedMs": 446,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Map.prototype.has",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 22,
+            "total": 22,
+            "percentage": 100,
+            "description": "100.00% (22/22)"
+          },
+          "speedMs": 380,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 30.12,
+          "correctness": {
+            "passed": 20,
+            "total": 22,
+            "percentage": 90.91,
+            "description": "90.91% (20/22)"
+          },
+          "speedMs": 385,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 53.6,
+          "correctness": {
+            "passed": 20,
+            "total": 22,
+            "percentage": 90.91,
+            "description": "90.91% (20/22)"
+          },
+          "speedMs": 399,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 26.08,
+          "correctness": {
+            "passed": 22,
+            "total": 22,
+            "percentage": 100,
+            "description": "100.00% (22/22)"
+          },
+          "speedMs": 375,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 27.25,
+          "correctness": {
+            "passed": 22,
+            "total": 22,
+            "percentage": 100,
+            "description": "100.00% (22/22)"
+          },
+          "speedMs": 388,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Map.prototype.keys",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 20,
+            "total": 20,
+            "percentage": 100,
+            "description": "100.00% (20/20)"
+          },
+          "speedMs": 372,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 30.12,
+          "correctness": {
+            "passed": 18,
+            "total": 20,
+            "percentage": 90,
+            "description": "90.00% (18/20)"
+          },
+          "speedMs": 382,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 53.6,
+          "correctness": {
+            "passed": 18,
+            "total": 20,
+            "percentage": 90,
+            "description": "90.00% (18/20)"
+          },
+          "speedMs": 379,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 26.08,
+          "correctness": {
+            "passed": 20,
+            "total": 20,
+            "percentage": 100,
+            "description": "100.00% (20/20)"
+          },
+          "speedMs": 381,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 27.25,
+          "correctness": {
+            "passed": 20,
+            "total": 20,
+            "percentage": 100,
+            "description": "100.00% (20/20)"
+          },
+          "speedMs": 376,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Map.prototype.set",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 28,
+            "total": 28,
+            "percentage": 100,
+            "description": "100.00% (28/28)"
+          },
+          "speedMs": 395,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 30.12,
+          "correctness": {
+            "passed": 26,
+            "total": 28,
+            "percentage": 92.86,
+            "description": "92.86% (26/28)"
+          },
+          "speedMs": 415,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 53.6,
+          "correctness": {
+            "passed": 26,
+            "total": 28,
+            "percentage": 92.86,
+            "description": "92.86% (26/28)"
+          },
+          "speedMs": 417,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 26.08,
+          "correctness": {
+            "passed": 28,
+            "total": 28,
+            "percentage": 100,
+            "description": "100.00% (28/28)"
+          },
+          "speedMs": 421,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 27.25,
+          "correctness": {
+            "passed": 28,
+            "total": 28,
+            "percentage": 100,
+            "description": "100.00% (28/28)"
+          },
+          "speedMs": 409,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Map.prototype.size",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 22,
+            "total": 22,
+            "percentage": 100,
+            "description": "100.00% (22/22)"
+          },
+          "speedMs": 361,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 30.12,
+          "correctness": {
+            "passed": 22,
+            "total": 22,
+            "percentage": 100,
+            "description": "100.00% (22/22)"
+          },
+          "speedMs": 378,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 53.6,
+          "correctness": {
+            "passed": 20,
+            "total": 22,
+            "percentage": 90.91,
+            "description": "90.91% (20/22)"
+          },
+          "speedMs": 389,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 26.08,
+          "correctness": {
+            "passed": 22,
+            "total": 22,
+            "percentage": 100,
+            "description": "100.00% (22/22)"
+          },
+          "speedMs": 371,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 27.25,
+          "correctness": {
+            "passed": 22,
+            "total": 22,
+            "percentage": 100,
+            "description": "100.00% (22/22)"
+          },
+          "speedMs": 375,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Map.prototype.values",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 20,
+            "total": 20,
+            "percentage": 100,
+            "description": "100.00% (20/20)"
+          },
+          "speedMs": 360,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 30.12,
+          "correctness": {
+            "passed": 18,
+            "total": 20,
+            "percentage": 90,
+            "description": "90.00% (18/20)"
+          },
+          "speedMs": 370,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 53.6,
+          "correctness": {
+            "passed": 18,
+            "total": 20,
+            "percentage": 90,
+            "description": "90.00% (18/20)"
+          },
+          "speedMs": 386,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 26.08,
+          "correctness": {
+            "passed": 20,
+            "total": 20,
+            "percentage": 100,
+            "description": "100.00% (20/20)"
+          },
+          "speedMs": 378,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 27.25,
+          "correctness": {
+            "passed": 20,
+            "total": 20,
+            "percentage": 100,
+            "description": "100.00% (20/20)"
+          },
+          "speedMs": 364,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Map[Symbol.species]",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 8,
+            "total": 8,
+            "percentage": 100,
+            "description": "100.00% (8/8)"
+          },
+          "speedMs": 306,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 30.12,
+          "correctness": {
+            "passed": 8,
+            "total": 8,
+            "percentage": 100,
+            "description": "100.00% (8/8)"
+          },
+          "speedMs": 305,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 53.6,
+          "correctness": {
+            "passed": 0,
+            "total": 8,
+            "percentage": 0,
+            "description": "0.00% (0/8)"
+          },
+          "speedMs": 328,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 26.08,
+          "correctness": {
+            "passed": 8,
+            "total": 8,
+            "percentage": 100,
+            "description": "100.00% (8/8)"
+          },
+          "speedMs": 317,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 27.25,
+          "correctness": {
+            "passed": 8,
+            "total": 8,
+            "percentage": 100,
+            "description": "100.00% (8/8)"
+          },
+          "speedMs": 315,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "MapIteratorPrototype.next",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 20,
+            "total": 20,
+            "percentage": 100,
+            "description": "100.00% (20/20)"
+          },
+          "speedMs": 351,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 30.12,
+          "correctness": {
+            "passed": 18,
+            "total": 20,
+            "percentage": 90,
+            "description": "90.00% (18/20)"
+          },
+          "speedMs": 381,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 53.6,
+          "correctness": {
+            "passed": 20,
+            "total": 20,
+            "percentage": 100,
+            "description": "100.00% (20/20)"
+          },
+          "speedMs": 385,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 26.08,
+          "correctness": {
+            "passed": 20,
+            "total": 20,
+            "percentage": 100,
+            "description": "100.00% (20/20)"
+          },
+          "speedMs": 377,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 27.25,
+          "correctness": {
+            "passed": 20,
+            "total": 20,
+            "percentage": 100,
+            "description": "100.00% (20/20)"
+          },
+          "speedMs": 370,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Promise",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 114,
+            "total": 114,
+            "percentage": 100,
+            "description": "100.00% (114/114)"
+          },
+          "speedMs": 776,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 37.52,
+          "correctness": {
+            "passed": 98,
+            "total": 114,
+            "percentage": 85.96,
+            "description": "85.96% (98/114)"
+          },
+          "speedMs": 842,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": null,
+          "correctness": {
+            "passed": 0,
+            "total": 0,
+            "percentage": null,
+            "description": "-"
+          },
+          "speedMs": null,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 25.55,
+          "correctness": {
+            "passed": 112,
+            "total": 114,
+            "percentage": 98.25,
+            "description": "98.25% (112/114)"
+          },
+          "speedMs": 847,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 25.86,
+          "correctness": {
+            "passed": 112,
+            "total": 114,
+            "percentage": 98.25,
+            "description": "98.25% (112/114)"
+          },
+          "speedMs": 822,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Promise.all",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 196,
+            "total": 196,
+            "percentage": 100,
+            "description": "100.00% (196/196)"
+          },
+          "speedMs": 1104,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 37.52,
+          "correctness": {
+            "passed": 176,
+            "total": 196,
+            "percentage": 89.8,
+            "description": "89.80% (176/196)"
+          },
+          "speedMs": 1185,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": null,
+          "correctness": {
+            "passed": 0,
+            "total": 0,
+            "percentage": null,
+            "description": "-"
+          },
+          "speedMs": null,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 25.55,
+          "correctness": {
+            "passed": 194,
+            "total": 196,
+            "percentage": 98.98,
+            "description": "98.98% (194/196)"
+          },
+          "speedMs": 1162,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 25.86,
+          "correctness": {
+            "passed": 194,
+            "total": 196,
+            "percentage": 98.98,
+            "description": "98.98% (194/196)"
+          },
+          "speedMs": 1133,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Promise.allSettled",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 208,
+            "total": 208,
+            "percentage": 100,
+            "description": "100.00% (208/208)"
+          },
+          "speedMs": 1142,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 37.55,
+          "correctness": {
+            "passed": 188,
+            "total": 208,
+            "percentage": 90.38,
+            "description": "90.38% (188/208)"
+          },
+          "speedMs": 1252,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 106.15,
+          "correctness": {
+            "passed": 82,
+            "total": 208,
+            "percentage": 39.42,
+            "description": "39.42% (82/208)"
+          },
+          "speedMs": 10745,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 25.58,
+          "correctness": {
+            "passed": 206,
+            "total": 208,
+            "percentage": 99.04,
+            "description": "99.04% (206/208)"
+          },
+          "speedMs": 1225,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 25.89,
+          "correctness": {
+            "passed": 206,
+            "total": 208,
+            "percentage": 99.04,
+            "description": "99.04% (206/208)"
+          },
+          "speedMs": 1183,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Promise.any",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 188,
+            "total": 188,
+            "percentage": 100,
+            "description": "100.00% (188/188)"
+          },
+          "speedMs": 1042,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 37.55,
+          "correctness": {
+            "passed": 176,
+            "total": 188,
+            "percentage": 93.62,
+            "description": "93.62% (176/188)"
+          },
+          "speedMs": 1153,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 127.65,
+          "correctness": {
+            "passed": 122,
+            "total": 188,
+            "percentage": 64.89,
+            "description": "64.89% (122/188)"
+          },
+          "speedMs": 6244,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 25.58,
+          "correctness": {
+            "passed": 188,
+            "total": 188,
+            "percentage": 100,
+            "description": "100.00% (188/188)"
+          },
+          "speedMs": 1104,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 25.89,
+          "correctness": {
+            "passed": 188,
+            "total": 188,
+            "percentage": 100,
+            "description": "100.00% (188/188)"
+          },
+          "speedMs": 1138,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Promise.prototype",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 12,
+            "total": 12,
+            "percentage": 100,
+            "description": "100.00% (12/12)"
+          },
+          "speedMs": 336,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 37.52,
+          "correctness": {
+            "passed": 12,
+            "total": 12,
+            "percentage": 100,
+            "description": "100.00% (12/12)"
+          },
+          "speedMs": 343,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": null,
+          "correctness": {
+            "passed": 0,
+            "total": 0,
+            "percentage": null,
+            "description": "-"
+          },
+          "speedMs": null,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 25.55,
+          "correctness": {
+            "passed": 12,
+            "total": 12,
+            "percentage": 100,
+            "description": "100.00% (12/12)"
+          },
+          "speedMs": 332,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 25.86,
+          "correctness": {
+            "passed": 12,
+            "total": 12,
+            "percentage": 100,
+            "description": "100.00% (12/12)"
+          },
+          "speedMs": 351,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Promise.prototype.catch",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 28,
+            "total": 28,
+            "percentage": 100,
+            "description": "100.00% (28/28)"
+          },
+          "speedMs": 380,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 37.52,
+          "correctness": {
+            "passed": 26,
+            "total": 28,
+            "percentage": 92.86,
+            "description": "92.86% (26/28)"
+          },
+          "speedMs": 406,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": null,
+          "correctness": {
+            "passed": 0,
+            "total": 0,
+            "percentage": null,
+            "description": "-"
+          },
+          "speedMs": null,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 25.55,
+          "correctness": {
+            "passed": 28,
+            "total": 28,
+            "percentage": 100,
+            "description": "100.00% (28/28)"
+          },
+          "speedMs": 407,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 25.86,
+          "correctness": {
+            "passed": 28,
+            "total": 28,
+            "percentage": 100,
+            "description": "100.00% (28/28)"
+          },
+          "speedMs": 409,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Promise.prototype.finally",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 58,
+            "total": 58,
+            "percentage": 100,
+            "description": "100.00% (58/58)"
+          },
+          "speedMs": 553,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 37.55,
+          "correctness": {
+            "passed": 48,
+            "total": 58,
+            "percentage": 82.76,
+            "description": "82.76% (48/58)"
+          },
+          "speedMs": 702,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 81.55,
+          "correctness": {
+            "passed": 44,
+            "total": 58,
+            "percentage": 75.86,
+            "description": "75.86% (44/58)"
+          },
+          "speedMs": 900,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 25.58,
+          "correctness": {
+            "passed": 58,
+            "total": 58,
+            "percentage": 100,
+            "description": "100.00% (58/58)"
+          },
+          "speedMs": 544,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 25.89,
+          "correctness": {
+            "passed": 58,
+            "total": 58,
+            "percentage": 100,
+            "description": "100.00% (58/58)"
+          },
+          "speedMs": 533,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Promise.prototype.then",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 146,
+            "total": 146,
+            "percentage": 100,
+            "description": "100.00% (146/146)"
+          },
+          "speedMs": 878,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 37.52,
+          "correctness": {
+            "passed": 138,
+            "total": 146,
+            "percentage": 94.52,
+            "description": "94.52% (138/146)"
+          },
+          "speedMs": 1100,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": null,
+          "correctness": {
+            "passed": 0,
+            "total": 0,
+            "percentage": null,
+            "description": "-"
+          },
+          "speedMs": null,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 25.55,
+          "correctness": {
+            "passed": 146,
+            "total": 146,
+            "percentage": 100,
+            "description": "100.00% (146/146)"
+          },
+          "speedMs": 926,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 25.86,
+          "correctness": {
+            "passed": 146,
+            "total": 146,
+            "percentage": 100,
+            "description": "100.00% (146/146)"
+          },
+          "speedMs": 951,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Promise.race",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 188,
+            "total": 188,
+            "percentage": 100,
+            "description": "100.00% (188/188)"
+          },
+          "speedMs": 1042,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 37.52,
+          "correctness": {
+            "passed": 176,
+            "total": 188,
+            "percentage": 93.62,
+            "description": "93.62% (176/188)"
+          },
+          "speedMs": 1161,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": null,
+          "correctness": {
+            "passed": 0,
+            "total": 0,
+            "percentage": null,
+            "description": "-"
+          },
+          "speedMs": null,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 25.55,
+          "correctness": {
+            "passed": 188,
+            "total": 188,
+            "percentage": 100,
+            "description": "100.00% (188/188)"
+          },
+          "speedMs": 1106,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 25.86,
+          "correctness": {
+            "passed": 188,
+            "total": 188,
+            "percentage": 100,
+            "description": "100.00% (188/188)"
+          },
+          "speedMs": 1074,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Promise.reject",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 30,
+            "total": 30,
+            "percentage": 100,
+            "description": "100.00% (30/30)"
+          },
+          "speedMs": 408,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 37.52,
+          "correctness": {
+            "passed": 26,
+            "total": 30,
+            "percentage": 86.67,
+            "description": "86.67% (26/30)"
+          },
+          "speedMs": 411,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": null,
+          "correctness": {
+            "passed": 0,
+            "total": 0,
+            "percentage": null,
+            "description": "-"
+          },
+          "speedMs": null,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 25.55,
+          "correctness": {
+            "passed": 30,
+            "total": 30,
+            "percentage": 100,
+            "description": "100.00% (30/30)"
+          },
+          "speedMs": 415,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 25.86,
+          "correctness": {
+            "passed": 30,
+            "total": 30,
+            "percentage": 100,
+            "description": "100.00% (30/30)"
+          },
+          "speedMs": 432,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Promise.resolve",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 60,
+            "total": 60,
+            "percentage": 100,
+            "description": "100.00% (60/60)"
+          },
+          "speedMs": 524,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 37.52,
+          "correctness": {
+            "passed": 56,
+            "total": 60,
+            "percentage": 93.33,
+            "description": "93.33% (56/60)"
+          },
+          "speedMs": 593,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": null,
+          "correctness": {
+            "passed": 0,
+            "total": 0,
+            "percentage": null,
+            "description": "-"
+          },
+          "speedMs": null,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 25.55,
+          "correctness": {
+            "passed": 60,
+            "total": 60,
+            "percentage": 100,
+            "description": "100.00% (60/60)"
+          },
+          "speedMs": 557,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 25.86,
+          "correctness": {
+            "passed": 60,
+            "total": 60,
+            "percentage": 100,
+            "description": "100.00% (60/60)"
+          },
+          "speedMs": 549,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Promise.try",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 24,
+            "total": 24,
+            "percentage": 100,
+            "description": "100.00% (24/24)"
+          },
+          "speedMs": 389,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 37.55,
+          "correctness": {
+            "passed": 22,
+            "total": 24,
+            "percentage": 91.67,
+            "description": "91.67% (22/24)"
+          },
+          "speedMs": 389,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 81.62,
+          "correctness": {
+            "passed": 20,
+            "total": 24,
+            "percentage": 83.33,
+            "description": "83.33% (20/24)"
+          },
+          "speedMs": 431,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 25.58,
+          "correctness": {
+            "passed": 24,
+            "total": 24,
+            "percentage": 100,
+            "description": "100.00% (24/24)"
+          },
+          "speedMs": 382,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 25.89,
+          "correctness": {
+            "passed": 24,
+            "total": 24,
+            "percentage": 100,
+            "description": "100.00% (24/24)"
+          },
+          "speedMs": 396,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Promise.withResolvers",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 12,
+            "total": 12,
+            "percentage": 100,
+            "description": "100.00% (12/12)"
+          },
+          "speedMs": 314,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 37.55,
+          "correctness": {
+            "passed": 12,
+            "total": 12,
+            "percentage": 100,
+            "description": "100.00% (12/12)"
+          },
+          "speedMs": 323,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": 84.74,
+          "correctness": {
+            "passed": 8,
+            "total": 12,
+            "percentage": 66.67,
+            "description": "66.67% (8/12)"
+          },
+          "speedMs": 357,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 25.58,
+          "correctness": {
+            "passed": 12,
+            "total": 12,
+            "percentage": 100,
+            "description": "100.00% (12/12)"
+          },
+          "speedMs": 323,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 25.89,
+          "correctness": {
+            "passed": 12,
+            "total": 12,
+            "percentage": 100,
+            "description": "100.00% (12/12)"
+          },
+          "speedMs": 333,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "Promise[Symbol.species]",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 10,
+            "total": 10,
+            "percentage": 100,
+            "description": "100.00% (10/10)"
+          },
+          "speedMs": 315,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 37.52,
+          "correctness": {
+            "passed": 10,
+            "total": 10,
+            "percentage": 100,
+            "description": "100.00% (10/10)"
+          },
+          "speedMs": 316,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": null,
+          "correctness": {
+            "passed": 0,
+            "total": 0,
+            "percentage": null,
+            "description": "-"
+          },
+          "speedMs": null,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 25.55,
+          "correctness": {
+            "passed": 10,
+            "total": 10,
+            "percentage": 100,
+            "description": "100.00% (10/10)"
+          },
+          "speedMs": 323,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 25.86,
+          "correctness": {
+            "passed": 10,
+            "total": 10,
+            "percentage": 100,
+            "description": "100.00% (10/10)"
+          },
+          "speedMs": 316,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "WeakSet",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 38,
+            "total": 38,
+            "percentage": 100,
+            "description": "100.00% (38/38)"
+          },
+          "speedMs": 444,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 28.92,
+          "correctness": {
+            "passed": 32,
+            "total": 38,
+            "percentage": 84.21,
+            "description": "84.21% (32/38)"
+          },
+          "speedMs": 476,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": null,
+          "correctness": {
+            "passed": 0,
+            "total": 0,
+            "percentage": null,
+            "description": "-"
+          },
+          "speedMs": null,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 17.03,
+          "correctness": {
+            "passed": 36,
+            "total": 38,
+            "percentage": 94.74,
+            "description": "94.74% (36/38)"
+          },
+          "speedMs": 450,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 17.71,
+          "correctness": {
+            "passed": 36,
+            "total": 38,
+            "percentage": 94.74,
+            "description": "94.74% (36/38)"
+          },
+          "speedMs": 449,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "WeakSet.prototype.add",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 44,
+            "total": 44,
+            "percentage": 100,
+            "description": "100.00% (44/44)"
+          },
+          "speedMs": 461,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 28.92,
+          "correctness": {
+            "passed": 36,
+            "total": 44,
+            "percentage": 81.82,
+            "description": "81.82% (36/44)"
+          },
+          "speedMs": 501,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": null,
+          "correctness": {
+            "passed": 0,
+            "total": 0,
+            "percentage": null,
+            "description": "-"
+          },
+          "speedMs": null,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 17.03,
+          "correctness": {
+            "passed": 44,
+            "total": 44,
+            "percentage": 100,
+            "description": "100.00% (44/44)"
+          },
+          "speedMs": 481,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 17.71,
+          "correctness": {
+            "passed": 44,
+            "total": 44,
+            "percentage": 100,
+            "description": "100.00% (44/44)"
+          },
+          "speedMs": 476,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "WeakSet.prototype.constructor",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 4,
+            "total": 4,
+            "percentage": 100,
+            "description": "100.00% (4/4)"
+          },
+          "speedMs": 284,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 28.92,
+          "correctness": {
+            "passed": 4,
+            "total": 4,
+            "percentage": 100,
+            "description": "100.00% (4/4)"
+          },
+          "speedMs": 294,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": null,
+          "correctness": {
+            "passed": 0,
+            "total": 0,
+            "percentage": null,
+            "description": "-"
+          },
+          "speedMs": null,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 17.03,
+          "correctness": {
+            "passed": 4,
+            "total": 4,
+            "percentage": 100,
+            "description": "100.00% (4/4)"
+          },
+          "speedMs": 292,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 17.71,
+          "correctness": {
+            "passed": 4,
+            "total": 4,
+            "percentage": 100,
+            "description": "100.00% (4/4)"
+          },
+          "speedMs": 285,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "WeakSet.prototype.delete",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 40,
+            "total": 40,
+            "percentage": 100,
+            "description": "100.00% (40/40)"
+          },
+          "speedMs": 434,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 28.92,
+          "correctness": {
+            "passed": 36,
+            "total": 40,
+            "percentage": 90,
+            "description": "90.00% (36/40)"
+          },
+          "speedMs": 467,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": null,
+          "correctness": {
+            "passed": 0,
+            "total": 0,
+            "percentage": null,
+            "description": "-"
+          },
+          "speedMs": null,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 17.03,
+          "correctness": {
+            "passed": 40,
+            "total": 40,
+            "percentage": 100,
+            "description": "100.00% (40/40)"
+          },
+          "speedMs": 464,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 17.71,
+          "correctness": {
+            "passed": 40,
+            "total": 40,
+            "percentage": 100,
+            "description": "100.00% (40/40)"
+          },
+          "speedMs": 470,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "WeakSet.prototype.has",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 40,
+            "total": 40,
+            "percentage": 100,
+            "description": "100.00% (40/40)"
+          },
+          "speedMs": 450,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 28.92,
+          "correctness": {
+            "passed": 34,
+            "total": 40,
+            "percentage": 85,
+            "description": "85.00% (34/40)"
+          },
+          "speedMs": 472,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": null,
+          "correctness": {
+            "passed": 0,
+            "total": 0,
+            "percentage": null,
+            "description": "-"
+          },
+          "speedMs": null,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 17.03,
+          "correctness": {
+            "passed": 40,
+            "total": 40,
+            "percentage": 100,
+            "description": "100.00% (40/40)"
+          },
+          "speedMs": 463,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 17.71,
+          "correctness": {
+            "passed": 40,
+            "total": 40,
+            "percentage": 100,
+            "description": "100.00% (40/40)"
+          },
+          "speedMs": 463,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "WeakMap",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 48,
+            "total": 48,
+            "percentage": 100,
+            "description": "100.00% (48/48)"
+          },
+          "speedMs": 475,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 31.01,
+          "correctness": {
+            "passed": 42,
+            "total": 48,
+            "percentage": 87.5,
+            "description": "87.50% (42/48)"
+          },
+          "speedMs": 510,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": null,
+          "correctness": {
+            "passed": 0,
+            "total": 0,
+            "percentage": null,
+            "description": "-"
+          },
+          "speedMs": null,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 18.49,
+          "correctness": {
+            "passed": 46,
+            "total": 48,
+            "percentage": 95.83,
+            "description": "95.83% (46/48)"
+          },
+          "speedMs": 493,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 19.16,
+          "correctness": {
+            "passed": 46,
+            "total": 48,
+            "percentage": 95.83,
+            "description": "95.83% (46/48)"
+          },
+          "speedMs": 487,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "WeakMap.prototype.delete",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 44,
+            "total": 44,
+            "percentage": 100,
+            "description": "100.00% (44/44)"
+          },
+          "speedMs": 464,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 31.01,
+          "correctness": {
+            "passed": 36,
+            "total": 44,
+            "percentage": 81.82,
+            "description": "81.82% (36/44)"
+          },
+          "speedMs": 481,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": null,
+          "correctness": {
+            "passed": 0,
+            "total": 0,
+            "percentage": null,
+            "description": "-"
+          },
+          "speedMs": null,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 18.49,
+          "correctness": {
+            "passed": 44,
+            "total": 44,
+            "percentage": 100,
+            "description": "100.00% (44/44)"
+          },
+          "speedMs": 463,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 19.16,
+          "correctness": {
+            "passed": 44,
+            "total": 44,
+            "percentage": 100,
+            "description": "100.00% (44/44)"
+          },
+          "speedMs": 473,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "WeakMap.prototype.get",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 26,
+            "total": 26,
+            "percentage": 100,
+            "description": "100.00% (26/26)"
+          },
+          "speedMs": 389,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 31.01,
+          "correctness": {
+            "passed": 20,
+            "total": 26,
+            "percentage": 76.92,
+            "description": "76.92% (20/26)"
+          },
+          "speedMs": 399,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": null,
+          "correctness": {
+            "passed": 0,
+            "total": 0,
+            "percentage": null,
+            "description": "-"
+          },
+          "speedMs": null,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 18.49,
+          "correctness": {
+            "passed": 26,
+            "total": 26,
+            "percentage": 100,
+            "description": "100.00% (26/26)"
+          },
+          "speedMs": 398,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 19.16,
+          "correctness": {
+            "passed": 26,
+            "total": 26,
+            "percentage": 100,
+            "description": "100.00% (26/26)"
+          },
+          "speedMs": 390,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "WeakMap.prototype.getOrInsert",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 34,
+            "total": 34,
+            "percentage": 100,
+            "description": "100.00% (34/34)"
+          },
+          "speedMs": 419,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 31.01,
+          "correctness": {
+            "passed": 26,
+            "total": 34,
+            "percentage": 76.47,
+            "description": "76.47% (26/34)"
+          },
+          "speedMs": 441,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": null,
+          "correctness": {
+            "passed": 0,
+            "total": 0,
+            "percentage": null,
+            "description": "-"
+          },
+          "speedMs": null,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 18.49,
+          "correctness": {
+            "passed": 34,
+            "total": 34,
+            "percentage": 100,
+            "description": "100.00% (34/34)"
+          },
+          "speedMs": 435,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 19.16,
+          "correctness": {
+            "passed": 34,
+            "total": 34,
+            "percentage": 100,
+            "description": "100.00% (34/34)"
+          },
+          "speedMs": 426,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "WeakMap.prototype.getOrInsertComputed",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 43,
+            "total": 43,
+            "percentage": 100,
+            "description": "100.00% (43/43)"
+          },
+          "speedMs": 460,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 31.01,
+          "correctness": {
+            "passed": 32,
+            "total": 43,
+            "percentage": 74.42,
+            "description": "74.42% (32/43)"
+          },
+          "speedMs": 477,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": null,
+          "correctness": {
+            "passed": 0,
+            "total": 0,
+            "percentage": null,
+            "description": "-"
+          },
+          "speedMs": null,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 18.49,
+          "correctness": {
+            "passed": 43,
+            "total": 43,
+            "percentage": 100,
+            "description": "100.00% (43/43)"
+          },
+          "speedMs": 477,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 19.16,
+          "correctness": {
+            "passed": 43,
+            "total": 43,
+            "percentage": 100,
+            "description": "100.00% (43/43)"
+          },
+          "speedMs": 463,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "WeakMap.prototype.has",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 40,
+            "total": 40,
+            "percentage": 100,
+            "description": "100.00% (40/40)"
+          },
+          "speedMs": 426,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 31.01,
+          "correctness": {
+            "passed": 34,
+            "total": 40,
+            "percentage": 85,
+            "description": "85.00% (34/40)"
+          },
+          "speedMs": 472,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": null,
+          "correctness": {
+            "passed": 0,
+            "total": 0,
+            "percentage": null,
+            "description": "-"
+          },
+          "speedMs": null,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 18.49,
+          "correctness": {
+            "passed": 40,
+            "total": 40,
+            "percentage": 100,
+            "description": "100.00% (40/40)"
+          },
+          "speedMs": 466,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 19.16,
+          "correctness": {
+            "passed": 40,
+            "total": 40,
+            "percentage": 100,
+            "description": "100.00% (40/40)"
+          },
+          "speedMs": 463,
+          "error": false
+        }
+      }
+    },
+    {
+      "name": "WeakMap.prototype.set",
+      "results": {
+        "native": {
+          "sizeKB": 0,
+          "correctness": {
+            "passed": 40,
+            "total": 40,
+            "percentage": 100,
+            "description": "100.00% (40/40)"
+          },
+          "speedMs": 439,
+          "error": false
+        },
+        "core-js": {
+          "sizeKB": 31.01,
+          "correctness": {
+            "passed": 36,
+            "total": 40,
+            "percentage": 90,
+            "description": "90.00% (36/40)"
+          },
+          "speedMs": 475,
+          "error": false
+        },
+        "es-shims": {
+          "sizeKB": null,
+          "correctness": {
+            "passed": 0,
+            "total": 0,
+            "percentage": null,
+            "description": "-"
+          },
+          "speedMs": null,
+          "error": false
+        },
+        "minipoly": {
+          "sizeKB": 18.49,
+          "correctness": {
+            "passed": 40,
+            "total": 40,
+            "percentage": 100,
+            "description": "100.00% (40/40)"
+          },
+          "speedMs": 464,
+          "error": false
+        },
+        "minipoly-opt": {
+          "sizeKB": 19.16,
+          "correctness": {
+            "passed": 40,
+            "total": 40,
+            "percentage": 100,
+            "description": "100.00% (40/40)"
+          },
+          "speedMs": 455,
+          "error": false
+        }
+      }
+    }
+  ],
+  "summary": {
+    "native": {
+      "correctness": {
+        "passed": 9667,
+        "total": 9667,
+        "percentage": 100
+      },
+      "averageSizeKB": 0
+    },
+    "core-js": {
+      "correctness": {
+        "passed": 9186,
+        "total": 9667,
+        "percentage": 95.02
+      },
+      "averageSizeKB": 29.34
+    },
+    "es-shims": {
+      "correctness": {
+        "passed": 7448,
+        "total": 8100,
+        "percentage": 91.95
+      },
+      "averageSizeKB": 60.86
+    },
+    "minipoly": {
+      "correctness": {
+        "passed": 9645,
+        "total": 9667,
+        "percentage": 99.77
+      },
+      "averageSizeKB": 18.7
+    },
+    "minipoly-opt": {
+      "correctness": {
+        "passed": 9645,
+        "total": 9667,
+        "percentage": 99.77
+      },
+      "averageSizeKB": 19.14
+    }
+  }
+}

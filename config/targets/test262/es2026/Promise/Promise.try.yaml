@@ -1,0 +1,8 @@
+name: Promise.try
+deleteStmt: Promise = undefined; globalThis.Promise = undefined; delete globalThis.Promise;
+testPattern: test/built-ins/Promise/try/*.js
+sources:
+  core-js: core-js/actual/promise
+  es-shims: require("es6-shim"); require("promise.try").shim();
+  minipoly: ./polyfill/minipoly/Promise.js
+  minipoly-opt: ./polyfill/minipoly-opt/Promise.js
